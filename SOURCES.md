@@ -117,10 +117,11 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
 - `references/extensions/craft-cave.md  103d991c22a5420ba176f1b100d0517790307830c0783f050217584b0f20f765`
 - `references/extensions/craft-clip.md  f2215117c4ac3555a49a5843fd8fe06957cd99c17e0d56d377f0974e3219d589`
+- `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  8c9d30dc5f35600736f8f8ffa074a83846c3bb82252d65365285fa4148291add`
+- `references/extensions/using-extensions.md  19ae8e6b1b3adcb40d46427f1d0fc030016321d1c209a7b687dd2fb76dc284ec`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`

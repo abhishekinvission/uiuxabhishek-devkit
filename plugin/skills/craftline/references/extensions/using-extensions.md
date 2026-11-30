@@ -14,6 +14,7 @@ Bare names are in `references/extensions/`.
 | `project-memory` | project memory, what did we decide, remember this decision → `craft-memory.md` + `shared-rules.md` |
 | `context-compress` | digest the log, compress this output, terse, compress the memory file → `craft-cave.md` + `shared-rules.md` |
 | `run-board` | update the run board, coordinate the run, runaway loop → `craft-clip.md` + `shared-rules.md` |
+| `project-setup` | recommend setup, agent config, mcp config → `craft-code-setup.md` + `shared-rules.md` |
 
 ## Agents
 The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.

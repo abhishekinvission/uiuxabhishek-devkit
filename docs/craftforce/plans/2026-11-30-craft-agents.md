@@ -57,7 +57,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 12. `run-board` route and Craftclip reference
   - Files: `references/extensions/craft-clip.md` (run-board section format, statuses, budget, two-identical-failures stop, loop flags, next-dispatch advice, irreversible-step gate, progress in the board); row `run-board`; scenarios `clip-run-board`, `clip-not-loaded`
   - Commit: "Add the run-board route and Craftclip guide"
-- [ ] 13. `craft-clip` agent · tools Read, Grep, Glob, Edit · index roster `(writes run board only)` · Commit: "Add the craft-clip agent"
+- [x] 13. `craft-clip` agent · tools Read, Grep, Glob, Edit · index roster `(writes run board only)` · Commit: "Add the craft-clip agent"
 - [ ] 14. `project-setup` route and CraftCodeSetup reference
   - Files: `references/extensions/craft-code-setup.md` (scan list, outputs, install commands, ranked agent-config safety check); row `project-setup`; scenarios `setup-recommend`, `setup-config-check` (rules: "allowlist"), `setup-not-loaded`
   - Commit: "Add the project-setup route and CraftCodeSetup guide"
@@ -123,3 +123,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 10. done · d27d204 · verified by `python3 tests/validate.py` → cave-digest-log, cave-terse-mode, cave-memory-file fail first, then PASS (rules 'Kept exactly', 'Never drop', 'irreversible', 'Back up'); gate gained 'compress the memory file'
 - 11. done · d0aed35 · verified by `python3 tests/validate.py` → agents: 15, read-only tools confirmed; only the Task 36 limits fail
 - 12. done · c1d0e55 · verified by `python3 tests/validate.py` → clip-run-board fails first, then PASS (rules 'two identical failures', 'irreversible', 'never dispatches'); signal 'run board status' implied audit, renamed 'update the run board'
+- 13. done · 0639b9b · verified by `python3 tests/validate.py` → agents: 16, each capability owned once; only the Task 36 limits fail
