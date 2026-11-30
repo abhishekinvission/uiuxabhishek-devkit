@@ -252,30 +252,17 @@ def matches(signals, prompt_words):
 def parse_router():
     text = read(os.path.join(SKILL, "SKILL.md"))
     modes = {m: sig for m, sig in re.findall(r"^\| `(\w+)` \| ([^|]+) \|", text.split("## 2.")[0], re.M)}
-    caps, base = {}, ""
     section = text.split("## 2. Capability map")[1].split("## 3.")[0]
-    for line in section.splitlines():
-        b = re.search(r"bare names are in `([^`]+)`", line)
-        if b:
-            base = b.group(1)
-        elif line.startswith("**"):
-            base = ""
-        row = re.match(r"^\| `([\w-]+)` \| (.+) \|$", line)
-        if not row:
-            continue
-        segments = []
-        for seg in row.group(2).split(" · "):
-            cond = seg.startswith("+")
-            sig, _, targets = seg.lstrip("+").partition(" → ")
-            files = [p for p in re.findall(r"\]\(([^)]+)\)", targets)]
-            files += [base + p for p in re.findall(r"(?<!\()`([\w./-]+\.md)`", targets)]
-            if "†" in targets:
-                files.append(CLI_ADAPTER)  # † = also load the Impeccable script adapter
-            check(files, f"router row {row.group(1)} segment has no files: {seg}")
-            for f in files:
-                check(os.path.exists(os.path.join(SKILL, f)), f"router target missing: {f}")
-            segments.append({"cond": cond, "signals": sig, "files": files, "raw": targets})
-        caps[row.group(1)] = segments
+    caps = parse_rows(section, "")
+    if os.path.exists(os.path.join(SKILL, EXT_INDEX)):  # extension rows load only through the SKILL.md gate row
+        folder = os.path.dirname(EXT_INDEX) + "/"
+        for cap, segs in parse_rows(read(os.path.join(SKILL, EXT_INDEX)).split("## Agents")[0], folder, folder).items():
+            check(cap not in caps, f"extension capability {cap} also in SKILL.md")
+            for s in segs:
+                s["via"] = EXT_GATE
+                if not s["cond"]:
+                    s["files"] = [EXT_INDEX] + s["files"]
+            caps[cap] = segs
     for cap, segs in caps.items():  # "all of `tickets`": the row also loads that capability's whole route
         for seg in list(segs):
             m = re.search(r"all of `([\w-]+)`", seg.get("raw", ""))
@@ -293,6 +280,34 @@ def parse_router():
     return text, modes, caps, never, craft_floor, groups
 
 
+def parse_rows(section, base, link_dir=""):
+    """Capability rows "| `id` | signals → files · +cond → files |"; links resolve from link_dir (skill-relative)."""
+    caps = {}
+    for line in section.splitlines():
+        b = re.search(r"bare names are in `([^`]+)`", line)
+        if b:
+            base = b.group(1)
+        elif line.startswith("**"):
+            base = ""
+        row = re.match(r"^\| `([\w-]+)` \| (.+) \|$", line)
+        if not row:
+            continue
+        segments = []
+        for seg in row.group(2).split(" · "):
+            cond = seg.startswith("+")
+            sig, _, targets = seg.lstrip("+").partition(" → ")
+            files = [os.path.normpath(link_dir + p) for p in re.findall(r"\]\(([^)]+)\)", targets)]
+            files += [base + p for p in re.findall(r"(?<!\()`([\w./-]+\.md)`", targets)]
+            if "†" in targets:
+                files.append(CLI_ADAPTER)  # † = also load the Impeccable script adapter
+            check(files, f"router row {row.group(1)} segment has no files: {seg}")
+            for f in files:
+                check(os.path.exists(os.path.join(SKILL, f)), f"router target missing: {f}")
+            segments.append({"cond": cond, "signals": sig, "files": files, "raw": targets})
+        caps[row.group(1)] = segments
+    return caps
+
+
 def is_never(path, never):
     return any(path == n or (n.endswith("/") and path.startswith(n)) for n in never)
 
@@ -300,7 +315,10 @@ def is_never(path, never):
 CLI_ADAPTER = "references/adapters/impeccable-without-cli.md"
 AGENT_PLANS = "references/workflows/agent-plans.md"
 SUB_ROUTERS = ("references/craftforce/using-craftforce.md",)  # Craftforce process index (SKILL.md §2)
+EXT_INDEX = "references/extensions/using-extensions.md"  # extension capabilities and their agents (3.2.0)
+EXT_GATE = "extensions"  # the SKILL.md row that opens EXT_INDEX; it routes, it owns no deliverable
 SHARED_COMPANIONS = ("references/adapters/",  # loaded beside several capabilities' primary files
+                     EXT_INDEX, "references/extensions/shared-rules.md",  # beside every extension capability
                      "references/workflows/ticket-delivery.md", "templates/ticket-delivery-report.md")  # tickets + ado
 
 
@@ -308,7 +326,7 @@ def check_coverage(caps, never):
     routed = {f for segs in caps.values() for s in segs for f in s["files"]}
     expected = set()
     for d in ("references/frontend", "references/workflows", "references/craftforce", "references/adapters", "templates",
-              "references/impeccable/reference"):
+              "references/impeccable/reference", "references/extensions"):
         for r, _, fs in os.walk(os.path.join(SKILL, d)):
             expected |= {rel(os.path.join(r, f)) for f in fs if f.endswith(".md")}
     expected.add("references/apple-design/SOURCE_SKILL.md")
@@ -379,10 +397,14 @@ def route(prompt, modes, caps, craft_floor, groups):
     frontend = (groups["Design"] | groups["Engineering"]) - {"ado"}
     backend_only = bool(w & BACKEND_WORDS) and not (w & UI_WORDS)
     for cap, segs in caps.items():
+        if segs and segs[0].get("via") and segs[0]["via"] not in selected:
+            continue  # an extension row is reachable only after SKILL.md's gate row matched
         hit = [s for s in segs if not s["cond"] and matches(s["signals"], w)]
         if hit and not (backend_only and cap in frontend):
             selected.append(cap)
             files += [f for s in hit for f in s["files"]]
+    if EXT_GATE in selected and any(caps[c][0].get("via") for c in selected):
+        selected.remove(EXT_GATE)  # the index is already among the chosen row's files
     if "ado" in selected and "tickets" in selected:
         selected.remove("tickets")  # ado wins when both match; keep the lifecycle files ado loads itself
         ado_files = {f for s in caps["ado"] for f in s["files"]}
@@ -539,6 +561,10 @@ def parse_helpers():
 
 def check_agents(text, caps, groups):
     roster = parse_roster(text, caps)
+    if os.path.exists(os.path.join(SKILL, EXT_INDEX)):
+        ext_roster = parse_roster("## 5." + read(os.path.join(SKILL, EXT_INDEX)).split("## Agents")[-1], caps)
+        check(not set(ext_roster) & set(roster), f"agents in both SKILL.md §5 and {EXT_INDEX}")
+        roster.update(ext_roster)
     helpers = parse_helpers()
     check(not set(helpers) & set(roster), f"helper agents also in the SKILL.md §5 roster: {sorted(set(helpers) & set(roster))}")
     check(all(access == "read-only" for access, _ in helpers.values()), "helper agents must be read-only")
@@ -549,8 +575,9 @@ def check_agents(text, caps, groups):
         for c in owned:
             owners.setdefault(c, []).append(name)
     check(not [c for c in owners if c not in caps], f"roster names unknown capabilities {[c for c in owners if c not in caps]}")
-    check(not [c for c in caps if len(owners.get(c, [])) != 1],
-          f"capabilities without exactly one agent: {[(c, owners.get(c, [])) for c in caps if len(owners.get(c, [])) != 1]}")
+    owned = [c for c in caps if c != EXT_GATE]
+    check(not [c for c in owned if len(owners.get(c, [])) != 1],
+          f"capabilities without exactly one agent: {[(c, owners.get(c, [])) for c in owned if len(owners.get(c, [])) != 1]}")
     for name in files:
         path = os.path.join(AGENT_DIR, name + ".md")
         fields, body = frontmatter_fields(read(path))
@@ -585,7 +612,10 @@ def plan_agents(selected, mode, roster, groups, caps):
     for c in selected:
         agent = owner.get(c)
         if mode in ("answer", "audit", "plan") and agent not in read_only:
-            agent = "design-auditor" if c in groups["Design"] else "delivery-agent" if c in workflows else "code-reviewer"
+            if caps[c][0].get("via") or c == EXT_GATE:
+                agent = None  # the head answers or plans an extension task itself
+            else:
+                agent = "design-auditor" if c in groups["Design"] else "delivery-agent" if c in workflows else "code-reviewer"
         chosen.add(agent)
     return "inline" if len(chosen) <= 1 else sorted(chosen)
 

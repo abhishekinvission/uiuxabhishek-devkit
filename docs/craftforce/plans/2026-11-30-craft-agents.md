@@ -19,7 +19,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `docs/craftforce/specs/2026-11-30-craft-agents.md`, this file · docs only
   - Verify: `python3 tests/validate.py` → ALL CHECKS PASSED (links resolve)
   - Commit: "Add the craft-agents spec and plan"
-- [ ] 2. Validator: `rules` assertion for scenarios
+- [x] 2. Validator: `rules` assertion for scenarios
   - Files: modify `tests/validate.py` (`check_scenarios`): an optional scenario key `rules` (list of phrases); each phrase must appear in at least one loaded file, else `missing rule "<phrase>"`.
   - Test first: add `"rules": ["need a request naming that operation"]` to scenario `git-plus-backend`; temporarily use a wrong phrase and see `missing rule`; restore.
   - Verify: `python3 tests/validate.py` → ALL CHECKS PASSED
@@ -112,3 +112,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 
 ## Ledger
 - 1. done · a4f4d81 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
+- 2. done · 67dbfd5 · verified by `python3 tests/validate.py` → wrong phrase gave 'missing rule', real phrase → ALL CHECKS PASSED
