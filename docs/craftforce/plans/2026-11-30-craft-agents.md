@@ -61,7 +61,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 14. `project-setup` route and CraftCodeSetup reference
   - Files: `references/extensions/craft-code-setup.md` (scan list, outputs, install commands, ranked agent-config safety check); row `project-setup`; scenarios `setup-recommend`, `setup-config-check` (rules: "allowlist"), `setup-not-loaded`
   - Commit: "Add the project-setup route and CraftCodeSetup guide"
-- [ ] 15. `craft-code-setup` agent · tools Read, Grep, Glob, Bash · index roster `(read-only)` · Commit: "Add the craft-code-setup agent"
+- [x] 15. `craft-code-setup` agent · tools Read, Grep, Glob, Bash · index roster `(read-only)` · Commit: "Add the craft-code-setup agent"
 - [ ] 16. `promo-video` route and CraftVideo reference
   - Files: `references/extensions/craft-video.md` (flow, Craftline shot types written fresh, formats, frame QA, asset-source log); row `promo-video`; scenarios `video-promo`, `video-not-loaded`
   - Commit: "Add the promo-video route and CraftVideo guide"
@@ -125,3 +125,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 12. done · c1d0e55 · verified by `python3 tests/validate.py` → clip-run-board fails first, then PASS (rules 'two identical failures', 'irreversible', 'never dispatches'); signal 'run board status' implied audit, renamed 'update the run board'
 - 13. done · 0639b9b · verified by `python3 tests/validate.py` → agents: 16, each capability owned once; only the Task 36 limits fail
 - 14. done · be77172 · verified by `python3 tests/validate.py` → setup-recommend and setup-config-check fail first, then PASS (rules 'Project facts', 'Never writes', 'allowlist', 'untrusted content', 'Secrets in config')
+- 15. done · ad88d87 · verified by `python3 tests/validate.py` → agents: 17, read-only tools confirmed; only the Task 36 limits fail
