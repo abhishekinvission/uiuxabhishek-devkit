@@ -427,7 +427,8 @@
       "prompt": "Add a multi-step form with autosave and file upload for insurance claims.",
       "caps": ["forms"], "mode": "implement", "agent": "inline",
       "must": ["references/frontend/forms.md"],
-      "forbid": ["references/frontend/admin-crud.md", "references/frontend/state-management.md"]
+      "forbid": ["references/frontend/admin-crud.md", "references/frontend/state-management.md"],
+      "rules": ["Surgical changes", "Reuse first", "Finish the change", "Close with risk"]
     },
     {
       "id": "cross-platform-direct",

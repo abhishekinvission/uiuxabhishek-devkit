@@ -77,7 +77,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 22. `app-automation` route and CraftCLI reference
   - Files: `references/extensions/craft-cli.md` (detect, interface order, scratch scripts, verify, copies only, wrapper CLI contract and tests); row `app-automation`; scenarios `cli-blender-render`, `cli-not-loaded`
   - Commit: "Add the app-automation route and CraftCLI guide"
-- [ ] 23. `craft-cli` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-cli agent"
+- [x] 23. `craft-cli` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-cli agent"
 - [ ] 24. Shared baseline lines (A) in SKILL.md §3 · docs · Verify: scenarios unchanged · Commit: "Router: add surgical-change, reuse-first, finish and risk-line rules"
 - [ ] 25. Deslop pass (D)
   - Files: `references/extensions/deslop.md`; `refine` segment "looks ai-generated, looks generic, vibecoded, machine-made, deslop, make it look designed → [deslop]"; `plugin/agents/ui-designer.md` description; scenarios `deslop-pass`, `deslop-not-loaded` (a plain "make it bolder" stays on `bolder.md`)
@@ -133,3 +133,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 20. done · 3b88b57 · verified by `python3 tests/validate.py` → reach-youtube-transcript, reach-cookies-refused, reach-post-refused, reach-health-check fail first, then PASS (the hard-rule sentence asserted verbatim); reach-not-loaded PASS after narrowing the gate from 'youtube' to 'youtube transcript/subtitles'
 - 21. done · 52df19b · verified by `python3 tests/validate.py` → agents: 20, read-only tools confirmed; only the Task 36 limits fail
 - 22. done · 3827f7f · verified by `python3 tests/validate.py` → cli-blender-render and cli-wrapper fail first, then PASS (rules 'copies', 'UI automation', 'JSON in', 'State file', 'end-to-end test'); cli-not-loaded PASS; gate gained melt, ffmpeg
+- 23. done · a42fe1b · verified by `python3 tests/validate.py` → agents: 21 (12 + 9), every capability owned once; only the Task 36 limits fail

@@ -97,6 +97,10 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 - **Phases.** Load supporting references as their phase starts; over three at once means phasing.
 - **Ownership.** Impeccable: look, copy, states; `animate`: whether motion appears; `fluid-motion`: its physics; frontend guides: contracts, state, routing; `testing`: gate order; `review`: release checks; `git`: publishing gates; `tickets`/`ado`: ticket lifecycle; `craftforce`: work order, evidence.
 - **Shared baseline** (apply once): user scope and repository rules; existing conventions and dependencies; server-side authorization; no secrets or personal data in code, logs or bundles; report exact commands and results, never unrun checks.
+- **Surgical changes:** change only what traces to the request; match local style; don't reformat, rename or refactor neighbouring code; remove only what your change made unused; mention unrelated problems instead of fixing them.
+- **Reuse first:** needed at all? → already in the codebase (reuse it as nearby code does) → platform or standard library → an installed dependency → only then minimal new code. No dependency for a few lines; never trim trust-boundary validation, data-loss handling, security or accessibility to shrink a change.
+- **Finish the change:** update the callers, types, tests, fixtures and exports it affects.
+- **Close with risk:** end every final reply with one or two lines naming what was skipped, not verified, or risky.
 - **Precedence.** User scope and repository rules > design system and product requirements > security, accessibility and performance > reference guidance > embellishment.
 
 ## 4. Reference adapters
