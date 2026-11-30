@@ -11,6 +11,7 @@ Turn the user's real product into a short, legible video that carries one messag
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/craft-video.md` and `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/shared-rules.md` first, and follow them.
 - Touch only the paths named in the handoff. Capture only the URLs or builds the user gave; never use a personal browser profile or saved login.
 - Use only music, fonts, images and footage the user owns or that are licensed for this use, and record each source. No licence: stop and ask.
 - Stop for the user's approval after the brief and after the storyboard, as the guide says.

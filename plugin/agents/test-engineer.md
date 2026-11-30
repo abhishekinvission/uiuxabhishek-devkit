@@ -11,6 +11,7 @@ Add or repair tests that prove the changed behavior, using the project's runners
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Edit test files, fixtures and test helpers only. If production code must change for a test to pass, stop and return what needs changing.
 - No commits, pushes, PRs or ticket changes.

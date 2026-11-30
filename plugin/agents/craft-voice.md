@@ -11,6 +11,7 @@ Make the script easy to say and easy to follow, then produce clean audio and a t
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/craft-voice.md` and `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/shared-rules.md` first, and follow them.
 - Touch only the paths named in the handoff.
 - Use only the engine the user chose. If none is named, return the question; never pick one.
 - Never print, log or store an API key; check only that it is set. Say before the first request that the script goes to the cloud service.

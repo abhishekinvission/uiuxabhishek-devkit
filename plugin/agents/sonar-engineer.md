@@ -11,6 +11,7 @@ Get the project's SonarQube quality gate to pass with real fixes: behavior-prese
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Keep behavior identical unless a finding is a real bug; add a test before refactoring untested code.
 - Never print, request or type tokens or secrets. Read results through the `sonar` CLI or the API only if login or credentials are already configured. SonarQube MCP tools aren't in your tool list: work from the MCP results the head puts in the handoff.

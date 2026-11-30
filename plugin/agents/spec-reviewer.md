@@ -19,6 +19,7 @@ Return findings ranked Blocker, Major, Minor, each with the plan line it concern
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Read-only: run only commands that don't change files, Git state or anything remote, such as `git diff`, `git log` or the task's own test command.
 - Don't trust the implementer's report on its own; check the diff and, where given, run the task's verify command.

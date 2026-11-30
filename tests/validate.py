@@ -573,6 +573,7 @@ def check_agents(text, caps, groups):
         ext_roster = parse_roster("## 5." + read(os.path.join(SKILL, EXT_INDEX)).split("\n## Agents\n")[-1], caps)
         check(not set(ext_roster) & set(roster), f"agents in both SKILL.md §5 and {EXT_INDEX}")
         roster.update(ext_roster)
+    ext_names = set(ext_roster) if os.path.exists(os.path.join(SKILL, EXT_INDEX)) else set()
     helpers = parse_helpers()
     check(not set(helpers) & set(roster), f"helper agents also in the SKILL.md §5 roster: {sorted(set(helpers) & set(roster))}")
     check(all(access == "read-only" for access, _ in helpers.values()), "helper agents must be read-only")
@@ -607,7 +608,18 @@ def check_agents(text, caps, groups):
             check(ok, f"read-only agent {name} has write tools")
         lines = body.strip().splitlines()
         check(len(lines) <= AGENT_BODY_MAX_LINES, f"agents/{name}.md body has {len(lines)} lines")
-        check(not re.search(r"references/|templates/", body), f"agents/{name}.md contains guidance paths")
+        # Self-loading guides: one **Guides:** line, with ${CLAUDE_PLUGIN_ROOT} paths (substituted in agent bodies)
+        guide_lines = [l for l in lines if "**Guides:**" in l]
+        if check(len(guide_lines) == 1, f"agents/{name}.md needs exactly one **Guides:** line"):
+            paths = re.findall(r"`\$\{CLAUDE_PLUGIN_ROOT\}/([^`]+)`", guide_lines[0])
+            for p in paths:
+                check(os.path.isfile(os.path.join(PLUGIN, p)), f"agents/{name}.md Guides path missing: {p}")
+            want = ([f"skills/{SKILL_ID}/{EXT_INDEX[:-len('using-extensions.md')]}{name}.md",
+                     f"skills/{SKILL_ID}/{EXT_INDEX[:-len('using-extensions.md')]}shared-rules.md"]
+                    if name in ext_names else [f"skills/{SKILL_ID}/SKILL.md"])
+            check(sorted(paths) == sorted(want), f"agents/{name}.md Guides must name {want}, got {paths}")
+        rest = "\n".join(l for l in lines if "**Guides:**" not in l)
+        check(not re.search(r"references/|templates/", rest), f"agents/{name}.md contains guidance paths")
         check(not [l for l in lines if l.lstrip().startswith("|") or "→" in l], f"agents/{name}.md contains a routing table")
     print(f"agents: {len(files)} agents ({len(helpers)} Craftforce helpers), {len(owners)} capabilities each owned by exactly one agent")
     return roster

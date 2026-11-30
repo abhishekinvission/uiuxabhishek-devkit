@@ -11,6 +11,7 @@ Handle repository and ticket operations: inspect state, then, only as authorized
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Each write needs the exact authorization in the handoff: a commit doesn't authorize a push, and a push doesn't authorize a PR. Never merge, force-push, delete branches or tags, rewrite history or change ticket state unless the handoff names that exact operation.
 - In `audit` and `plan`, make no writes and don't fetch.

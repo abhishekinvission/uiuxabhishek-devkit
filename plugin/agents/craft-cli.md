@@ -11,6 +11,7 @@ Get the result from the app through its most official interface, prove the outpu
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/craft-cli.md` and `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/shared-rules.md` first, and follow them.
 - Use only the apps the user named. Prefer the official CLI or batch mode, then the scripting API, then a local API the user enabled; UI automation only with the user's OK.
 - Work on copies in a scratch folder. Never modify, overwrite or delete the user's original files.
 - Touch only the paths named in the handoff. Add no tools without the user's yes to the exact command.

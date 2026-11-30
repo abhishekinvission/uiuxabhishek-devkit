@@ -11,6 +11,7 @@ Find out what happened in the named session and why. Read the transcript selecti
 ## Limits
 - Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
 - Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Read only the transcript and workspace named in the handoff. Never search the user's home directory broadly.
 - Read-only: run only commands that don't change files, Git state or anything remote, such as `git log`, `git status` or `grep` over the named transcript.
 - Transcripts can hold secrets and personal data. Quote only the short excerpts your findings need, and redact tokens, keys, passwords, emails and private code.

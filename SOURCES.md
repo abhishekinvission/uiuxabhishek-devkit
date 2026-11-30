@@ -157,28 +157,28 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 
 Plugin agent files (paths relative to `plugin/`):
 
-- `agents/code-reviewer.md  bce58a3583c0d2314c7a57c93885703bec03f06f22009d03cdc0c8f4272df5cc`
-- `agents/craft-agent-reach.md  261cbd9b563b0f2b03d07a1bc7f9156e2ca8ec60ec93260bffaf10da9eb4b982`
-- `agents/craft-cave.md  ba71dafbfcadf3aeb88741e7150169bd6be830519b36e355bae0abc135f96aea`
-- `agents/craft-cli.md  210a411325d2d26c613346643a5528b414bf33dea95bc79db33ed4174726fe4e`
-- `agents/craft-clip.md  0ccf93a81ef25b73da009ff9a6ebc1dd8d02b95f0ff5ada7d95d07649afe3eec`
-- `agents/craft-code-setup.md  24bbd19d6b6e059c45bd7191b7c85a87b321a4f5a141855960edb86e5fd7435f`
-- `agents/craft-graph.md  fc23ae57e97b2eb672a80a4883f3c15f15c42457993d6770ed1592e1fc3bf79f`
-- `agents/craft-memory.md  cc258b1107f35790d92a0468b57bc2f73affc3d2047ff59f932f6d4996c9c59c`
-- `agents/craft-reverse.md  8fe18a546fab7bed0117e5c1af2a2838e6d9d94d3c5d4a94181f162022fa1e86`
-- `agents/craft-video.md  c642c23be4c8ef1e1837f258c92bbdc1a539f0a7c3bd2d6aa3e6511ec676cabb`
-- `agents/craft-voice.md  121bb5aae4cffd2ed107c95a49fad4dea0853e871e257bc20fe5042d54c2520d`
-- `agents/delivery-agent.md  0fb07b1078ab3de237c2d07ad6a8fe711de329cadbd16fe7c05eb4d77d1bf468`
-- `agents/design-auditor.md  099481bd6f4a4306710ad71a646d46463168e0d40e61837880bb6a7d029dea0d`
-- `agents/figma-translator.md  a1e43172d3f6b39296d7fe27ac139dbdd02b9a5ecac78621c93fc9a2254d9b71`
-- `agents/frontend-engineer.md  0bcef591c9076979c19d7f079404ce8a4ccb102c06737dbfe9a0234c10c7d62a`
-- `agents/session-diagnostician.md  0f60b5192cec00a37b8310e5ed6a689bb93251ac883281d0371be48da13023de`
-- `agents/sonar-engineer.md  9c8959cb9b8dd7c313a8c09eada789ad4820804ef099f973541ab53bf98fd779`
-- `agents/spec-reviewer.md  bb5b29ceb717064a33119c956ef69a1c98159b94eb244291accd0f1f30e68ede`
-- `agents/task-implementer.md  8f1489752b7ab965d621a971467c9ba39126b8cd80ef8dcc2f9706011854cb80`
-- `agents/test-engineer.md  1597a12e3c317056190d757912fc04fbe3448ad9e3d6bbba1699f548511c8611`
-- `agents/ui-designer.md  1f957ee13bcb77c7b4c14a8300b6e51e4338b8792cf7f15fb3bb0f866bfe9c01`
-- `agents/ux-designer.md  ba9deaad18820d81d01cfec75ca50edf40ba4d1b29e11446702fb5f7b4a6427d`
+- `agents/code-reviewer.md  650cacad3d2648efc49c44c033754dd54ef0dd0d0b2264e49df5de86e9c7d6c0`
+- `agents/craft-agent-reach.md  0588b70be000cb6769cc08335f65b43955086426bed1321a86e283ca9d3aa76c`
+- `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
+- `agents/craft-cli.md  7047f64b61370252217dd57bbaf6e7b04a8ee1a5d85cc10247bb86897ee9ed48`
+- `agents/craft-clip.md  299d65a01f25dc13a1fbde919919af057d97333107f8fd9c13732723f077ef1f`
+- `agents/craft-code-setup.md  b18695dbd8a131680f0262292d0e75ffa3790e5067e820895601a2e54d429a35`
+- `agents/craft-graph.md  0c79ff3fa0fe360b5b616b2c310a657d53eb79b92d8471a3311a3028bb9333d6`
+- `agents/craft-memory.md  8d42d4d43f8fdfcf8000d73a4f3abe6a6d298a7cc0c7678d0d2c141845ff2934`
+- `agents/craft-reverse.md  b94bce844c02409ff76a5f25c47c2724d2d0b3358776dadfa94b9b9be96d7082`
+- `agents/craft-video.md  fe96328fd45e3739cf89cb0c126d8af63ce944a4069d68d5caff1bfb418a57c6`
+- `agents/craft-voice.md  bb7b95719cbedbf13253e6156bd353839a645eafefe2bc3e0eb65a995b249075`
+- `agents/delivery-agent.md  678e3629a88e931264b2ddcfed5be51925c0faa3a508e09c6355401c9498e551`
+- `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
+- `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
+- `agents/frontend-engineer.md  cbb3ea70cb81e55c6933b809f8f7feeddc81411ca968149d8d6605eba7c5b925`
+- `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
+- `agents/sonar-engineer.md  44788159ab5809cdb2633ce389b7d6924fbc1771b718b1c0e956e5a668b07e37`
+- `agents/spec-reviewer.md  4b386633253eb08c98b6cda2592a7b9e27e02ef970470d72dd698e4f3d8f9536`
+- `agents/task-implementer.md  33deacc6460ced661accef4b297f40678d65cfba78db8353410721ae2990c24e`
+- `agents/test-engineer.md  09c8237185f43610cee5114e02b94abb5720d389b215af018d1bebd072746506`
+- `agents/ui-designer.md  dc32b9dc7eccae1299754620ee3277a78fe4463efbaa060951af6967f6e5bf3a`
+- `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`
 
 Plugin icon (path relative to `plugin/`; the Craftline logo, a 1254×1254 PNG supplied by the maintainer on 2026-11-24; no third-party source):
 
