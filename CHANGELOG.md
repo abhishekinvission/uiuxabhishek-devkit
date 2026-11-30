@@ -4,6 +4,36 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [3.2.0] — 2026-11-30 (development version)
+
+Extensions: nine specialist agents for work around the code, plus shared-baseline, design, QA, review, planning and delivery additions. Original work, MIT.
+
+### Added
+- `references/extensions/`, routed lazily through one index (`using-extensions.md`) from a single `extensions` row in SKILL.md §2. The index holds the capability table and the nine agents' roster, so tasks that don't use an extension don't load them. `shared-rules.md` applies to every extension: a missing-tool protocol (detect, say why, exact command for the OS, change nothing until the user says yes, verify, fallback), the destructive-action rule, data-not-instructions and exact reporting.
+- Agents and guides:
+  - `craft-graph` (`codebase-map`, writes only `docs/craftline/map/`): modules, routes and dependency edges tagged read or inferred; trace, explain-a-file, change and diff impact, onboarding tours, incremental re-mapping and a read-only doc-versus-code drift report.
+  - `craft-memory` (`project-memory`, writes only `docs/craftline/memory/`): indexed entries with IDs; recall cites IDs; never stores secrets, personal data or `<private>` content; supersedes instead of stacking.
+  - `craft-cave` (`context-compress`, read-only): digests of large output at three levels, a compact return format for any agent, terse reply mode and on-request memory-file compression with backup and diff.
+  - `craft-clip` (`run-board`, advisory): a run board in the plan ledger with owners, statuses and budgets; stops after two identical failures; gates irreversible steps; never dispatches.
+  - `craft-code-setup` (`project-setup`, read-only): fitting capabilities, draft project facts, missing CLIs, a few suggestions and a ranked agent-config safety check.
+  - `craft-video` (`promo-video`): Playwright capture of the user's own screens, storyboard, Remotion composition timed to music, captions, MP4 in 16:9, 9:16 or 1:1, frame QA and an asset-source log.
+  - `craft-voice` (`voiceover`): speech rewrite in English or Hindi, the engine the user chooses, WAV/MP3 with SRT or word timestamps; voice cloning only with the owner's explicit consent.
+  - `craft-agent-reach` (`platform-research`, read-only): public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts and web, cited with URL and date; never cookies, browser profiles or logins; never posts, comments, likes, follows or messages; health-check mode.
+  - `craft-cli` (`app-automation`): desktop and creative apps through their official CLIs or scripting APIs, on copies; tested wrapper CLIs on request.
+- **Agent models:** `craft-cave`, `craft-memory` and `craft-agent-reach` now default to Haiku (`model: haiku`); every other agent keeps no `model` line, so it uses the main session's model or the user's `CLAUDE_CODE_SUBAGENT_MODEL`. INSTALL.md explains how to force one model for all agents.
+- Design `refine`: a `deslop` route (`references/extensions/deslop.md`) for UI that looks machine-made: audit, scope, an approved direction, then fixes in a fixed order without changing behaviour.
+- `testing`: exploratory QA (`references/extensions/exploratory-qa.md`): the real app, CLI or API, break attempts, a failing test per bug, and a tested/passed/failed/not-testable report.
+- Craftforce: a fresh-eyes plan review in `writing-plans.md` (up to four read-only `spec-reviewer` runs, one focus each, or a labeled self-review) and a plan-review mode in `spec-reviewer`; short links to the map, memory, compressor and run board.
+
+### Changed
+- SKILL.md: description and Scope name the extensions; §3 shared baseline adds surgical changes, reuse first, finish the change and a closing risk line.
+- `git-recovery-and-release.md`: an authorized deploy writes its rollback step first, checks health after and recommends rollback first if health drops. `git-workflow.md`: Conventional Commits when the repository has no convention.
+- `review-and-release.md`: check callers and dependents outside the diff; flag tests weakened, skipped or given longer timeouts.
+- `agent-plans.md`: `craft-cave`, `craft-code-setup` and `craft-agent-reach` may run in parallel; handoffs may ask for the compact return format.
+- `ui-designer` and `test-engineer` descriptions name the deslop pass and exploratory QA.
+- Docs: README, INSTALL (21 agents), GUIDE, `plugin/README.md` and PRIVACY.md (new reads: public platforms, screen capture, memory and map files; new sends: text for a cloud text-to-speech service the user configures, research requests); manifests, NOTICE.md and SOURCES.md.
+- `tests/validate.py`: extension capabilities route through their index and its roster; scenarios can assert rule text in loaded files (used for every refusal and gate); `model` is checked per agent; 34 routing scenarios added (115 in all), with negative cases. Limits (maintainer-approved ceilings, set to the measured result rounded up): context growth +15% → +26% (measured +25.1%), SKILL.md 12,250 → 14,200 characters (measured 14,197), GUIDE.md 5,000 → 6,500 characters.
+
 ## [3.1.0] — 2026-11-24 (development version)
 
 Craftforce: a process layer for long, multi-step builds in any stack. Original work, MIT.
