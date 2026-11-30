@@ -17,3 +17,4 @@ Bare names are in `references/extensions/`.
 The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.
 
 - `craft-graph` (writes map only): codebase-map
+- `craft-memory` (writes memory only): project-memory

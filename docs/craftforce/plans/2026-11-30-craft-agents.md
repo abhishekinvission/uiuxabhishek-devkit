@@ -46,7 +46,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: create `plugin/agents/craft-graph.md` (tools Read, Grep, Glob, Bash, Write; writes only the map folder); index roster `craft-graph (writes map only): codebase-map`
   - Verify: `python3 tests/validate.py` → agents check PASS
   - Commit: "Add the craft-graph agent"
-- [ ] 8. `project-memory` route and Craftmemory reference
+- [x] 8. `project-memory` route and Craftmemory reference
   - Files: `references/extensions/craft-memory.md` (index format with IDs, entries, recall, save rules, `<private>` rule, supersede, first-use commit/gitignore question, ledger boundary); row `project-memory`; scenarios `memory-recall` (rules: "cite"), `memory-private-not-stored` (rules: "<private>"), `memory-not-loaded`
   - Commit: "Add the project-memory route and Craftmemory guide"
 - [ ] 9. `craft-memory` agent · tools Read, Grep, Glob, Write, Edit · index roster `(writes memory only)` · Commit: "Add the craft-memory agent"
@@ -118,3 +118,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 5. done · 960c1ca · verified by `python3 tests/validate.py` → 82/82 scenarios PASS (gate phrase 'run board' collided with 'Azure Boards… dry run', renamed); expected until Tasks 6/36: shared-rules unrouted, SKILL.md 13,063 > 12,250, growth +18.9% > 15%
 - 6. done · 40ff5ff · verified by `python3 tests/validate.py` → graph-map, graph-drift-report, graph-not-loaded fail first, then PASS (validator fix: an index's **Use for** line no longer resets its folder); owner check clears in Task 7
 - 7. done · ae07157 · verified by `python3 tests/validate.py` → agents: 13, each capability owned once; only the Task 36 limits fail
+- 8. done · 426e814 · verified by `python3 tests/validate.py` → memory-recall and memory-private-not-stored fail first, then PASS with rules 'cite the entry IDs', '<private>', 'is never stored'; memory-not-loaded PASS
