@@ -21,4 +21,4 @@ When a task needs a command-line tool, app or library:
 Before deleting files or folders, dropping data, overwriting an original or rewriting history, state exactly what will be destroyed and wait for an explicit yes. Work on copies when the guide allows it. Git operations keep the gates in [git-workflow.md](../workflows/git-workflow.md) §2.
 
 ## Returning results
-Use the output format in the handoff. When the head asks for it, use the compact return format in `craft-cave.md`.
+Use the output format in the handoff. When the head asks for it, use the compact return format in [craft-cave.md](craft-cave.md).
