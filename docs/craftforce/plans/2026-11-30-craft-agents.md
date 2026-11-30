@@ -104,8 +104,8 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 35. Version 3.2.0 and CHANGELOG (mention the three Haiku agents) · `plugin.json`, SKILL.md `metadata.version`, CHANGELOG `[3.2.0]` (unreleased until you ask) · Commit: "3.2.0"
 - [x] 36. Limits per D1 (measured, capped) and D2 · `tests/validate.py` `MAX_CONTEXT_GROWTH`, `SKILL_MD_MAX_CHARS`, `GUIDE_MAX_CHARS` with a comment naming 3.2.0 · Commit: "Validator: limits for 3.2.0"
 - [x] 37. Full verification · `python3 tests/validate.py --cli` → ALL CHECKS PASSED; `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check` clean; throwaway plugin install lists 21 agents
-- [ ] 38. Outside-name scan and whole-branch review · scan `git diff main...craft-agents` for project, product and author names outside the tool allowlist, remove any; one read-only `code-reviewer` pass on the branch against the spec; fix findings (re-run Task 37)
-- [ ] 39. Report · branch, commits, files added and changed, exact commands and results, anything unverified
+- [x] 38. Outside-name scan and whole-branch review · scan `git diff main...craft-agents` for project, product and author names outside the tool allowlist, remove any; one read-only `code-reviewer` pass on the branch against the spec; fix findings (re-run Task 37)
+- [x] 39. Report · branch, commits, files added and changed, exact commands and results, anything unverified
 
 ## Open questions
 - none
@@ -150,3 +150,5 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 36. done · 3465415 · measured SKILL.md 14,197 chars and +25.1% growth (115 scenarios); caps set to 14,200 and +26% (rounded up, within the approved 14,500 / +26%); GUIDE cap applied in Task 32 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
 - 35. done · 6dd3e7f · verified by `python3 tests/validate.py` → manifest 3.2.0 = SKILL.md 3.2.0, ALL CHECKS PASSED; CHANGELOG [3.2.0] marked development version (no release requested)
 - 37. done · uncommitted · verified by `python3 tests/validate.py --cli` → ALL CHECKS PASSED (Skills CLI 1.7.6 and 1.9.0 discover craftline; git sandbox 30/30; updater sandbox 90/90; 115 scenarios, +25.1% of +26%); `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check main...craft-agents` clean; throwaway install → 1 skill, 21 agents
+- 38. done · 4c375ed · outside-name scan of `git diff main...craft-agents`: only allowed tool/platform names plus pre-existing credit lines; relabeled one bundled-source link (commit before this one). Whole-branch read-only code-reviewer: 0 Blocker, 2 Major, 9 Minor, 3 Nit, all fixed in 4c375ed; 3 negative scenarios added (qa-not-debugging, cave-not-copy, video-storyboard); gate-subset check proven by removing 'storyboard'. Re-verified: `python3 tests/validate.py --cli` → ALL CHECKS PASSED (118 scenarios, +25.8% of +26%, SKILL.md 14,365 of 14,400); `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check` clean. The Git sandbox twice hit a missing maintenance.lock in its temp repo; re-runs pass 30/30
+- 39. done · report given in chat
