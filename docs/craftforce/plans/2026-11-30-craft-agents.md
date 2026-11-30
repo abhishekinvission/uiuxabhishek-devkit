@@ -58,7 +58,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `references/extensions/craft-clip.md` (run-board section format, statuses, budget, two-identical-failures stop, loop flags, next-dispatch advice, irreversible-step gate, progress in the board); row `run-board`; scenarios `clip-run-board`, `clip-not-loaded`
   - Commit: "Add the run-board route and Craftclip guide"
 - [x] 13. `craft-clip` agent · tools Read, Grep, Glob, Edit · index roster `(writes run board only)` · Commit: "Add the craft-clip agent"
-- [ ] 14. `project-setup` route and CraftCodeSetup reference
+- [x] 14. `project-setup` route and CraftCodeSetup reference
   - Files: `references/extensions/craft-code-setup.md` (scan list, outputs, install commands, ranked agent-config safety check); row `project-setup`; scenarios `setup-recommend`, `setup-config-check` (rules: "allowlist"), `setup-not-loaded`
   - Commit: "Add the project-setup route and CraftCodeSetup guide"
 - [ ] 15. `craft-code-setup` agent · tools Read, Grep, Glob, Bash · index roster `(read-only)` · Commit: "Add the craft-code-setup agent"
@@ -124,3 +124,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 11. done · d0aed35 · verified by `python3 tests/validate.py` → agents: 15, read-only tools confirmed; only the Task 36 limits fail
 - 12. done · c1d0e55 · verified by `python3 tests/validate.py` → clip-run-board fails first, then PASS (rules 'two identical failures', 'irreversible', 'never dispatches'); signal 'run board status' implied audit, renamed 'update the run board'
 - 13. done · 0639b9b · verified by `python3 tests/validate.py` → agents: 16, each capability owned once; only the Task 36 limits fail
+- 14. done · be77172 · verified by `python3 tests/validate.py` → setup-recommend and setup-config-check fail first, then PASS (rules 'Project facts', 'Never writes', 'allowlist', 'untrusted content', 'Secrets in config')
