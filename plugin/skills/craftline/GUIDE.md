@@ -28,6 +28,7 @@
 | Project setup | which capabilities fit, project facts, missing CLIs, agent-config safety check | "Recommend setup for this project and audit our agent config." |
 | Video and voice | code-drawn promo videos (16:9, 9:16, 1:1) and voiceovers with timing files | "Make a 20-second 9:16 promo of the billing screens." |
 | Platform research | public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts; cited, read-only, no logins | "Summarize the launch talk's YouTube transcript, with sources." |
+| Feature teardown | how a web feature works, with evidence, turned into an original direction | "Feature teardown: how does the date picker work on our staging site?" |
 | Desktop apps | Blender, Inkscape, GIMP, LibreOffice, ffmpeg, melt, Audacity through their CLIs, on copies; wrapper CLIs | "Convert these docs to PDF with LibreOffice." |
 
 ## Control what it may do
@@ -49,7 +50,7 @@ It never merges, deploys, force-pushes, deletes or moves branches and tags, rewr
 
 ## Agents (Claude Code)
 
-With the Claude Code plugin, the main session can hand parts of a larger task to `ui-designer`, `ux-designer`, `design-auditor`, `figma-translator`, `frontend-engineer`, `test-engineer`, `code-reviewer`, `delivery-agent`, `task-implementer`, `sonar-engineer`, `spec-reviewer` and `session-diagnostician`, plus nine extension agents: `craft-graph`, `craft-memory`, `craft-cave`, `craft-clip`, `craft-code-setup`, `craft-video`, `craft-voice`, `craft-agent-reach` and `craft-cli`. Small tasks stay direct. Long plans run one fresh agent per task, tracked in a plan file so work resumes after compaction. Bigger ones get a plan first (who does what, in what order, which writes need your authorization), and nothing starts until you approve it. Read-only checks may run in parallel; delivery always runs last. Other tools run the same plan one step at a time.
+With the Claude Code plugin, the main session can hand parts of a larger task to `ui-designer`, `ux-designer`, `design-auditor`, `figma-translator`, `frontend-engineer`, `test-engineer`, `code-reviewer`, `delivery-agent`, `task-implementer`, `sonar-engineer`, `spec-reviewer` and `session-diagnostician`, plus ten extension agents: `craft-graph`, `craft-memory`, `craft-cave`, `craft-clip`, `craft-code-setup`, `craft-video`, `craft-voice`, `craft-agent-reach`, `craft-cli` and `craft-reverse`. Small tasks stay direct. Long plans run one fresh agent per task, tracked in a plan file so work resumes after compaction. Bigger ones get a plan first (who does what, in what order, which writes need your authorization), and nothing starts until you approve it. Read-only checks may run in parallel; delivery always runs last. Other tools run the same plan one step at a time.
 
 ## Good to know
 
