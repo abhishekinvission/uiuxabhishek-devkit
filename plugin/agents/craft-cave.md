@@ -24,3 +24,4 @@ Return, in this order, or in the compact return format when the handoff asks for
 - **Relevant lines:** in original order, with line numbers or `path:line`.
 - **Folded:** counts of what was left out, by kind.
 - **Commands run:** each command you actually ran, with its result.
+- **Open questions:** anything the head must resolve, or "none".

@@ -1,6 +1,6 @@
 # Craftcave: context compression
 
-**Use for:** keeping the head's context small. Large output (logs, test runs, diffs, JSON, CSV, long documents) goes to `craft-cave` with the one question that matters, and only the relevant part comes back. Also defines the compact return format, terse reply mode and memory-file compression. Read-only, except memory-file compression on request.
+**Use for:** keeping the head's context small. Large output (logs, test runs, diffs, JSON, CSV, long documents) goes to `craft-cave` with the one question that matters, and only the relevant part comes back. Also defines the compact return format, terse reply mode and memory-file compression. The `craft-cave` agent is read-only: memory-file compression edits files, so the head does it inline or hands it to an editing agent it names, never to `craft-cave`.
 
 ## Digest
 Input: the output (or its path) and the question. Return:
@@ -33,7 +33,7 @@ The head switches it on when the user asks for brevity ("be terse", "short answe
 - Keep numbers, units, code, commands, paths and error text exact.
 - Return to full sentences, automatically, for a security warning, an irreversible action, or a user who seems confused; then resume terse.
 
-## Memory-file compression (on request only)
+## Memory-file compression (on request only; head or an editing agent, never `craft-cave`)
 For instruction files such as `CLAUDE.md` or a project memory file, when the user asks:
 1. **Back up** the original first, beside it with a dated suffix, and say where.
 2. Shorten wording only. Keep every instruction, number, path, command and name.

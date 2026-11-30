@@ -13,7 +13,7 @@ Extensions: nine specialist agents for work around the code, plus shared-baselin
 - Agents and guides:
   - `craft-graph` (`codebase-map`, writes only `docs/craftline/map/`): modules, routes and dependency edges tagged read or inferred; trace, explain-a-file, change and diff impact, onboarding tours, incremental re-mapping and a read-only doc-versus-code drift report.
   - `craft-memory` (`project-memory`, writes only `docs/craftline/memory/`): indexed entries with IDs; recall cites IDs; never stores secrets, personal data or `<private>` content; supersedes instead of stacking.
-  - `craft-cave` (`context-compress`, read-only): digests of large output at three levels, a compact return format for any agent, terse reply mode and on-request memory-file compression with backup and diff.
+  - `craft-cave` (`context-compress`, read-only): digests of large output at three levels, a compact return format for any agent and terse reply mode. Its guide also covers on-request memory-file compression with backup and diff, which the head (or an editing agent) does, since `craft-cave` never writes.
   - `craft-clip` (`run-board`, advisory): a run board in the plan ledger with owners, statuses and budgets; stops after two identical failures; gates irreversible steps; never dispatches.
   - `craft-code-setup` (`project-setup`, read-only): fitting capabilities, draft project facts, missing CLIs, a few suggestions and a ranked agent-config safety check.
   - `craft-video` (`promo-video`): Playwright capture of the user's own screens, storyboard, Remotion composition timed to music, captions, MP4 in 16:9, 9:16 or 1:1, frame QA and an asset-source log.
@@ -32,7 +32,7 @@ Extensions: nine specialist agents for work around the code, plus shared-baselin
 - `agent-plans.md`: `craft-cave`, `craft-code-setup` and `craft-agent-reach` may run in parallel; handoffs may ask for the compact return format.
 - `ui-designer` and `test-engineer` descriptions name the deslop pass and exploratory QA.
 - Docs: README, INSTALL (21 agents), GUIDE, `plugin/README.md` and PRIVACY.md (new reads: public platforms, screen capture, memory and map files; new sends: text for a cloud text-to-speech service the user configures, research requests); manifests, NOTICE.md and SOURCES.md.
-- `tests/validate.py`: extension capabilities route through their index and its roster; scenarios can assert rule text in loaded files (used for every refusal and gate); `model` is checked per agent; 34 routing scenarios added (115 in all), with negative cases. Limits (maintainer-approved ceilings, set to the measured result rounded up): context growth +15% → +26% (measured +25.1%), SKILL.md 12,250 → 14,200 characters (measured 14,197), GUIDE.md 5,000 → 6,500 characters.
+- `tests/validate.py`: extension capabilities route through their index and its roster; scenarios can assert rule text in SKILL.md or the files they load (used for every refusal and gate); every extension signal must also be in the gate row; `model` is checked per agent; 37 routing scenarios added (118 in all), with negative cases. Limits (maintainer-approved ceilings, set to the measured result rounded up): context growth +15% → +26% (measured +25.8%), SKILL.md 12,250 → 14,400 characters (measured 14,365), GUIDE.md 5,000 → 6,500 characters.
 
 ## [3.1.0] — 2026-11-24 (development version)
 

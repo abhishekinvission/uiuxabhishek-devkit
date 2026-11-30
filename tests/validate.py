@@ -56,8 +56,8 @@ AGENTS = ("codex", "gemini-cli", "github-copilot", "antigravity")
 SKILLS_CLI = "skills@1.7.6"  # the version INSTALL.md documents and the updater pins; newer CLIs change install paths
 SKILLS_CLI_LATEST = "skills@1.9.0"  # discovery must also work with the newest CLI checked
 UPLOAD_MAX_BYTES = 8 * 1024 * 1024  # Claude API skill upload limit
-SKILL_MD_MAX_CHARS = 14200  # 12000 → 12250 in 3.1.0 (sonar route); → 14200 in 3.2.0: measured 14,197 with the extensions gate row, §3 baseline lines, deslop and QA routes (maintainer-approved ceiling 14,500)
-MAX_CONTEXT_GROWTH = 26  # percent over the pre-router baseline, averaged over all scenarios (10 → 15 in 3.1.0 for the craftforce and sonar routes; → 26 in 3.2.0: measured +25.1% with the extensions layout, maintainer-approved ceiling +26%)
+SKILL_MD_MAX_CHARS = 14400  # 12000 → 12250 in 3.1.0 (sonar route); → 14400 in 3.2.0: measured 14,365 with the extensions gate row and roster pointer, §3 baseline lines, deslop and QA routes (maintainer-approved ceiling 14,500)
+MAX_CONTEXT_GROWTH = 26  # percent over the pre-router baseline, averaged over all scenarios (10 → 15 in 3.1.0 for the craftforce and sonar routes; → 26 in 3.2.0: measured +25.8% with the extensions layout, maintainer-approved ceiling +26%)
 GUIDE_MAX_CHARS = 6500  # raised from 5000 in 3.2.0 for the extension agents (approved 2026-11-30)
 UI_WORDS = {"ui", "page", "screen", "dashboard", "component", "frontend", "design", "interface", "view"}
 
@@ -256,7 +256,14 @@ def parse_router():
     caps = parse_rows(section, "")
     if os.path.exists(os.path.join(SKILL, EXT_INDEX)):  # extension rows load only through the SKILL.md gate row
         folder = os.path.dirname(EXT_INDEX) + "/"
-        for cap, segs in parse_rows(read(os.path.join(SKILL, EXT_INDEX)).split("## Agents")[0], folder, folder).items():
+        index_text = read(os.path.join(SKILL, EXT_INDEX))
+        check("\n## Agents\n" in index_text, f"{EXT_INDEX} needs its ## Agents roster heading")
+        phrase = lambda s: {p.strip() for p in s.split(",") if p.strip()}
+        gate = set().union(*(phrase(s["signals"]) for s in caps.get(EXT_GATE, [])))
+        for cap, segs in parse_rows(index_text.split("\n## Agents\n")[0], folder, folder).items():
+            for s in segs:  # a signal the gate row lacks can never be reached
+                check(s["cond"] or phrase(s["signals"]) <= gate,
+                      f"extension {cap} signals missing from the SKILL.md gate row: {sorted(phrase(s['signals']) - gate)}")
             check(cap not in caps, f"extension capability {cap} also in SKILL.md")
             for s in segs:
                 s["via"] = EXT_GATE
@@ -563,7 +570,7 @@ def parse_helpers():
 def check_agents(text, caps, groups):
     roster = parse_roster(text, caps)
     if os.path.exists(os.path.join(SKILL, EXT_INDEX)):
-        ext_roster = parse_roster("## 5." + read(os.path.join(SKILL, EXT_INDEX)).split("## Agents")[-1], caps)
+        ext_roster = parse_roster("## 5." + read(os.path.join(SKILL, EXT_INDEX)).split("\n## Agents\n")[-1], caps)
         check(not set(ext_roster) & set(roster), f"agents in both SKILL.md §5 and {EXT_INDEX}")
         roster.update(ext_roster)
     helpers = parse_helpers()

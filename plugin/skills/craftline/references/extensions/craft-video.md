@@ -27,7 +27,7 @@ Motion quality: [animate.md](../impeccable/reference/animate.md) for what moves 
 | Format | Size | Use |
 | --- | --- | --- |
 | 16:9 | 1920 × 1080 | site, YouTube, decks |
-| 9:16 | 1080 × 1920 | Reels, Shorts, stories |
+| 9:16 | 1080 × 1920 | vertical short-video feeds, stories |
 | 1:1 | 1080 × 1080 | feeds |
 
 Keep text inside the title-safe area (about 90% of the frame). In 9:16, keep text and key UI out of roughly the top 15% and bottom 20%, where platform controls sit.

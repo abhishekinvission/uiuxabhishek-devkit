@@ -10,9 +10,9 @@ Bare names are in `references/extensions/`.
 
 | ID | Route |
 | --- | --- |
-| `codebase-map` | codebase map, dependency graph, call path, change impact, onboarding tour, explain this file, drift report → `craft-graph.md` + `shared-rules.md` |
+| `codebase-map` | codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report → `craft-graph.md` + `shared-rules.md` |
 | `project-memory` | project memory, what did we decide, remember this decision → `craft-memory.md` + `shared-rules.md` |
-| `context-compress` | digest the log, compress this output, terse, compress the memory file → `craft-cave.md` + `shared-rules.md` |
+| `context-compress` | digest the log, compress this output, be terse, terse replies, compress the memory file → `craft-cave.md` + `shared-rules.md` |
 | `run-board` | update the run board, coordinate the run, runaway loop → `craft-clip.md` + `shared-rules.md` |
 | `project-setup` | recommend setup, agent config, mcp config → `craft-code-setup.md` + `shared-rules.md` |
 | `promo-video` | promo video, product video, remotion, storyboard → `craft-video.md` + `shared-rules.md` |

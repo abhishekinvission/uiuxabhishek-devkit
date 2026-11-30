@@ -116,19 +116,19 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
 - `references/craftforce/writing-plans.md  dc740160efc3225db2b6977cbee7c0e565b52a88791e0dfd5dc2684247cc9984`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
-- `references/extensions/craft-agent-reach.md  879d632f17244f7b6d61d4ee05179645f885d02703649e8ea4f267d3f2802ebc`
-- `references/extensions/craft-cave.md  103d991c22a5420ba176f1b100d0517790307830c0783f050217584b0f20f765`
+- `references/extensions/craft-agent-reach.md  5de774e3b8f29bc97ca9b31921b136212fed7abea09254382c5db2cb5abaaab7`
+- `references/extensions/craft-cave.md  73d1ccafd12bc93dd0873891a9cec0c739f94dac71fe17a9dd2f01b3517ab394`
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
 - `references/extensions/craft-clip.md  f2215117c4ac3555a49a5843fd8fe06957cd99c17e0d56d377f0974e3219d589`
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
-- `references/extensions/craft-video.md  26fe23ab9c4e01731eddadb1c0f9d9d9fc15c8c7cd5edd151f58940359b79c3c`
+- `references/extensions/craft-video.md  478d8084261002802c44d241a9b5f5b428da35e96c2f1efc9fb84437bdd528c5`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
-- `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  47c99e1ba644237220018f9143b9f182a8f200446b584e8c5b6fda8860545b76`
+- `references/extensions/shared-rules.md  52edef7c67ae07e54e10b43f0352967f6ae605f6f61a394a013a02548a330326`
+- `references/extensions/using-extensions.md  92aad7754183a9f499258dfab6fc760093635318ccbcde3db87ec6085e0cc7da`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
@@ -144,7 +144,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
 - `references/frontend/testing.md  a64e9fe97d8de875a9dce02ad22cbfbdc647b59a7286200d709cf3ec00d6498c`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
-- `references/workflows/agent-plans.md  ca99ac53234f19e3a088926c21f86fdedc319b04151326059bcdda1a069e8f00`
+- `references/workflows/agent-plans.md  b50480d11f26c0085c57f07177253f55a345ca8358d916aac4f2262d71eda347`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
 - `references/workflows/git-recovery-and-release.md  1247d89bb2f4fd3fa1e42a73ec46866367beb312f039b34c0325b1305e811b30`
 - `references/workflows/git-workflow.md  190f6ec34405672fa57504bec7794183724cb39fdbf8238f866de90382e16202`
@@ -157,11 +157,11 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 Plugin agent files (paths relative to `plugin/`):
 
 - `agents/code-reviewer.md  bce58a3583c0d2314c7a57c93885703bec03f06f22009d03cdc0c8f4272df5cc`
-- `agents/craft-agent-reach.md  87ab3c02879be42a681f87a78f12837c1a872123225bb8edb8245061110f1325`
-- `agents/craft-cave.md  b3b906bc66ea37338155a13946c37c73c473b7861c636afa465537eb5a569910`
+- `agents/craft-agent-reach.md  261cbd9b563b0f2b03d07a1bc7f9156e2ca8ec60ec93260bffaf10da9eb4b982`
+- `agents/craft-cave.md  ba71dafbfcadf3aeb88741e7150169bd6be830519b36e355bae0abc135f96aea`
 - `agents/craft-cli.md  210a411325d2d26c613346643a5528b414bf33dea95bc79db33ed4174726fe4e`
 - `agents/craft-clip.md  0ccf93a81ef25b73da009ff9a6ebc1dd8d02b95f0ff5ada7d95d07649afe3eec`
-- `agents/craft-code-setup.md  6f973e58a60725be0b7c14c82b130b038433670da362b5bd3326b108798543a0`
+- `agents/craft-code-setup.md  24bbd19d6b6e059c45bd7191b7c85a87b321a4f5a141855960edb86e5fd7435f`
 - `agents/craft-graph.md  fc23ae57e97b2eb672a80a4883f3c15f15c42457993d6770ed1592e1fc3bf79f`
 - `agents/craft-memory.md  cc258b1107f35790d92a0468b57bc2f73affc3d2047ff59f932f6d4996c9c59c`
 - `agents/craft-video.md  c642c23be4c8ef1e1837f258c92bbdc1a539f0a7c3bd2d6aa3e6511ec676cabb`

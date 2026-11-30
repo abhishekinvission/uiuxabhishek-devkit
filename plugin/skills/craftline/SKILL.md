@@ -67,7 +67,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `crud` | admin, crud, edit form, create edit delete → `admin-crud.md` |
 | `reports` | data table, pagination, filters, chart, export, csv, report page → `data-reports.md` |
 | `state` | state management, url state, shared state, store, persisted state → `state-management.md` |
-| `testing` | tests, unit test, e2e, playwright, cypress, vitest, jest, flaky test, coverage, qa, test the site, exploratory test, find bugs → `testing.md` · +qa, test the site, exploratory test, find bugs → [exploratory QA](references/extensions/exploratory-qa.md) |
+| `testing` | tests, unit test, e2e, playwright, cypress, vitest, jest, flaky test, coverage, qa, test the site, exploratory test, find bugs on the site → `testing.md` · +qa, test the site, exploratory test, find bugs on the site → [exploratory QA](references/extensions/exploratory-qa.md) |
 | `review` | code review, release readiness, pr readiness → `review-and-release.md` · +html rendering, innerhtml, auth, login, token, session, third-party script, redirect → `security.md` · +pr description → [PR template](templates/pr-description.md) |
 | `packages` | npm package, publishable, component library, shared component → `packages-and-components.md` |
 | `microfrontends` | microfrontend, module federation, remote module → `microfrontends.md` |
@@ -86,7 +86,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `ado` | azure devops, azure boards, ado, work item, dev.azure.com → `azure-devops-delivery.md` + `ado-configuration.md` + all of `tickets` |
 | `sonar` | sonarqube, sonarcloud, quality gate, code smell → `sonarqube.md` · +look up, analyse, analyze, set up, connect → `sonarqube-lookup-and-setup.md` |
 | `craftforce` | brainstorm, implementation plan, subagent, tdd, root cause, systematic debugging, worktree, finish branch, long-running, parallel agents, reviewer feedback, write a skill, craftforce → [index](references/craftforce/using-craftforce.md) |
-| `extensions` | craftline extensions, codebase map, dependency graph, call path, change impact, onboarding tour, explain this file, drift report, project memory, what did we decide, remember this decision, terse, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, voiceover, text to speech, tts, voice clone, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app → [index](references/extensions/using-extensions.md) |
+| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, voice clone, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app → [index](references/extensions/using-extensions.md) |
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
 
@@ -123,5 +123,6 @@ The main session is the **head**; agents never start agents. Small or single-cap
 - `delivery-agent` (writes when authorized): git, tickets, ado
 - `task-implementer` (edits): craftforce
 - `sonar-engineer` (edits): sonar
+- Extension agents: the roster in the [extensions index](references/extensions/using-extensions.md).
 
 Credits: [NOTICE.md](NOTICE.md) (Impeccable © Paul Bakaus, Apache-2.0; Apple Design © Emil Kowalski, MIT).

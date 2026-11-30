@@ -18,7 +18,7 @@ It reads only what your session can already access: your repository's files and 
 
 ## What it sends
 
-Craftline only sends data through your own signed-in tools, and only when you authorize that exact action. Examples are commits, branch pushes, draft pull requests, ticket comments, SonarQube analysis runs to your own server, the content of files you ask SonarQube to analyse, text you ask to have voiced by a cloud text-to-speech service you configure with your own key, and search queries and read requests to the public sites you ask it to research. It never posts on your behalf. It never sends anything to its author. The [plugin README](plugin/README.md#what-it-reads-and-sends) lists every kind of write.
+Craftline only sends data through your own signed-in tools, and only when you authorize that exact action. Examples are commits, branch pushes, draft pull requests, ticket comments, SonarQube analysis runs to your own server, the content of files you ask SonarQube to analyse, text you ask to have voiced by a cloud text-to-speech service you configure with your own key, and search queries and read requests to the public sites you ask it to research. On the platforms it researches, it never posts, comments, likes, follows or messages. When you approve adding a tool, your package manager contacts its registry; exploratory QA sends requests only to the environments you name. It never sends anything to its author. The [plugin README](plugin/README.md#what-it-reads-and-sends) lists every kind of write.
 
 ## Retention
 
