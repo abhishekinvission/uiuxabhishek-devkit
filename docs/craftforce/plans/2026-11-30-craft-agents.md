@@ -42,7 +42,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: create `references/extensions/craft-graph.md` (map, query, incremental, trace, explain-a-file, onboarding tour, diff impact, drift report; output files `docs/craftline/map/map.md` and `map.json`; `read`/`inferred` edges); add row `codebase-map`; scenarios `graph-map`, `graph-drift-report` (rules: "doc says"), `graph-not-loaded` (a code review must not load it)
   - Verify: `python3 tests/validate.py` → new scenarios PASS
   - Commit: "Add the codebase-map route and CraftGraph guide"
-- [ ] 7. `craft-graph` agent
+- [x] 7. `craft-graph` agent
   - Files: create `plugin/agents/craft-graph.md` (tools Read, Grep, Glob, Bash, Write; writes only the map folder); index roster `craft-graph (writes map only): codebase-map`
   - Verify: `python3 tests/validate.py` → agents check PASS
   - Commit: "Add the craft-graph agent"
@@ -117,3 +117,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 4. done · 732df4d · verified by `python3 tests/validate.py` → links pass; checksum line added with Task 5
 - 5. done · 960c1ca · verified by `python3 tests/validate.py` → 82/82 scenarios PASS (gate phrase 'run board' collided with 'Azure Boards… dry run', renamed); expected until Tasks 6/36: shared-rules unrouted, SKILL.md 13,063 > 12,250, growth +18.9% > 15%
 - 6. done · 40ff5ff · verified by `python3 tests/validate.py` → graph-map, graph-drift-report, graph-not-loaded fail first, then PASS (validator fix: an index's **Use for** line no longer resets its folder); owner check clears in Task 7
+- 7. done · ae07157 · verified by `python3 tests/validate.py` → agents: 13, each capability owned once; only the Task 36 limits fail

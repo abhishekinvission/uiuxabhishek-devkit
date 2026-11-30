@@ -11,6 +11,7 @@ Bare names are in `references/extensions/`.
 | ID | Route |
 | --- | --- |
 | `codebase-map` | codebase map, dependency graph, call path, change impact, onboarding tour, explain this file, drift report → `craft-graph.md` + `shared-rules.md` |
+| `project-memory` | project memory, what did we decide, remember this decision → `craft-memory.md` + `shared-rules.md` |
 
 ## Agents
 The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.
