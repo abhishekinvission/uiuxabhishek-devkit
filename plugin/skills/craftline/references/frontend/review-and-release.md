@@ -4,7 +4,8 @@
 
 ## Scope and diff
 - Establish the intended change, source and target branches and the repository's policy. Read `git diff` against the target and `git status`.
-- Flag anything outside the stated scope: unrelated edits, generated files, disabled checks, lowered thresholds or new dependencies nobody asked for.
+- Flag anything outside the stated scope: unrelated edits, generated files, disabled checks, lowered thresholds, tests that were weakened, skipped or given longer timeouts, or new dependencies nobody asked for.
+- Check callers and dependents outside the diff that the change can break: search for every use of a changed export, signature, type, route, event or config key, and review those sites too.
 
 ## Review in this order
 1. **Correctness.** Does it do what the ticket or request says, on the happy path and the edge cases? Read the error paths, not only the success path.
