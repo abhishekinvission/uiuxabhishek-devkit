@@ -21,3 +21,4 @@ The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); age
 - `craft-graph` (writes map only): codebase-map
 - `craft-memory` (writes memory only): project-memory
 - `craft-cave` (read-only): context-compress
+- `craft-clip` (writes run board only): run-board

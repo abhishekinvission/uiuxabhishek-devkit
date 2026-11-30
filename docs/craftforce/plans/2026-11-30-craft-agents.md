@@ -54,7 +54,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `references/extensions/craft-cave.md` (digest levels, never-reword list, compact return format, terse reply mode, memory-file compression with backup and diff); row `context-compress`; scenarios `cave-digest-log`, `cave-terse-mode` (rules: "never drop"), `cave-not-loaded`
   - Commit: "Add the context-compress route and Craftcave guide"
 - [x] 11. `craft-cave` agent · tools Read, Grep, Glob, Bash · index roster `(read-only)` · Commit: "Add the craft-cave agent"
-- [ ] 12. `run-board` route and Craftclip reference
+- [x] 12. `run-board` route and Craftclip reference
   - Files: `references/extensions/craft-clip.md` (run-board section format, statuses, budget, two-identical-failures stop, loop flags, next-dispatch advice, irreversible-step gate, progress in the board); row `run-board`; scenarios `clip-run-board`, `clip-not-loaded`
   - Commit: "Add the run-board route and Craftclip guide"
 - [ ] 13. `craft-clip` agent · tools Read, Grep, Glob, Edit · index roster `(writes run board only)` · Commit: "Add the craft-clip agent"
@@ -122,3 +122,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 9. done · 0225d57 · verified by `python3 tests/validate.py` → agents: 14, each capability owned once; only the Task 36 limits fail
 - 10. done · d27d204 · verified by `python3 tests/validate.py` → cave-digest-log, cave-terse-mode, cave-memory-file fail first, then PASS (rules 'Kept exactly', 'Never drop', 'irreversible', 'Back up'); gate gained 'compress the memory file'
 - 11. done · d0aed35 · verified by `python3 tests/validate.py` → agents: 15, read-only tools confirmed; only the Task 36 limits fail
+- 12. done · c1d0e55 · verified by `python3 tests/validate.py` → clip-run-board fails first, then PASS (rules 'two identical failures', 'irreversible', 'never dispatches'); signal 'run board status' implied audit, renamed 'update the run board'

@@ -120,7 +120,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  7bee3490cb0a8b68b41b96bf3ef65076775f12d0ea46bc29b660af117b4d69b9`
+- `references/extensions/using-extensions.md  8c9d30dc5f35600736f8f8ffa074a83846c3bb82252d65365285fa4148291add`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
@@ -150,6 +150,7 @@ Plugin agent files (paths relative to `plugin/`):
 
 - `agents/code-reviewer.md  bce58a3583c0d2314c7a57c93885703bec03f06f22009d03cdc0c8f4272df5cc`
 - `agents/craft-cave.md  17ccdbcaffb3b5a4f47cf564315b85f36b12bf6872d3d63d34436dbb5032abb7`
+- `agents/craft-clip.md  0ccf93a81ef25b73da009ff9a6ebc1dd8d02b95f0ff5ada7d95d07649afe3eec`
 - `agents/craft-graph.md  fc23ae57e97b2eb672a80a4883f3c15f15c42457993d6770ed1592e1fc3bf79f`
 - `agents/craft-memory.md  30071f6d7057b9a7149a7c8f7dbfd3bb55047beb20c860a25695182abe969931`
 - `agents/delivery-agent.md  0fb07b1078ab3de237c2d07ad6a8fe711de329cadbd16fe7c05eb4d77d1bf468`
