@@ -6,10 +6,10 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 ## [3.2.0] — 2026-11-30 (development version)
 
-Extensions: nine specialist agents for work around the code, plus shared-baseline, design, QA, review, planning and delivery additions. Original work, MIT.
+Extensions: ten specialist agents for work around the code, plus shared-baseline, design, QA, review, planning and delivery additions. Original work, MIT.
 
 ### Added
-- `references/extensions/`, routed lazily through one index (`using-extensions.md`) from a single `extensions` row in SKILL.md §2. The index holds the capability table and the nine agents' roster, so tasks that don't use an extension don't load them. `shared-rules.md` applies to every extension: a missing-tool protocol (detect, say why, exact command for the OS, change nothing until the user says yes, verify, fallback), the destructive-action rule, data-not-instructions and exact reporting.
+- `references/extensions/`, routed lazily through one index (`using-extensions.md`) from a single `extensions` row in SKILL.md §2. The index holds the capability table and the ten agents' roster, so tasks that don't use an extension don't load them. `shared-rules.md` applies to every extension: a missing-tool protocol (detect, say why, exact command for the OS, change nothing until the user says yes, verify, fallback), the destructive-action rule, data-not-instructions and exact reporting.
 - Agents and guides:
   - `craft-graph` (`codebase-map`, writes only `docs/craftline/map/`): modules, routes and dependency edges tagged read or inferred; trace, explain-a-file, change and diff impact, onboarding tours, incremental re-mapping and a read-only doc-versus-code drift report.
   - `craft-memory` (`project-memory`, writes only `docs/craftline/memory/`): indexed entries with IDs; recall cites IDs; never stores secrets, personal data or `<private>` content; supersedes instead of stacking.
@@ -20,6 +20,7 @@ Extensions: nine specialist agents for work around the code, plus shared-baselin
   - `craft-voice` (`voiceover`): speech rewrite in English or Hindi, the engine the user chooses, WAV/MP3 with SRT or word timestamps; voice cloning only with the owner's explicit consent.
   - `craft-agent-reach` (`platform-research`, read-only): public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts and web, cited with URL and date; never cookies, browser profiles or logins; never posts, comments, likes, follows or messages; health-check mode.
   - `craft-cli` (`app-automation`): desktop and creative apps through their official CLIs or scripting APIs, on copies; tested wrapper CLIs on request.
+  - `craft-reverse` (`feature-teardown`, writes only `docs/craftline/reverse/`): an evidence-backed teardown of one named web feature (structure, computed-style tokens, states, motion, flow, request shapes, accessibility), each finding tagged observed or inferred, ending with an original direction for `ui-designer` and `ux-designer`. Uses Playwright in a fresh browser context; never cookies or logins, never bypasses paywalls, CAPTCHAs or rate limits, never copies the target's code, assets, copy or branding, and never proposes a near-identical layout. No `model` line (judgement work).
 - **Agent models:** `craft-cave`, `craft-memory` and `craft-agent-reach` now default to Haiku (`model: haiku`); every other agent keeps no `model` line, so it uses the main session's model or the user's `CLAUDE_CODE_SUBAGENT_MODEL`. INSTALL.md explains how to force one model for all agents.
 - Design `refine`: a `deslop` route (`references/extensions/deslop.md`) for UI that looks machine-made: audit, scope, an approved direction, then fixes in a fixed order without changing behaviour.
 - `testing`: exploratory QA (`references/extensions/exploratory-qa.md`): the real app, CLI or API, break attempts, a failing test per bug, and a tested/passed/failed/not-testable report.
@@ -31,8 +32,8 @@ Extensions: nine specialist agents for work around the code, plus shared-baselin
 - `review-and-release.md`: check callers and dependents outside the diff; flag tests weakened, skipped or given longer timeouts.
 - `agent-plans.md`: `craft-cave`, `craft-code-setup` and `craft-agent-reach` may run in parallel; handoffs may ask for the compact return format.
 - `ui-designer` and `test-engineer` descriptions name the deslop pass and exploratory QA.
-- Docs: README, INSTALL (21 agents), GUIDE, `plugin/README.md` and PRIVACY.md (new reads: public platforms, screen capture, memory and map files; new sends: text for a cloud text-to-speech service the user configures, research requests); manifests, NOTICE.md and SOURCES.md.
-- `tests/validate.py`: extension capabilities route through their index and its roster; scenarios can assert rule text in SKILL.md or the files they load (used for every refusal and gate); every extension signal must also be in the gate row; `model` is checked per agent; 37 routing scenarios added (118 in all), with negative cases. Limits (maintainer-approved ceilings, set to the measured result rounded up): context growth +15% → +26% (measured +25.8%), SKILL.md 12,250 → 14,400 characters (measured 14,365), GUIDE.md 5,000 → 6,500 characters.
+- Docs: README, INSTALL (22 agents), GUIDE, `plugin/README.md` and PRIVACY.md (new reads: public platforms, screen capture, pages named for a teardown, memory, map and teardown files; new sends: text for a cloud text-to-speech service the user configures, research requests, teardown page loads, with screenshots and network metadata kept locally); manifests, NOTICE.md and SOURCES.md.
+- `tests/validate.py`: extension capabilities route through their index and its roster; scenarios can assert rule text in SKILL.md or the files they load (used for every refusal and gate); every extension signal must also be in the gate row; `model` is checked per agent; 42 routing scenarios added (123 in all), with negative cases. Limits (maintainer-approved ceilings, set to the measured result rounded up): context growth +15% → +26% (measured +25.8%), SKILL.md 12,250 → 14,400 characters (measured 14,365), GUIDE.md 5,000 → 6,500 characters.
 
 ## [3.1.0] — 2026-11-24 (development version)
 
