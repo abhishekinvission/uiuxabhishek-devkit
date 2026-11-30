@@ -126,7 +126,7 @@ Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenari
 - [x] 43. `plugin/agents/craft-reverse.md` (tools Read, Grep, Glob, Bash, Write; no `model` line) and its index roster line · Verify: agents 22, model check passes · Commit: "Add the craft-reverse agent"
 - [x] 44. Docs: INSTALL, README, `plugin/README.md` (table, reads and sends), GUIDE, PRIVACY, `plugin.json`, `marketplace.json` (21 → 22) · Verify: `python3 tests/validate.py` (install-docs, links, plugin layout) · Commit: "Docs: 22 agents and CraftReverse disclosure"
 - [x] 45. Provenance: SOURCES.md row and checksums, NOTICE.md (both copies, identical) · Commit with 44 or alone: "SOURCES and NOTICE for craft-reverse"
-- [ ] 46. CHANGELOG `[3.2.0]`: add CraftReverse, counts, scenarios · Commit: "CHANGELOG: craft-reverse in 3.2.0"
+- [x] 46. CHANGELOG `[3.2.0]`: add CraftReverse, counts, scenarios · Commit: "CHANGELOG: craft-reverse in 3.2.0"
 - [ ] 47. Limits (D-limits): measure, then set `MAX_CONTEXT_GROWTH = 30`, `SKILL_MD_MAX_CHARS` and `GUIDE_MAX_CHARS` to measured rounded up to the next 50 (≤ 15,500 and ≤ 6,800); stop and report if any measurement is above its ceiling · Commit: "Validator: limits for craft-reverse"
 - [ ] 48. Full verification: `python3 tests/validate.py --cli`; `claude plugin validate --strict ./plugin` and `.`; `git diff --check main...craft-agents`; throwaway install lists 22 agents; outside-name scan of the branch diff
 - [ ] 49. Live smoke test per D7/D8 in a scratch sample project (outside the repository), or the manual checklist
@@ -183,3 +183,4 @@ Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenari
 - 43. done · 3324715 · verified by `python3 tests/validate.py` → agents: 22, each capability owned once, no model line accepted; only the Task 47 limits fail
 - 44. done · 45f0da3 · verified by `python3 tests/validate.py` → install docs, links and plugin layout pass; GUIDE.md 6,675 chars (cap set in 47)
 - 45. done · 905bcdf · verified by `python3 tests/validate.py` → integrity passes; NOTICE.md already covers references/extensions/ and plugin/agents/ by folder, so both copies stay unchanged and identical
+- 46. done · f77dd7f · CHANGELOG [3.2.0] lists craft-reverse, 22 agents, 123 scenarios; limit numbers follow in 47
