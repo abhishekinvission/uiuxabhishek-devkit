@@ -157,13 +157,13 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 Plugin agent files (paths relative to `plugin/`):
 
 - `agents/code-reviewer.md  bce58a3583c0d2314c7a57c93885703bec03f06f22009d03cdc0c8f4272df5cc`
-- `agents/craft-agent-reach.md  a4630fdd75c0577434f164c23e27fe8f30800a541c60fa69de9f9a4f4c70ab0c`
-- `agents/craft-cave.md  17ccdbcaffb3b5a4f47cf564315b85f36b12bf6872d3d63d34436dbb5032abb7`
+- `agents/craft-agent-reach.md  87ab3c02879be42a681f87a78f12837c1a872123225bb8edb8245061110f1325`
+- `agents/craft-cave.md  b3b906bc66ea37338155a13946c37c73c473b7861c636afa465537eb5a569910`
 - `agents/craft-cli.md  210a411325d2d26c613346643a5528b414bf33dea95bc79db33ed4174726fe4e`
 - `agents/craft-clip.md  0ccf93a81ef25b73da009ff9a6ebc1dd8d02b95f0ff5ada7d95d07649afe3eec`
 - `agents/craft-code-setup.md  6f973e58a60725be0b7c14c82b130b038433670da362b5bd3326b108798543a0`
 - `agents/craft-graph.md  fc23ae57e97b2eb672a80a4883f3c15f15c42457993d6770ed1592e1fc3bf79f`
-- `agents/craft-memory.md  30071f6d7057b9a7149a7c8f7dbfd3bb55047beb20c860a25695182abe969931`
+- `agents/craft-memory.md  cc258b1107f35790d92a0468b57bc2f73affc3d2047ff59f932f6d4996c9c59c`
 - `agents/craft-video.md  c642c23be4c8ef1e1837f258c92bbdc1a539f0a7c3bd2d6aa3e6511ec676cabb`
 - `agents/craft-voice.md  121bb5aae4cffd2ed107c95a49fad4dea0853e871e257bc20fe5042d54c2520d`
 - `agents/delivery-agent.md  0fb07b1078ab3de237c2d07ad6a8fe711de329cadbd16fe7c05eb4d77d1bf468`

@@ -520,6 +520,7 @@ def check_scenarios(modes, caps, never, craft_floor, groups, text, roster):
 # ------------------------------------------------------------------- agents
 AGENT_KEYS = {"name", "description", "tools", "disallowedTools", "model", "color", "maxTurns", "skills",
               "memory", "background", "effort", "isolation"}  # documented for plugin agents (code.claude.com/docs/en/sub-agents)
+HAIKU_AGENTS = {"craft-cave", "craft-memory", "craft-agent-reach"}  # light, mechanical work; every other agent omits `model`
 WRITE_TOOLS = {"Edit", "Write", "NotebookEdit", "MultiEdit"}
 AGENT_BODY_MAX_LINES = 45
 
@@ -586,6 +587,8 @@ def check_agents(text, caps, groups):
         check(set(fields) <= AGENT_KEYS, f"agents/{name}.md has undocumented keys {set(fields) - AGENT_KEYS}")
         check(fields.get("name") == name and ":" not in name, f"agents/{name}.md name must match its file name")
         check(0 < len(fields.get("description", "")) <= 1024, f"agents/{name}.md description missing or too long")
+        want = "haiku" if name in HAIKU_AGENTS else None  # no `model` line (not even inherit) keeps the user's subagent default
+        check(fields.get("model") == want, f"agents/{name}.md model must be {want or 'absent'}, got {fields.get('model')!r}")
         tools = {t.strip() for t in fields.get("tools", "").split(",") if t.strip()}
         denied = {t.strip() for t in fields.get("disallowedTools", "").split(",") if t.strip()}
         if tools:

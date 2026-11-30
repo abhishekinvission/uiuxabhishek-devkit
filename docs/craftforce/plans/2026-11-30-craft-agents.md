@@ -94,7 +94,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 31. Agent plans · docs: `references/workflows/agent-plans.md` parallel-safe list adds `craft-cave`, `craft-code-setup`, `craft-agent-reach`; handoff may ask for the compact return format · Commit: "Agent plans: new read-only agents and compact returns"
 - [x] 32. GUIDE.md "what can you do" (per D2) · docs · Commit: "Guide: the nine extension agents"
 - [x] 33. README.md, INSTALL.md (12 → 21 agents), `plugin/README.md` (agents table, "What it reads and sends"), PRIVACY.md (per D3) · docs · Commit: "Docs: 21 agents and updated data disclosure"
-- [ ] 34. Manifests and provenance · `plugin/.claude-plugin/plugin.json` description and keywords, `.claude-plugin/marketplace.json` description, NOTICE.md (both copies identical), SOURCES.md rows and checksums for new or changed original files · Commit: "Manifests, NOTICE and SOURCES for 3.2.0"
+- [x] 34. Manifests and provenance · `plugin/.claude-plugin/plugin.json` description and keywords, `.claude-plugin/marketplace.json` description, NOTICE.md (both copies identical), SOURCES.md rows and checksums for new or changed original files · Commit: "Manifests, NOTICE and SOURCES for 3.2.0"
 - [ ] 34a. Agent models (D6)
   - Files: `tests/validate.py` (`AGENT_KEYS` already allows `model`; add `HAIKU_AGENTS = {"craft-cave", "craft-memory", "craft-agent-reach"}` and check that exactly these set `model: haiku` and no other agent has a `model` line); add `model: haiku` to the three agent files
   - Test first: add the check, see it fail on the three files, then add the lines
@@ -144,3 +144,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 31. done · 361857c · verified by `python3 tests/validate.py` → dispatch-rule phrases still present; scenarios unchanged
 - 32. done · cc96d2c + a1f7d4d · verified by `python3 tests/validate.py` → GUIDE.md within the approved 6,500 cap (D2 applied here, with a comment in validate.py); only the D1 limits fail (follow-up commit trimmed 19 characters the first commit left over)
 - 33. done · 89daf35 · verified by `python3 tests/validate.py` → install-docs, plugin-layout and directory-rules checks pass; PRIVACY.md and plugin/README.md list the new reads (public platforms, screen capture, memory and map files) and sends (cloud TTS text, research requests)
+- 34. done · 627e8d6 · verified by `python3 tests/validate.py` → integrity 116 checksums, NOTICE mirrors identical; `claude plugin validate --strict ./plugin` → passed
