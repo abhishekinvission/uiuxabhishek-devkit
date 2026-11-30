@@ -56,8 +56,8 @@ AGENTS = ("codex", "gemini-cli", "github-copilot", "antigravity")
 SKILLS_CLI = "skills@1.7.6"  # the version INSTALL.md documents and the updater pins; newer CLIs change install paths
 SKILLS_CLI_LATEST = "skills@1.9.0"  # discovery must also work with the newest CLI checked
 UPLOAD_MAX_BYTES = 8 * 1024 * 1024  # Claude API skill upload limit
-SKILL_MD_MAX_CHARS = 12250  # raised from 12000 in 3.1.0 for the sonar route
-MAX_CONTEXT_GROWTH = 15  # percent over the pre-router baseline, averaged over all scenarios (raised from 10 in 3.1.0 for the craftforce and sonar routes, then to 15 for the sonar lookup-and-setup condition)
+SKILL_MD_MAX_CHARS = 14200  # 12000 → 12250 in 3.1.0 (sonar route); → 14200 in 3.2.0: measured 14,197 with the extensions gate row, §3 baseline lines, deslop and QA routes (maintainer-approved ceiling 14,500)
+MAX_CONTEXT_GROWTH = 26  # percent over the pre-router baseline, averaged over all scenarios (10 → 15 in 3.1.0 for the craftforce and sonar routes; → 26 in 3.2.0: measured +25.1% with the extensions layout, maintainer-approved ceiling +26%)
 GUIDE_MAX_CHARS = 6500  # raised from 5000 in 3.2.0 for the extension agents (approved 2026-11-30)
 UI_WORDS = {"ui", "page", "screen", "dashboard", "component", "frontend", "design", "interface", "view"}
 

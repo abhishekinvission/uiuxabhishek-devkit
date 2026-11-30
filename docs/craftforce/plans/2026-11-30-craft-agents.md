@@ -100,7 +100,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Test first: add the check, see it fail on the three files, then add the lines
   - Verify: `python3 tests/validate.py` → agents check PASS
   - Commit: "Run craft-cave, craft-memory and craft-agent-reach on Haiku"
-- [ ] 34b. INSTALL.md "Agent models" note (docs): three light agents run on Haiku to save usage; every other agent uses the main session's model; one model for all: `CLAUDE_CODE_SUBAGENT_MODEL=<model>` plus `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (Claude Code v2.1.257 or later) · Commit: "INSTALL: agent models"
+- [x] 34b. INSTALL.md "Agent models" note (docs): three light agents run on Haiku to save usage; every other agent uses the main session's model; one model for all: `CLAUDE_CODE_SUBAGENT_MODEL=<model>` plus `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (Claude Code v2.1.257 or later) · Commit: "INSTALL: agent models"
 - [ ] 35. Version 3.2.0 and CHANGELOG (mention the three Haiku agents) · `plugin.json`, SKILL.md `metadata.version`, CHANGELOG `[3.2.0]` (unreleased until you ask) · Commit: "3.2.0"
 - [ ] 36. Limits per D1 (measured, capped) and D2 · `tests/validate.py` `MAX_CONTEXT_GROWTH`, `SKILL_MD_MAX_CHARS`, `GUIDE_MAX_CHARS` with a comment naming 3.2.0 · Commit: "Validator: limits for 3.2.0"
 - [ ] 37. Full verification · `python3 tests/validate.py --cli` → ALL CHECKS PASSED; `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check` clean; throwaway plugin install lists 21 agents
@@ -146,3 +146,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 33. done · 89daf35 · verified by `python3 tests/validate.py` → install-docs, plugin-layout and directory-rules checks pass; PRIVACY.md and plugin/README.md list the new reads (public platforms, screen capture, memory and map files) and sends (cloud TTS text, research requests)
 - 34. done · 627e8d6 · verified by `python3 tests/validate.py` → integrity 116 checksums, NOTICE mirrors identical; `claude plugin validate --strict ./plugin` → passed
 - 34a. done · c002ecf · verified by `python3 tests/validate.py` → model check fails on the three files first, then PASS; no other agent has a model line; `claude plugin validate --strict ./plugin` → passed
+- 34b. done · 1f64131 · verified by `python3 tests/validate.py` → install-docs check passes; minimum version v2.1.257 from code.claude.com/docs/en/sub-agents
