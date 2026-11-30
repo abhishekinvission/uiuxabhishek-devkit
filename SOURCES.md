@@ -115,6 +115,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
 - `references/craftforce/writing-plans.md  47727e26395f55cfaeb99d1b274e044e212e7efa80952a5a15a134043c2a617f`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
+- `references/extensions/craft-agent-reach.md  879d632f17244f7b6d61d4ee05179645f885d02703649e8ea4f267d3f2802ebc`
 - `references/extensions/craft-cave.md  103d991c22a5420ba176f1b100d0517790307830c0783f050217584b0f20f765`
 - `references/extensions/craft-clip.md  f2215117c4ac3555a49a5843fd8fe06957cd99c17e0d56d377f0974e3219d589`
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
@@ -123,7 +124,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-video.md  2a84adfa07f69963d73182cb5693b2d271ca853e984cf6accd70a4387acf96d7`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  afe756861a0800ccea499334824ff08cfe82a9c19cbb13cf8f5c155cc54e5f75`
+- `references/extensions/using-extensions.md  3162b7217a17dc7da1c743f28f0cea3d00df59fe07cdb218374d59724cac8e03`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`

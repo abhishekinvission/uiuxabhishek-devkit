@@ -17,6 +17,7 @@ Bare names are in `references/extensions/`.
 | `project-setup` | recommend setup, agent config, mcp config → `craft-code-setup.md` + `shared-rules.md` |
 | `promo-video` | promo video, product video, remotion, storyboard → `craft-video.md` + `shared-rules.md` |
 | `voiceover` | voiceover, text to speech, tts, voice clone → `craft-voice.md` + `shared-rules.md` |
+| `platform-research` | reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research → `craft-agent-reach.md` + `shared-rules.md` |
 
 ## Agents
 The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.
