@@ -132,6 +132,25 @@ Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenari
 - [x] 49. Live smoke test per D7/D8 in a scratch sample project (outside the repository), or the manual checklist
 - [x] 50. Report
 
+## Phase 3: self-loading guides for all 22 agents (still 3.2.0)
+Request (2026-11-30): every agent loads its own guidance when a handoff names none. Base: `craft-agents` @ e6a6aed. SKILL.md is not touched (14,496 / 14,500); if any step needs it, stop and ask. No merge, push or PR.
+Why: the Phase 2 smoke test showed `craft-graph`, `craft-memory` and `craft-reverse` improvising formats when dispatched by name without their guide.
+
+### Mechanism (checked 2026-11-30)
+code.claude.com/docs/en/plugins-reference: `${CLAUDE_PLUGIN_ROOT}` is substituted "anywhere in the Markdown body" of skill, command and agent content (not in Bash). Agents start in the user's project, so relative paths can't reach the plugin; the substituted absolute path can. Each agent gets one `Guides:` line in Limits:
+- Extension agents (10): "If the handoff lists no guidance files, read `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/<agent>.md` and `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/shared-rules.md` first."
+- Existing agents (12): "If the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` (and the index it links for your capability), then load only your capability's files."
+
+### Tasks
+- [ ] 51. Commit this phase · docs · Commit: "Plan self-loading agent guides"
+- [ ] 52. Validator, test first (`tests/validate.py`, `check_agents`): every agent body has exactly one `Guides:` line; an extension agent (index roster) names its own guide and `shared-rules.md`, every other agent names `SKILL.md`; each named `${CLAUDE_PLUGIN_ROOT}/…` path exists under `plugin/`; the existing "no guidance paths" rule now allows only that line. Verify: `python3 tests/validate.py` → 22 agents FAIL first
+- [ ] 53. Add the line to the 10 extension agents · Verify: those pass · Commit with 52: "Agents load their own guide when the handoff names none"
+- [ ] 54. Add the fallback line to the 12 existing agents · Verify: agents check PASS, body ≤ 45 lines · Commit: "Existing agents fall back to SKILL.md routing"
+- [ ] 55. CHANGELOG `[3.2.0]` addition; SOURCES.md checksums (agents) · Commit: "CHANGELOG and SOURCES: self-loading guides"
+- [ ] 56. Full verification: `python3 tests/validate.py --cli`; `claude plugin validate --strict ./plugin` and `.`; `git diff --check main...craft-agents`; outside-name scan
+- [ ] 57. Re-smoke, 2 runs: a fresh clone of the scratch sample project (`sample-shop-2`, same project-level isolation, no earlier map or memory files, nothing deleted), `craft-graph` and `craft-memory` dispatched directly by name with no guide in the handoff; confirm `docs/craftline/map/map.json` (with `sha`, `nodes`, `edges`) and `docs/craftline/memory/index.md` lines `- M-001 · <date> · <type> · <title> · entries/<slug>.md` with `entries/<slug>.md`
+- [ ] 58. Report, naming the extension agents not run live: `craft-clip`, `craft-video`, `craft-voice`, `craft-cli` (4 of 10; the other 6 ran in Phase 2)
+
 ## Open questions
 - none
 
