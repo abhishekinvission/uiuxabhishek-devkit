@@ -74,7 +74,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `references/extensions/craft-agent-reach.md` (hard rule verbatim, access-method order per platform, read-only on platforms, citations with URL and date, health check); row `platform-research`; scenarios `reach-youtube-transcript`, `reach-cookies-refused` (rules: "never reads, copies or uses browser cookies"), `reach-post-refused` (rules: "never post, comment, like, follow or message"), `reach-not-loaded`
   - Commit: "Add the platform-research route and CraftAgentReach guide"
 - [x] 21. `craft-agent-reach` agent · tools Read, Grep, Glob, Bash, WebFetch, WebSearch · index roster `(read-only)` · Commit: "Add the craft-agent-reach agent"
-- [ ] 22. `app-automation` route and CraftCLI reference
+- [x] 22. `app-automation` route and CraftCLI reference
   - Files: `references/extensions/craft-cli.md` (detect, interface order, scratch scripts, verify, copies only, wrapper CLI contract and tests); row `app-automation`; scenarios `cli-blender-render`, `cli-not-loaded`
   - Commit: "Add the app-automation route and CraftCLI guide"
 - [ ] 23. `craft-cli` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-cli agent"
@@ -132,3 +132,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 19. done · 313c901 · verified by `python3 tests/validate.py` → agents: 19; only the Task 36 limits fail
 - 20. done · 3b88b57 · verified by `python3 tests/validate.py` → reach-youtube-transcript, reach-cookies-refused, reach-post-refused, reach-health-check fail first, then PASS (the hard-rule sentence asserted verbatim); reach-not-loaded PASS after narrowing the gate from 'youtube' to 'youtube transcript/subtitles'
 - 21. done · 52df19b · verified by `python3 tests/validate.py` → agents: 20, read-only tools confirmed; only the Task 36 limits fail
+- 22. done · 3827f7f · verified by `python3 tests/validate.py` → cli-blender-render and cli-wrapper fail first, then PASS (rules 'copies', 'UI automation', 'JSON in', 'State file', 'end-to-end test'); cli-not-loaded PASS; gate gained melt, ffmpeg

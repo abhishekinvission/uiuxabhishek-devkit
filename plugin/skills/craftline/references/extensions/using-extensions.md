@@ -31,3 +31,4 @@ The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); age
 - `craft-video` (edits): promo-video
 - `craft-voice` (edits): voiceover
 - `craft-agent-reach` (read-only): platform-research
+- `craft-cli` (edits): app-automation
