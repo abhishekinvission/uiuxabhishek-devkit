@@ -107,13 +107,13 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/finishing-a-development-branch.md  35a3bef60992922ffdf2175b65e2da635b586fc2cb32acbf68ebfeffdefac5b5`
 - `references/craftforce/receiving-code-review.md  0112397e7fe261d63c110fd22817c150bfad69ba94325a080221f189ede2345f`
 - `references/craftforce/requesting-code-review.md  34b4a1030b1ab23247d7945ec77aaa4d747f8b5c5a6371f0a4326def6c29b841`
-- `references/craftforce/subagent-driven-development.md  ce271ac6a11c6232aae205c70a54eb4fe8724bd10665748c8008c44b8d53eb96`
+- `references/craftforce/subagent-driven-development.md  34bb8b782bc5945fbdeeea1c4780457ea66c7dc974feea2d19e70c4917f8a5cb`
 - `references/craftforce/systematic-debugging.md  373643b8c9648e837c44665e54c30d61610b0baaf98d6b0f7478b50bca9e4957`
 - `references/craftforce/test-driven-development.md  6ebbf74b191929601aeb5f4f1bbdcf81d418c1c1827fbe9ac83962f4422c4eaf`
-- `references/craftforce/using-craftforce.md  029ce6bc337a9f593cab8bc2b1cdfba0a5cbe78662f97f7beeb8621beb18f732`
+- `references/craftforce/using-craftforce.md  ddce677a407cb47cafb4fe4adafe9cb417c3d169b293bef9d8c400a2ec94d98b`
 - `references/craftforce/using-git-worktrees.md  a314d878032866d6af7e4a683c95dd940e5b207d5851d1611afd935e0991c8c3`
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
-- `references/craftforce/writing-plans.md  ee0c675a093555a82aa3f451918c767bb796148bc6af611c50287a5f1c17df96`
+- `references/craftforce/writing-plans.md  dc740160efc3225db2b6977cbee7c0e565b52a88791e0dfd5dc2684247cc9984`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
 - `references/extensions/craft-agent-reach.md  879d632f17244f7b6d61d4ee05179645f885d02703649e8ea4f267d3f2802ebc`
 - `references/extensions/craft-cave.md  103d991c22a5420ba176f1b100d0517790307830c0783f050217584b0f20f765`

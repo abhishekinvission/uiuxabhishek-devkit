@@ -31,7 +31,7 @@ Long sessions lose detail when the conversation is compacted or a new session st
 1. **The plan file is the ledger.** [writing-plans.md](writing-plans.md) saves the plan in the project (default `docs/craftforce/plans/<yyyy-mm-dd>-<topic>.md`, or the user's chosen path) with a checkbox per task.
 2. **Update after every task:** tick the box and append one line: `done · <short SHA or "uncommitted"> · verified by <command> → <result>`. Record blockers under `## Open questions`.
 3. **Keep the head thin.** The head keeps the plan path, the current task number and one-line results. Task details live in the plan and in fresh subagents ([subagent-driven-development.md](subagent-driven-development.md)), so the head's context grows slowly.
-4. **Resume protocol** (after compaction, a crash or a new session, or when unsure where you are): read the plan file; run `git status` and `git log --oneline -10` in the workspace; trust the files and Git over memory; continue at the first unticked task. Say which task you resumed from.
+4. **Resume protocol** (after compaction, a crash or a new session, or when unsure where you are): read the plan file; run `git status` and `git log --oneline -10` in the workspace; trust the files and Git over memory; continue at the first unticked task. Say which task you resumed from. If the project keeps a memory, recall what applies to that task ([craft-memory.md](../extensions/craft-memory.md)); save durable decisions there when a task finishes, never ledger progress.
 
 This reduces context loss; it doesn't guarantee unlimited runtime. Usage limits, permission prompts and questions still pause work, and the ledger is what lets it pick up again.
 

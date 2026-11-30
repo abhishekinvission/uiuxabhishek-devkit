@@ -85,7 +85,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 26. Exploratory QA (E)
   - Files: `references/extensions/exploratory-qa.md`; `testing` signals + `+qa, test the site, exploratory test, find bugs → [exploratory QA]`; `plugin/agents/test-engineer.md` description; scenarios `qa-exploratory`, `qa-not-loaded` (a unit-test request doesn't load it)
   - Commit: "Add exploratory QA to the testing route"
-- [ ] 27. Fresh-eyes plan review (B)
+- [x] 27. Fresh-eyes plan review (B)
   - Files: `references/craftforce/writing-plans.md` (after step 1 of Review and handoff); `references/craftforce/using-craftforce.md` table row "Plan review | fresh eyes, plan review, review the plan"; `plugin/agents/spec-reviewer.md` plan-review mode (per-task check unchanged; ≤ 45 lines); scenario `plan-review-fresh-eyes` (rules: "fresh-eyes")
   - Commit: "Craftforce: fresh-eyes plan review"
 - [ ] 28. Craftforce hooks · docs: `using-craftforce.md` resume protocol → Craftmemory; `writing-plans.md` → CraftGraph before planning; `subagent-driven-development.md` → Craftcave and Craftclip (short links only) · Commit: "Craftforce: link the map, memory, compressor and run board"
@@ -137,3 +137,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 24. done · 2ada94c · verified by `python3 tests/validate.py` → forms-direct rules fail first, then PASS; all scenarios otherwise unchanged
 - 25. done · 0aadd7b · verified by `python3 tests/validate.py` → deslop-pass fails first, then PASS (rules 'STOP for approval', the fix order, 'Never change product behaviour'); deslop-not-loaded keeps bolder.md
 - 26. done · 5e713d5 · verified by `python3 tests/validate.py` → qa-exploratory fails first, then PASS (rules 'failing test', 'could not be tested', 'double submit'); qa-not-loaded keeps a unit-test request off the QA guide
+- 27. done · 57b906a · verified by `python3 tests/validate.py` → plan-review-fresh-eyes fails first, then PASS (rule 'Fresh-eyes plan review' in the index); spec-reviewer body within 45 lines, per-task check unchanged

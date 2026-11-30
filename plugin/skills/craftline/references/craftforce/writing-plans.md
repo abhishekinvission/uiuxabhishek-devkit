@@ -24,6 +24,7 @@ Baseline: <test command> → <result>
 ```
 
 ## Rules for tasks
+- **Know the code first:** for unfamiliar or large code, build or refresh the codebase map ([craft-graph.md](../extensions/craft-graph.md)) and take paths, entry points and callers from it.
 - **2–5 minutes each**: one behavior, one test, one small change. Split anything bigger.
 - **Exact, not vague:** real file paths from the repository, real function names, real commands. No "update the relevant files", "add error handling as needed" or "TBD".
 - **Self-contained:** each task names everything it needs; a subagent reads only its task plus the header.
