@@ -50,7 +50,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `references/extensions/craft-memory.md` (index format with IDs, entries, recall, save rules, `<private>` rule, supersede, first-use commit/gitignore question, ledger boundary); row `project-memory`; scenarios `memory-recall` (rules: "cite"), `memory-private-not-stored` (rules: "<private>"), `memory-not-loaded`
   - Commit: "Add the project-memory route and Craftmemory guide"
 - [x] 9. `craft-memory` agent · tools Read, Grep, Glob, Write, Edit · index roster `(writes memory only)` · Commit: "Add the craft-memory agent"
-- [ ] 10. `context-compress` route and Craftcave reference
+- [x] 10. `context-compress` route and Craftcave reference
   - Files: `references/extensions/craft-cave.md` (digest levels, never-reword list, compact return format, terse reply mode, memory-file compression with backup and diff); row `context-compress`; scenarios `cave-digest-log`, `cave-terse-mode` (rules: "never drop"), `cave-not-loaded`
   - Commit: "Add the context-compress route and Craftcave guide"
 - [ ] 11. `craft-cave` agent · tools Read, Grep, Glob, Bash · index roster `(read-only)` · Commit: "Add the craft-cave agent"
@@ -120,3 +120,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 7. done · ae07157 · verified by `python3 tests/validate.py` → agents: 13, each capability owned once; only the Task 36 limits fail
 - 8. done · 426e814 · verified by `python3 tests/validate.py` → memory-recall and memory-private-not-stored fail first, then PASS with rules 'cite the entry IDs', '<private>', 'is never stored'; memory-not-loaded PASS
 - 9. done · 0225d57 · verified by `python3 tests/validate.py` → agents: 14, each capability owned once; only the Task 36 limits fail
+- 10. done · d27d204 · verified by `python3 tests/validate.py` → cave-digest-log, cave-terse-mode, cave-memory-file fail first, then PASS (rules 'Kept exactly', 'Never drop', 'irreversible', 'Back up'); gate gained 'compress the memory file'
