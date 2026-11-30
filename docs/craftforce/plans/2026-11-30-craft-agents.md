@@ -38,7 +38,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Test first: none (structure); existing scenarios must not change (watch `ado-dry-run` and `ado-backend-dry-run`, which matched a "run" signal in the draft)
   - Verify: `python3 tests/validate.py` → all 81 scenarios PASS
   - Commit: "Router: widen scope and add the Extensions table"
-- [ ] 6. `codebase-map` route and CraftGraph reference
+- [x] 6. `codebase-map` route and CraftGraph reference
   - Files: create `references/extensions/craft-graph.md` (map, query, incremental, trace, explain-a-file, onboarding tour, diff impact, drift report; output files `docs/craftline/map/map.md` and `map.json`; `read`/`inferred` edges); add row `codebase-map`; scenarios `graph-map`, `graph-drift-report` (rules: "doc says"), `graph-not-loaded` (a code review must not load it)
   - Verify: `python3 tests/validate.py` → new scenarios PASS
   - Commit: "Add the codebase-map route and CraftGraph guide"
@@ -116,3 +116,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 3. done · 748a198 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED, no scenario changed (the ext-index-only test runs in Task 5, once the index exists)
 - 4. done · 732df4d · verified by `python3 tests/validate.py` → links pass; checksum line added with Task 5
 - 5. done · 960c1ca · verified by `python3 tests/validate.py` → 82/82 scenarios PASS (gate phrase 'run board' collided with 'Azure Boards… dry run', renamed); expected until Tasks 6/36: shared-rules unrouted, SKILL.md 13,063 > 12,250, growth +18.9% > 15%
+- 6. done · 40ff5ff · verified by `python3 tests/validate.py` → graph-map, graph-drift-report, graph-not-loaded fail first, then PASS (validator fix: an index's **Use for** line no longer resets its folder); owner check clears in Task 7
