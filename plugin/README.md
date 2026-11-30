@@ -30,7 +30,7 @@ On earlier versions, add the marketplace first:
 
 ## Agents
 
-In Claude Code and Cowork, the main session plans larger tasks and hands parts to 12 specialist agents:
+In Claude Code and Cowork, the main session plans larger tasks and hands parts to 21 specialist agents:
 
 | Agent | Role |
 | --- | --- |
@@ -45,6 +45,15 @@ In Claude Code and Cowork, the main session plans larger tasks and hands parts t
 | `task-implementer` | Edits code for one plan task at a time, test first, in any stack |
 | `spec-reviewer` | Read-only: checks each Craftforce task does exactly what its plan says |
 | `session-diagnostician` | Read-only: reads a session transcript to explain what went wrong |
+| `craft-graph` | Maps the codebase (modules, routes, dependency edges); traces, change impact, onboarding tours, drift reports; writes only `docs/craftline/map/` |
+| `craft-memory` | Keeps project decisions and conventions in `docs/craftline/memory/`, recalled with entry IDs |
+| `craft-cave` | Read-only: digests large logs, test runs and diffs down to what answers the question |
+| `craft-clip` | Advisory: keeps a run board in the plan file and flags loops and repeated failures |
+| `craft-code-setup` | Read-only: recommends capabilities, project facts and missing tools; ranks agent-config risks |
+| `craft-video` | Builds promo videos from your real screens with Remotion, in 16:9, 9:16 or 1:1 |
+| `craft-voice` | Voiceovers with the text-to-speech engine you choose, plus timing files |
+| `craft-agent-reach` | Read-only research on public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs and podcasts; no logins or cookies |
+| `craft-cli` | Drives desktop and creative apps you name through their official CLIs, on copies |
 | `sonar-engineer` | Fixes SonarQube quality-gate failures and single findings: bugs, hotspots, code smells, coverage and its wiring; reads results through the `sonar` CLI |
 
 For long Craftforce plans, each task gets a fresh agent and two reviews (`spec-reviewer`, then `code-reviewer`), and progress is ticked in a plan file in your project, so the work picks up where it stopped after compaction or in a new session.
@@ -69,6 +78,9 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 - When you ask: ticket content from GitHub Issues, Jira, Linear or Azure Boards.
 - When you ask: Figma files, through your connected Figma tools.
 - When you ask: SonarQube results, through your configured scanner, API token or connector.
+- When you ask: public pages, posts, videos' subtitles and transcripts, and job listings on the platforms and sites you name, through public pages, official CLIs or an official API key you set. Never cookies, browser profiles or logins.
+- When you ask for a video: screens of the URLs or builds you give, captured in a browser.
+- When you ask: project memory and codebase-map files it keeps in your repository (`docs/craftline/`).
 - When you ask to diagnose a session: that session's local transcript files. They stay on your machine; a bug report is only drafted, with secrets and personal data redacted, and is never posted unless you ask.
 
 **What it can send.** It sends only when you authorize that exact action, and only through your own signed-in tools (`git`, `gh`, `glab`, `az`, or your connectors):
@@ -78,6 +90,8 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 - Links or comments on tickets.
 - A SonarQube analysis run with your own configured scanner, which uploads results to your SonarQube server.
 - The content of files you ask SonarQube to analyse, sent to your own SonarQube service.
+- Text you ask to have voiced, sent to a cloud text-to-speech service you configure with your own key (you're told before the first request). A local engine sends nothing.
+- Search queries and read requests to the public sites and official APIs you ask it to research. It never posts, comments, likes, follows or messages.
 
 It never changes a ticket's state unless you ask.
 
