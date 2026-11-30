@@ -65,7 +65,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 16. `promo-video` route and CraftVideo reference
   - Files: `references/extensions/craft-video.md` (flow, Craftline shot types written fresh, formats, frame QA, asset-source log); row `promo-video`; scenarios `video-promo`, `video-not-loaded`
   - Commit: "Add the promo-video route and CraftVideo guide"
-- [ ] 17. `craft-video` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-video agent"
+- [x] 17. `craft-video` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-video agent"
 - [ ] 18. `voiceover` route and Craftvoice reference
   - Files: `references/extensions/craft-voice.md` (speech rewrite, engine question, outputs and timing, consent rule, fallback); row `voiceover`; scenarios `voice-tts`, `voice-clone-consent` (rules: "consent"), `voice-not-loaded`
   - Commit: "Add the voiceover route and Craftvoice guide"
@@ -127,3 +127,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 14. done · be77172 · verified by `python3 tests/validate.py` → setup-recommend and setup-config-check fail first, then PASS (rules 'Project facts', 'Never writes', 'allowlist', 'untrusted content', 'Secrets in config')
 - 15. done · ad88d87 · verified by `python3 tests/validate.py` → agents: 17, read-only tools confirmed; only the Task 36 limits fail
 - 16. done · 91b65a9 · verified by `python3 tests/validate.py` → video-promo fails first, then PASS (rules '9:16', 'licensed', 'Frame QA'); video-not-loaded PASS; gate gained 'product video'
+- 17. done · 61ec1b0 · verified by `python3 tests/validate.py` → agents: 18; only the Task 36 limits fail

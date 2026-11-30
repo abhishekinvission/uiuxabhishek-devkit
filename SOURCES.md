@@ -121,8 +121,9 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
 - `references/extensions/craft-video.md  2a84adfa07f69963d73182cb5693b2d271ca853e984cf6accd70a4387acf96d7`
+- `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  91855b9446cc397306f95abd6d294417fae5ad1a81f8967151b7bc1ec87a8f5d`
+- `references/extensions/using-extensions.md  6b90a559b606773222e7473ad6de729b14bc0c21d5b8e0d27c9c886577d9e7f8`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
