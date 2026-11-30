@@ -90,7 +90,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Commit: "Craftforce: fresh-eyes plan review"
 - [x] 28. Craftforce hooks · docs: `using-craftforce.md` resume protocol → Craftmemory; `writing-plans.md` → CraftGraph before planning; `subagent-driven-development.md` → Craftcave and Craftclip (short links only) · Commit: "Craftforce: link the map, memory, compressor and run board"
 - [x] 29. Delivery (M) · docs: `git-recovery-and-release.md` deploy rollback and health check; `git-workflow.md` commit-message rule · scenario rules on `git-release` style prompt ("rollback") · Commit: "Git: rollback-first deploys and commit-message convention"
-- [ ] 30. code-reviewer (N) · docs: `references/frontend/review-and-release.md` (callers and dependents outside the diff; weakened, skipped or longer-timeout tests) · scenario rules ("outside the diff") · Commit: "Review: check callers outside the diff and weakened tests"
+- [x] 30. code-reviewer (N) · docs: `references/frontend/review-and-release.md` (callers and dependents outside the diff; weakened, skipped or longer-timeout tests) · scenario rules ("outside the diff") · Commit: "Review: check callers outside the diff and weakened tests"
 - [ ] 31. Agent plans · docs: `references/workflows/agent-plans.md` parallel-safe list adds `craft-cave`, `craft-code-setup`, `craft-agent-reach`; handoff may ask for the compact return format · Commit: "Agent plans: new read-only agents and compact returns"
 - [ ] 32. GUIDE.md "what can you do" (per D2) · docs · Commit: "Guide: the nine extension agents"
 - [ ] 33. README.md, INSTALL.md (12 → 21 agents), `plugin/README.md` (agents table, "What it reads and sends"), PRIVACY.md (per D3) · docs · Commit: "Docs: 21 agents and updated data disclosure"
@@ -140,3 +140,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 27. done · 57b906a · verified by `python3 tests/validate.py` → plan-review-fresh-eyes fails first, then PASS (rule 'Fresh-eyes plan review' in the index); spec-reviewer body within 45 lines, per-task check unchanged
 - 28. done · 3655a31 · verified by `python3 tests/validate.py` → links resolve; scenarios unchanged; only the Task 36 limits fail
 - 29. done · dabbe21 · verified by `python3 tests/validate.py` → git-release and git-plus-backend rules fail first, then PASS; git-workflow.md already required the repo's convention, so only the Conventional Commits fallback was added
+- 30. done · 97ccc6d · verified by `python3 tests/validate.py` → graph-not-loaded rules ('outside the diff', 'given longer timeouts') fail first, then PASS

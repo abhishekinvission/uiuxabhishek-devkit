@@ -6,7 +6,7 @@
 Before starting any agent, show a short plan: each agent's job, the order, what runs in parallel, and which writes need authorization. Ask any open question in the same message, then **end your turn**. Dispatch only after the user approves the plan in a later message. Authorizations in the original request (to commit, push or open a PR) cover those writes; they don't approve the plan.
 
 ## Order
-- Read-only agents (`design-auditor`, `code-reviewer`, `figma-translator`, and `delivery-agent` doing reads) may run in parallel.
+- Read-only agents (`design-auditor`, `code-reviewer`, `figma-translator`, `craft-cave`, `craft-code-setup`, `craft-agent-reach`, and `delivery-agent` doing reads) may run in parallel.
 - Editing agents run one at a time, in plan order, except independent tasks on disjoint files that each run in their own Git worktree ([dispatching-parallel-agents.md](../craftforce/dispatching-parallel-agents.md)). `delivery-agent` writes last, after every edit and review.
 - In `audit` and `plan`, only read-only work runs: design capabilities go to `design-auditor`, engineering ones to `code-reviewer`, and `git`, `tickets` and `ado` reads to `delivery-agent` with no writes.
 - In `implement` or `deliver`, a read-only agent's capability that needs edits goes, with its files, to the editing agent for that code.
@@ -17,7 +17,7 @@ Give each agent exactly:
 - the guidance files as absolute paths, resolved from SKILL.md §2, and nothing else to load;
 - the files and paths it may touch;
 - the authorizations granted, each naming the operation and target;
-- the output format: changed files or findings, commands run with results, open questions.
+- the output format: changed files or findings, commands run with results, open questions (or the compact return format in [craft-cave.md](../extensions/craft-cave.md) to keep the head thin).
 
 ## Merge
 When the agents return, give one summary: what changed (files, commits, PR), findings by severity, checks run with results, and open questions. Combine duplicates instead of pasting each agent's report. If an agent returns a question, ask the user before continuing that branch of the plan.

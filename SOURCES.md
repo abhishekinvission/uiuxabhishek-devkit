@@ -143,7 +143,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
 - `references/frontend/testing.md  a64e9fe97d8de875a9dce02ad22cbfbdc647b59a7286200d709cf3ec00d6498c`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
-- `references/workflows/agent-plans.md  9ec196f3c21a857bf3b6e435b011622c2663c770137485a1b6529098cc7bfda9`
+- `references/workflows/agent-plans.md  ca99ac53234f19e3a088926c21f86fdedc319b04151326059bcdda1a069e8f00`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
 - `references/workflows/git-recovery-and-release.md  1247d89bb2f4fd3fa1e42a73ec46866367beb312f039b34c0325b1305e811b30`
 - `references/workflows/git-workflow.md  190f6ec34405672fa57504bec7794183724cb39fdbf8238f866de90382e16202`
