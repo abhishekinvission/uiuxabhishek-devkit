@@ -282,13 +282,13 @@ def parse_router():
 
 def parse_rows(section, base, link_dir=""):
     """Capability rows "| `id` | signals → files · +cond → files |"; links resolve from link_dir (skill-relative)."""
-    caps = {}
+    caps, default = {}, base
     for line in section.splitlines():
-        b = re.search(r"bare names are in `([^`]+)`", line)
+        b = re.search(r"bare names are in `([^`]+)`", line, re.I)
         if b:
             base = b.group(1)
         elif line.startswith("**"):
-            base = ""
+            base = default  # a new **group** line resets to the caller's folder
         row = re.match(r"^\| `([\w-]+)` \| (.+) \|$", line)
         if not row:
             continue

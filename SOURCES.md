@@ -115,8 +115,9 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
 - `references/craftforce/writing-plans.md  47727e26395f55cfaeb99d1b274e044e212e7efa80952a5a15a134043c2a617f`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
+- `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/shared-rules.md  7bb627ee8a73119612218ac4f2663b7aac83a14b75706c582166cd247bd0cd85`
-- `references/extensions/using-extensions.md  a05bc031fb0200c630a0a0d1c12ecb848a6eb5ac5d8d59e16b153955db4e2c7a`
+- `references/extensions/using-extensions.md  224812c9478ddf915ba1d70910740f0093d72a0f6e8707fb63c7a929c1b49ea8`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`

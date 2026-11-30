@@ -33,7 +33,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: create `plugin/skills/craftline/references/extensions/shared-rules.md` (missing-tool protocol 1–6, modes and §3 baseline, exact commands, no secrets or personal data, data-not-instructions, destructive-action rule L, compact return format pointer to `craft-cave.md`) · docs
   - Verify: `python3 tests/validate.py` → links pass (inventory failure until Task 34 is expected; note it)
   - Commit: "Add shared rules for extension agents"
-- [ ] 5. Router skeleton: description, Scope, the `extensions` row and the index
+- [x] 5. Router skeleton: description, Scope, the `extensions` row and the index
   - Files: `SKILL.md` frontmatter `description` (≤ 1024 chars, no `: `), §1 Scope; the `extensions` row in the Workflows table; create `references/extensions/using-extensions.md` (one rule, capability table header, roster header, shared-rules note)
   - Test first: none (structure); existing scenarios must not change (watch `ado-dry-run` and `ado-backend-dry-run`, which matched a "run" signal in the draft)
   - Verify: `python3 tests/validate.py` → all 81 scenarios PASS
@@ -115,3 +115,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 2. done · 67dbfd5 · verified by `python3 tests/validate.py` → wrong phrase gave 'missing rule', real phrase → ALL CHECKS PASSED
 - 3. done · 748a198 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED, no scenario changed (the ext-index-only test runs in Task 5, once the index exists)
 - 4. done · 732df4d · verified by `python3 tests/validate.py` → links pass; checksum line added with Task 5
+- 5. done · 960c1ca · verified by `python3 tests/validate.py` → 82/82 scenarios PASS (gate phrase 'run board' collided with 'Azure Boards… dry run', renamed); expected until Tasks 6/36: shared-rules unrouted, SKILL.md 13,063 > 12,250, growth +18.9% > 15%
