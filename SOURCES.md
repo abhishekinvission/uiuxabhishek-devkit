@@ -124,6 +124,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
 - `references/extensions/craft-video.md  2a84adfa07f69963d73182cb5693b2d271ca853e984cf6accd70a4387acf96d7`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
+- `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
 - `references/extensions/using-extensions.md  47c99e1ba644237220018f9143b9f182a8f200446b584e8c5b6fda8860545b76`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
@@ -172,7 +173,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/spec-reviewer.md  8f8c3027f632b49453a360a5c8984131e750eac7fbe12e6accd193e9e50e76e9`
 - `agents/task-implementer.md  8f1489752b7ab965d621a971467c9ba39126b8cd80ef8dcc2f9706011854cb80`
 - `agents/test-engineer.md  b06b0a3989e2c0e4f9362bdabee47170fb3aa7de79707b71a6437ee702fcb973`
-- `agents/ui-designer.md  b747fdb31a98abae3cdfe776cc44c5122947891f076d9b88941901224d3f6a92`
+- `agents/ui-designer.md  1f957ee13bcb77c7b4c14a8300b6e51e4338b8792cf7f15fb3bb0f866bfe9c01`
 - `agents/ux-designer.md  ba9deaad18820d81d01cfec75ca50edf40ba4d1b29e11446702fb5f7b4a6427d`
 
 Plugin icon (path relative to `plugin/`; the Craftline logo, a 1254×1254 PNG supplied by the maintainer on 2026-11-24; no third-party source):

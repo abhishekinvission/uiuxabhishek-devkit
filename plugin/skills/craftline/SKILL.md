@@ -49,7 +49,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `onboarding` | onboarding, first-run, empty state → `onboard.md` |
 | `responsive` | responsive, mobile breakpoints, screen sizes → `adapt.md` · +native app, ios, android, swiftui, react native, expo, flutter → `adapt.native.md` |
 | `ui-performance` | slow ui, jank, layout shift, lcp → `optimize.md` |
-| `refine` | bland, bolder → `bolder.md` · too loud, tone down → `quieter.md` · simplify, declutter → `distill.md` · delight, personality → `delight.md` · wow effect → `overdrive.md` · polish, final pass → `polish.md` † |
+| `refine` | bland, bolder → `bolder.md` · too loud, tone down → `quieter.md` · simplify, declutter → `distill.md` · delight, personality → `delight.md` · wow effect → `overdrive.md` · polish, final pass → `polish.md` † · looks ai-generated, looks generic, vibecoded, machine-made, deslop, make it look designed → [deslop](references/extensions/deslop.md) |
 | `design-system` | design tokens, extract components → `extract.md` · +document design system → `document.md` |
 | `design-audit` | accessibility, a11y, wcag, contrast, keyboard navigation, ui audit → `audit.md` · +native app, ios, android, swiftui, react native, expo, flutter → `audit.native.md` |
 | `critique` | ux critique, heuristic review, design feedback → `critique.md` † |
