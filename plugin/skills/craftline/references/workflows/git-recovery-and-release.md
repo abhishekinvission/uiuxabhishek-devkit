@@ -49,6 +49,7 @@ Only when explicitly authorized for the named branches/tags, and only after a ch
   - Azure Repos has no release object: tag the commit and use the project's Azure Pipelines release process if one exists.
   - Other providers: tag, then give manual steps.
 - **Production:** publishing a non-draft release, package publishing or deployment needs explicit authorization for that version and environment, and any required approvals in the provider.
+- **When a deploy is authorized:** write the rollback step first (the exact command or provider action and the version to return to). After deploying, verify health (key pages or endpoints, error rates, logs) and report the results. If health drops, recommend rolling back first, before any forward fix.
 
 ## 5. Repository synchronization
 

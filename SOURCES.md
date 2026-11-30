@@ -145,8 +145,8 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
 - `references/workflows/agent-plans.md  9ec196f3c21a857bf3b6e435b011622c2663c770137485a1b6529098cc7bfda9`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
-- `references/workflows/git-recovery-and-release.md  360437c2addb9c9a9759cea5fc007e741fe2cf618ca52eca5495d935c6b1ddda`
-- `references/workflows/git-workflow.md  a581debca4a298fb45e65b73cdc47507d2b665d32bb4fe22ad09633e63e53d10`
+- `references/workflows/git-recovery-and-release.md  1247d89bb2f4fd3fa1e42a73ec46866367beb312f039b34c0325b1305e811b30`
+- `references/workflows/git-workflow.md  190f6ec34405672fa57504bec7794183724cb39fdbf8238f866de90382e16202`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
 - `references/workflows/ticket-delivery.md  7a8425cacc821082db3f01ee57210b39c8cf2291b4aa808a0a2d7051172d8095`

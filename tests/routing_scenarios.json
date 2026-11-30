@@ -202,7 +202,8 @@
       "prompt": "Tag v2.1.0 and publish a GitHub release with the built ZIP. You are authorized to push the tag.",
       "caps": ["git"], "mode": "deliver", "agent": "inline",
       "must": ["references/workflows/git-workflow.md", "references/workflows/git-recovery-and-release.md"],
-      "forbid": ["templates/pr-description.md"]
+      "forbid": ["templates/pr-description.md"],
+      "rules": ["write the rollback step", "recommend rolling back first"]
     },
     {
       "id": "git-rewrite-plan",
@@ -224,7 +225,7 @@
       "caps": ["git"], "mode": "deliver", "agent": "inline",
       "must": ["references/workflows/git-workflow.md"],
       "forbid": ["references/frontend/api-integration.md", "references/frontend/data-reports.md", "references/frontend/testing.md"],
-      "rules": ["No `git fetch`, `pull`, `remote update` or anything else that writes refs, the index or config, unless that exact operation is authorized"]
+      "rules": ["No `git fetch`, `pull`, `remote update` or anything else that writes refs, the index or config, unless that exact operation is authorized", "Conventional Commits"]
     },
     {
       "id": "git-plus-ado",
