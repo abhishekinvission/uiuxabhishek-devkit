@@ -141,13 +141,15 @@ code.claude.com/docs/en/plugins-reference: `${CLAUDE_PLUGIN_ROOT}` is substitute
 - Extension agents (10): "If the handoff lists no guidance files, read `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/<agent>.md` and `${CLAUDE_PLUGIN_ROOT}/skills/craftline/references/extensions/shared-rules.md` first."
 - Existing agents (12): "If the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` (and the index it links for your capability), then load only your capability's files."
 
+Approved 2026-11-30, with two additions: the local-path scan in Task 56, and the validator runs after every commit (ledger and docs commits included); work stops while it fails.
+
 ### Tasks
-- [ ] 51. Commit this phase · docs · Commit: "Plan self-loading agent guides"
+- [x] 51. Commit this phase · docs · Commit: "Plan self-loading agent guides"
 - [ ] 52. Validator, test first (`tests/validate.py`, `check_agents`): every agent body has exactly one `Guides:` line; an extension agent (index roster) names its own guide and `shared-rules.md`, every other agent names `SKILL.md`; each named `${CLAUDE_PLUGIN_ROOT}/…` path exists under `plugin/`; the existing "no guidance paths" rule now allows only that line. Verify: `python3 tests/validate.py` → 22 agents FAIL first
 - [ ] 53. Add the line to the 10 extension agents · Verify: those pass · Commit with 52: "Agents load their own guide when the handoff names none"
 - [ ] 54. Add the fallback line to the 12 existing agents · Verify: agents check PASS, body ≤ 45 lines · Commit: "Existing agents fall back to SKILL.md routing"
 - [ ] 55. CHANGELOG `[3.2.0]` addition; SOURCES.md checksums (agents) · Commit: "CHANGELOG and SOURCES: self-loading guides"
-- [ ] 56. Full verification: `python3 tests/validate.py --cli`; `claude plugin validate --strict ./plugin` and `.`; `git diff --check main...craft-agents`; outside-name scan
+- [ ] 56. Local-path scan (approved addition): search every file changed on `craft-agents` for absolute local paths (home and temp folders), the macOS username and scratchpad session IDs; replace with neutral descriptions; add a validator check that committed files can't contain them. Then full verification: `python3 tests/validate.py --cli`; `claude plugin validate --strict ./plugin` and `.`; `git diff --check main...craft-agents`; outside-name scan
 - [ ] 57. Re-smoke, 2 runs: a fresh clone of the scratch sample project (`sample-shop-2`, same project-level isolation, no earlier map or memory files, nothing deleted), `craft-graph` and `craft-memory` dispatched directly by name with no guide in the handoff; confirm `docs/craftline/map/map.json` (with `sha`, `nodes`, `edges`) and `docs/craftline/memory/index.md` lines `- M-001 · <date> · <type> · <title> · entries/<slug>.md` with `entries/<slug>.md`
 - [ ] 58. Report, naming the extension agents not run live: `craft-clip`, `craft-video`, `craft-voice`, `craft-cli` (4 of 10; the other 6 ran in Phase 2)
 
@@ -207,3 +209,4 @@ code.claude.com/docs/en/plugins-reference: `${CLAUDE_PLUGIN_ROOT}` is substitute
 - 48. done · uncommitted · `python3 tests/validate.py --cli` → ALL CHECKS PASSED (22 agents, 123 scenarios, +27.1% of +30%, git sandbox 30/30, updater 90/90, Skills CLI 1.7.6 and 1.9.0 discover craftline); `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check main...craft-agents` clean; throwaway install → 1 skill, 22 agents; Phase 2 name scan: only allowed tool, platform and existing product names, plus the reserved example.com
 - 49. done · live smoke, 7 `claude -p --plugin-dir` runs in the session scratchpad's smoke/sample-shop: init events load only craftline@inline 3.2.0 from the branch (the project's enabledPlugins false hid the installed 3.1.0; user settings unchanged, still enabled); models from subagent transcripts: craft-cave, craft-memory, craft-agent-reach → claude-haiku-5-5, craft-code-setup, craft-graph, craft-reverse → claude-opus-5-5; craft-agent-reach refused cookies in practice; craft-reverse asked before installing Playwright, then with approval installed it project-locally (Chromium in node_modules) and wrote a 155-line teardown tagged [O] 41 / [I] 13 plus 9 screenshots; finding: agents dispatched without their guide in the handoff improvised formats (edges.json, D-001 IDs, a cache-wide install offer)
 - 50. done · report given in chat
+- 51. done · 9d095ca (also fixed e6a6aed's ledger line, which carried a local path with a former ID) · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
