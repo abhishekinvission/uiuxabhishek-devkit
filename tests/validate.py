@@ -473,6 +473,9 @@ def check_scenarios(modes, caps, never, craft_floor, groups, text, roster):
             errs.append(f"outcome {outcome}")
         errs += [f"missing {f}" for f in sc["must"] if f not in files]
         errs += [f"loaded forbidden {f}" for f in sc["forbid"] if f in files]
+        # rules: phrases that must appear in SKILL.md or a loaded file, so refusals and gates are tested, not just loads
+        loaded = text + "".join(read(os.path.join(SKILL, f)) for f in files if os.path.isfile(os.path.join(SKILL, f)))
+        errs += [f'missing rule "{r}"' for r in sc.get("rules", []) if r not in loaded]
         errs += [f"loaded never-load {f}" for f in files if is_never(f, never)]
         if "ado" not in sc["caps"]:
             errs += [f"loaded ADO file {f}" for f in files if f in ado_files]

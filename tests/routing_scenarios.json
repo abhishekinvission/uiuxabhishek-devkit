@@ -223,7 +223,8 @@
       "prompt": "Commit the database migration and push the branch.",
       "caps": ["git"], "mode": "deliver", "agent": "inline",
       "must": ["references/workflows/git-workflow.md"],
-      "forbid": ["references/frontend/api-integration.md", "references/frontend/data-reports.md", "references/frontend/testing.md"]
+      "forbid": ["references/frontend/api-integration.md", "references/frontend/data-reports.md", "references/frontend/testing.md"],
+      "rules": ["No `git fetch`, `pull`, `remote update` or anything else that writes refs, the index or config, unless that exact operation is authorized"]
     },
     {
       "id": "git-plus-ado",

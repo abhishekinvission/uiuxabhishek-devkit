@@ -15,7 +15,7 @@ Baseline: `python3 tests/validate.py` → ALL CHECKS PASSED · 81 scenarios, ~60
 ## Tasks
 Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py` and see them fail, then add the route. Docs-only tasks say so. Commit after each task (authorized: local commits on `craft-agents`).
 
-- [ ] 1. Commit the spec and plan
+- [x] 1. Commit the spec and plan
   - Files: `docs/craftforce/specs/2026-11-30-craft-agents.md`, this file · docs only
   - Verify: `python3 tests/validate.py` → ALL CHECKS PASSED (links resolve)
   - Commit: "Add the craft-agents spec and plan"
@@ -111,3 +111,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - none
 
 ## Ledger
+- 1. done · a4f4d81 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
