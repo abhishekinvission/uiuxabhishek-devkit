@@ -122,7 +122,7 @@ Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenari
 ### Tasks
 - [x] 40. Commit the spec addendum and this phase · docs · Commit: "Plan the craft-reverse agent"
 - [x] 41. Scenarios first: `reverse-teardown`, `reverse-cookies-refused`, `reverse-paywall-refused`, `reverse-no-copy-refused` (each with `rules` on the refusal text), `reverse-not-loaded` ("Find the bug in my code.") · Verify: `python3 tests/validate.py` → the four positive/refusal scenarios FAIL, the negative passes · no commit (lands with 42)
-- [ ] 42. `references/extensions/craft-reverse.md` (targets, hard rules, Playwright method, observed/inferred tagging, output file and screenshots folder, "Original direction for our product"), index row `feature-teardown`, gate signals in SKILL.md · Verify: scenarios PASS; gate-subset check passes; directory-rules scan clean · Commit: "Add the feature-teardown route and CraftReverse guide"
+- [x] 42. `references/extensions/craft-reverse.md` (targets, hard rules, Playwright method, observed/inferred tagging, output file and screenshots folder, "Original direction for our product"), index row `feature-teardown`, gate signals in SKILL.md · Verify: scenarios PASS; gate-subset check passes; directory-rules scan clean · Commit: "Add the feature-teardown route and CraftReverse guide"
 - [ ] 43. `plugin/agents/craft-reverse.md` (tools Read, Grep, Glob, Bash, Write; no `model` line) and its index roster line · Verify: agents 22, model check passes · Commit: "Add the craft-reverse agent"
 - [ ] 44. Docs: INSTALL, README, `plugin/README.md` (table, reads and sends), GUIDE, PRIVACY, `plugin.json`, `marketplace.json` (21 → 22) · Verify: `python3 tests/validate.py` (install-docs, links, plugin layout) · Commit: "Docs: 22 agents and CraftReverse disclosure"
 - [ ] 45. Provenance: SOURCES.md row and checksums, NOTICE.md (both copies, identical) · Commit with 44 or alone: "SOURCES and NOTICE for craft-reverse"
@@ -179,3 +179,4 @@ Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenari
 - 39. done · report given in chat
 - 40. done · 120d442 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
 - 41. done · lands with 42 · verified by `python3 tests/validate.py` → reverse-teardown and the three refusal scenarios FAIL first; reverse-not-loaded PASS
+- 42. done · ff1207a · verified by `python3 tests/validate.py` → all 5 reverse scenarios PASS with refusal rules verbatim; gate-subset and directory-rules checks pass; owner and limits pending (43, 47)
