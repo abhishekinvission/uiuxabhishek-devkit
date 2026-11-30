@@ -123,7 +123,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
-- `references/extensions/craft-video.md  2a84adfa07f69963d73182cb5693b2d271ca853e984cf6accd70a4387acf96d7`
+- `references/extensions/craft-video.md  26fe23ab9c4e01731eddadb1c0f9d9d9fc15c8c7cd5edd151f58940359b79c3c`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`

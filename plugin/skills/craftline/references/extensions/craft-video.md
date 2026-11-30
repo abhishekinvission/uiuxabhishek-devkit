@@ -21,7 +21,7 @@
 - **Proof:** a quote, metric or logo row, held long enough to read.
 - **Close:** product name, one line and the call to action.
 
-Motion quality: [animate.md](../impeccable/reference/animate.md) for what moves and when, [Apple Design](../apple-design/SOURCE_SKILL.md) for springs and interruptible motion. Every move must lead the eye to the message.
+Motion quality: [animate.md](../impeccable/reference/animate.md) for what moves and when, the `fluid-motion` guidance ([SOURCE_SKILL.md](../apple-design/SOURCE_SKILL.md)) for springs and interruptible motion. Every move must lead the eye to the message.
 
 ## Formats
 | Format | Size | Use |
