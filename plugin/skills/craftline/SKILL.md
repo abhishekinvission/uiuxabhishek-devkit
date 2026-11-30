@@ -67,7 +67,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `crud` | admin, crud, edit form, create edit delete → `admin-crud.md` |
 | `reports` | data table, pagination, filters, chart, export, csv, report page → `data-reports.md` |
 | `state` | state management, url state, shared state, store, persisted state → `state-management.md` |
-| `testing` | tests, unit test, e2e, playwright, cypress, vitest, jest, flaky test, coverage → `testing.md` |
+| `testing` | tests, unit test, e2e, playwright, cypress, vitest, jest, flaky test, coverage, qa, test the site, exploratory test, find bugs → `testing.md` · +qa, test the site, exploratory test, find bugs → [exploratory QA](references/extensions/exploratory-qa.md) |
 | `review` | code review, release readiness, pr readiness → `review-and-release.md` · +html rendering, innerhtml, auth, login, token, session, third-party script, redirect → `security.md` · +pr description → [PR template](templates/pr-description.md) |
 | `packages` | npm package, publishable, component library, shared component → `packages-and-components.md` |
 | `microfrontends` | microfrontend, module federation, remote module → `microfrontends.md` |
