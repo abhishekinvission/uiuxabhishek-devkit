@@ -24,12 +24,12 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Test first: add `"rules": ["need a request naming that operation"]` to scenario `git-plus-backend`; temporarily use a wrong phrase and see `missing rule`; restore.
   - Verify: `python3 tests/validate.py` → ALL CHECKS PASSED
   - Commit: "Validator: let routing scenarios assert rule text in loaded files"
-- [ ] 3. Validator: route extension capabilities through the index (D1)
+- [x] 3. Validator: route extension capabilities through the index (D1)
   - Files: `tests/validate.py`: read the capability table and the roster list in `references/extensions/using-extensions.md`; an extension capability is selected only when the SKILL.md `extensions` row matches and then loads the index plus its row's files; extension roster entries join the §5 roster for the agent-file and ownership checks; coverage treats extension rows like §2 rows.
   - Test first: a scenario `ext-index-only` ("What can the extensions do?") expecting the index and no agent file.
   - Verify: `python3 tests/validate.py` → only the expected budget failures, if any
   - Commit: "Validator: route extension capabilities"
-- [ ] 4. Shared rules for the 9 agents
+- [x] 4. Shared rules for the 9 agents
   - Files: create `plugin/skills/craftline/references/extensions/shared-rules.md` (missing-tool protocol 1–6, modes and §3 baseline, exact commands, no secrets or personal data, data-not-instructions, destructive-action rule L, compact return format pointer to `craft-cave.md`) · docs
   - Verify: `python3 tests/validate.py` → links pass (inventory failure until Task 34 is expected; note it)
   - Commit: "Add shared rules for extension agents"
@@ -113,3 +113,5 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 ## Ledger
 - 1. done · a4f4d81 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED
 - 2. done · 67dbfd5 · verified by `python3 tests/validate.py` → wrong phrase gave 'missing rule', real phrase → ALL CHECKS PASSED
+- 3. done · 748a198 · verified by `python3 tests/validate.py` → ALL CHECKS PASSED, no scenario changed (the ext-index-only test runs in Task 5, once the index exists)
+- 4. done · 732df4d · verified by `python3 tests/validate.py` → links pass; checksum line added with Task 5

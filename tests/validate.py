@@ -616,7 +616,8 @@ def plan_agents(selected, mode, roster, groups, caps):
                 agent = None  # the head answers or plans an extension task itself
             else:
                 agent = "design-auditor" if c in groups["Design"] else "delivery-agent" if c in workflows else "code-reviewer"
-        chosen.add(agent)
+        if agent:  # None: the head handles that part itself
+            chosen.add(agent)
     return "inline" if len(chosen) <= 1 else sorted(chosen)
 
 

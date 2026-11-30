@@ -1,0 +1,16 @@
+# Extensions (index)
+
+**Use for:** work around the code rather than in it: mapping a codebase, project memory, compressing large output, coordinating a long run, recommending a project setup, promo videos, voiceover, reading public platforms, and driving desktop apps from the command line. Any repository and stack.
+
+## The one rule
+Load the **one** row whose signals match, plus [shared-rules.md](shared-rules.md). Never load the whole folder. Craftline's modes, gates and shared baseline ([SKILL.md](../../SKILL.md) §1, §3) beat anything here.
+
+## Capabilities
+Bare names are in `references/extensions/`.
+
+| ID | Route |
+| --- | --- |
+
+## Agents
+The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.
+

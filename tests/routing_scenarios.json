@@ -490,6 +490,7 @@
     {"id": "sonar-analyse-files", "prompt": "Analyse src/cart.ts with SonarQube after the fix.", "caps": ["sonar"], "mode": "implement", "agent": "inline", "must": ["references/workflows/sonarqube.md", "references/workflows/sonarqube-lookup-and-setup.md"], "forbid": []},
     {"id": "sonar-cli-setup", "prompt": "Set up the sonar CLI and connect SonarQube to Claude Code.", "caps": ["sonar"], "mode": "implement", "agent": "inline", "must": ["references/workflows/sonarqube.md", "references/workflows/sonarqube-lookup-and-setup.md"], "forbid": []},
     {"id": "sonar-single-rule", "prompt": "Fix SonarQube rule java:S1481 in OrderService.java.", "caps": ["sonar"], "mode": "implement", "agent": "inline", "must": ["references/workflows/sonarqube.md"], "forbid": ["references/workflows/sonarqube-lookup-and-setup.md"]},
-    {"id": "sonar-not-loaded", "prompt": "Add unit tests for the cart reducer.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/workflows/sonarqube.md"]}
+    {"id": "sonar-not-loaded", "prompt": "Add unit tests for the cart reducer.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/workflows/sonarqube.md"]},
+    {"id": "ext-index-only", "prompt": "What can the Craftline extensions do?", "caps": ["extensions"], "mode": "answer", "agent": "inline", "must": ["references/extensions/using-extensions.md"], "forbid": ["references/extensions/shared-rules.md"]}
   ]
 }
