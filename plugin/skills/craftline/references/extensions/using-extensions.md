@@ -27,3 +27,4 @@ The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); age
 - `craft-clip` (writes run board only): run-board
 - `craft-code-setup` (read-only): project-setup
 - `craft-video` (edits): promo-video
+- `craft-voice` (edits): voiceover
