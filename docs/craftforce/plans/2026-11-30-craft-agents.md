@@ -70,7 +70,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
   - Files: `references/extensions/craft-voice.md` (speech rewrite, engine question, outputs and timing, consent rule, fallback); row `voiceover`; scenarios `voice-tts`, `voice-clone-consent` (rules: "consent"), `voice-not-loaded`
   - Commit: "Add the voiceover route and Craftvoice guide"
 - [x] 19. `craft-voice` agent · tools Read, Grep, Glob, Edit, Write, Bash · index roster `(edits)` · Commit: "Add the craft-voice agent"
-- [ ] 20. `platform-research` route and CraftAgentReach reference
+- [x] 20. `platform-research` route and CraftAgentReach reference
   - Files: `references/extensions/craft-agent-reach.md` (hard rule verbatim, access-method order per platform, read-only on platforms, citations with URL and date, health check); row `platform-research`; scenarios `reach-youtube-transcript`, `reach-cookies-refused` (rules: "never reads, copies or uses browser cookies"), `reach-post-refused` (rules: "never post, comment, like, follow or message"), `reach-not-loaded`
   - Commit: "Add the platform-research route and CraftAgentReach guide"
 - [ ] 21. `craft-agent-reach` agent · tools Read, Grep, Glob, Bash, WebFetch, WebSearch · index roster `(read-only)` · Commit: "Add the craft-agent-reach agent"
@@ -130,3 +130,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 17. done · 61ec1b0 · verified by `python3 tests/validate.py` → agents: 18; only the Task 36 limits fail
 - 18. done · 52b8e95 · verified by `python3 tests/validate.py` → voice-tts and voice-clone-consent fail first, then PASS (rules 'Ask which engine', 'SRT', 'explicit consent', 'refuse'); one run hit a missing maintenance.lock in the Git sandbox's temp repo, two re-runs 30/30
 - 19. done · 313c901 · verified by `python3 tests/validate.py` → agents: 19; only the Task 36 limits fail
+- 20. done · 3b88b57 · verified by `python3 tests/validate.py` → reach-youtube-transcript, reach-cookies-refused, reach-post-refused, reach-health-check fail first, then PASS (the hard-rule sentence asserted verbatim); reach-not-loaded PASS after narrowing the gate from 'youtube' to 'youtube transcript/subtitles'

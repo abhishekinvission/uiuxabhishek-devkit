@@ -124,7 +124,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-video.md  2a84adfa07f69963d73182cb5693b2d271ca853e984cf6accd70a4387acf96d7`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/shared-rules.md  579ce463bbcc5fe0d843a88314df3da26ca378acd9e6ef427d9b26574189919c`
-- `references/extensions/using-extensions.md  3162b7217a17dc7da1c743f28f0cea3d00df59fe07cdb218374d59724cac8e03`
+- `references/extensions/using-extensions.md  ed036c67f11466a484bb9dd9f90be8c8240b51da82e70187adf0b98e1882e764`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
@@ -153,6 +153,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 Plugin agent files (paths relative to `plugin/`):
 
 - `agents/code-reviewer.md  bce58a3583c0d2314c7a57c93885703bec03f06f22009d03cdc0c8f4272df5cc`
+- `agents/craft-agent-reach.md  a4630fdd75c0577434f164c23e27fe8f30800a541c60fa69de9f9a4f4c70ab0c`
 - `agents/craft-cave.md  17ccdbcaffb3b5a4f47cf564315b85f36b12bf6872d3d63d34436dbb5032abb7`
 - `agents/craft-clip.md  0ccf93a81ef25b73da009ff9a6ebc1dd8d02b95f0ff5ada7d95d07649afe3eec`
 - `agents/craft-code-setup.md  6f973e58a60725be0b7c14c82b130b038433670da362b5bd3326b108798543a0`
