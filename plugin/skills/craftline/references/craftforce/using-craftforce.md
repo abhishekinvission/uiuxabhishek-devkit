@@ -10,6 +10,7 @@ Before acting on a build, fix, review or debugging request, check the table belo
 | 1. Understand | new feature, idea, "I want…", unclear request | [brainstorming.md](brainstorming.md) |
 | 2. Isolate | design approved, start building, worktree | [using-git-worktrees.md](using-git-worktrees.md) |
 | 3. Plan | implementation plan, break into tasks | [writing-plans.md](writing-plans.md) |
+| Plan review | fresh eyes, plan review, review the plan | Fresh-eyes plan review in [writing-plans.md](writing-plans.md) |
 | 4a. Build with agents | execute plan with subagents, long-running, hours | [subagent-driven-development.md](subagent-driven-development.md) |
 | 4b. Build inline | execute plan here, no subagents, cheaper | [executing-plans.md](executing-plans.md) |
 | Every code change | tdd, red-green, test first, bug fix | [test-driven-development.md](test-driven-development.md) |

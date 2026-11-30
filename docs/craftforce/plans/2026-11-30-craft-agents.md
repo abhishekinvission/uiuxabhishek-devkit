@@ -82,7 +82,7 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 25. Deslop pass (D)
   - Files: `references/extensions/deslop.md`; `refine` segment "looks ai-generated, looks generic, vibecoded, machine-made, deslop, make it look designed → [deslop]"; `plugin/agents/ui-designer.md` description; scenarios `deslop-pass`, `deslop-not-loaded` (a plain "make it bolder" stays on `bolder.md`)
   - Commit: "Add the deslop route to refine"
-- [ ] 26. Exploratory QA (E)
+- [x] 26. Exploratory QA (E)
   - Files: `references/extensions/exploratory-qa.md`; `testing` signals + `+qa, test the site, exploratory test, find bugs → [exploratory QA]`; `plugin/agents/test-engineer.md` description; scenarios `qa-exploratory`, `qa-not-loaded` (a unit-test request doesn't load it)
   - Commit: "Add exploratory QA to the testing route"
 - [ ] 27. Fresh-eyes plan review (B)
@@ -136,3 +136,4 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - 23. done · a42fe1b · verified by `python3 tests/validate.py` → agents: 21 (12 + 9), every capability owned once; only the Task 36 limits fail
 - 24. done · 2ada94c · verified by `python3 tests/validate.py` → forms-direct rules fail first, then PASS; all scenarios otherwise unchanged
 - 25. done · 0aadd7b · verified by `python3 tests/validate.py` → deslop-pass fails first, then PASS (rules 'STOP for approval', the fix order, 'Never change product behaviour'); deslop-not-loaded keeps bolder.md
+- 26. done · 5e713d5 · verified by `python3 tests/validate.py` → qa-exploratory fails first, then PASS (rules 'failing test', 'could not be tested', 'double submit'); qa-not-loaded keeps a unit-test request off the QA guide

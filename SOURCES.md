@@ -110,10 +110,10 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/subagent-driven-development.md  ce271ac6a11c6232aae205c70a54eb4fe8724bd10665748c8008c44b8d53eb96`
 - `references/craftforce/systematic-debugging.md  373643b8c9648e837c44665e54c30d61610b0baaf98d6b0f7478b50bca9e4957`
 - `references/craftforce/test-driven-development.md  6ebbf74b191929601aeb5f4f1bbdcf81d418c1c1827fbe9ac83962f4422c4eaf`
-- `references/craftforce/using-craftforce.md  53f0c6821ef6279e0152d6141a74c44653bc7691bb7265fbd663894dd2fff355`
+- `references/craftforce/using-craftforce.md  029ce6bc337a9f593cab8bc2b1cdfba0a5cbe78662f97f7beeb8621beb18f732`
 - `references/craftforce/using-git-worktrees.md  a314d878032866d6af7e4a683c95dd940e5b207d5851d1611afd935e0991c8c3`
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
-- `references/craftforce/writing-plans.md  47727e26395f55cfaeb99d1b274e044e212e7efa80952a5a15a134043c2a617f`
+- `references/craftforce/writing-plans.md  ee0c675a093555a82aa3f451918c767bb796148bc6af611c50287a5f1c17df96`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
 - `references/extensions/craft-agent-reach.md  879d632f17244f7b6d61d4ee05179645f885d02703649e8ea4f267d3f2802ebc`
 - `references/extensions/craft-cave.md  103d991c22a5420ba176f1b100d0517790307830c0783f050217584b0f20f765`
@@ -171,7 +171,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/frontend-engineer.md  0bcef591c9076979c19d7f079404ce8a4ccb102c06737dbfe9a0234c10c7d62a`
 - `agents/session-diagnostician.md  0f60b5192cec00a37b8310e5ed6a689bb93251ac883281d0371be48da13023de`
 - `agents/sonar-engineer.md  9c8959cb9b8dd7c313a8c09eada789ad4820804ef099f973541ab53bf98fd779`
-- `agents/spec-reviewer.md  8f8c3027f632b49453a360a5c8984131e750eac7fbe12e6accd193e9e50e76e9`
+- `agents/spec-reviewer.md  bb5b29ceb717064a33119c956ef69a1c98159b94eb244291accd0f1f30e68ede`
 - `agents/task-implementer.md  8f1489752b7ab965d621a971467c9ba39126b8cd80ef8dcc2f9706011854cb80`
 - `agents/test-engineer.md  1597a12e3c317056190d757912fc04fbe3448ad9e3d6bbba1699f548511c8611`
 - `agents/ui-designer.md  1f957ee13bcb77c7b4c14a8300b6e51e4338b8792cf7f15fb3bb0f866bfe9c01`
