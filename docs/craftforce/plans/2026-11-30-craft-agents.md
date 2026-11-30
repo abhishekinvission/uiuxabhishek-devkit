@@ -107,6 +107,31 @@ Routing tasks are test-first: add the scenarios, run `python3 tests/validate.py`
 - [x] 38. Outside-name scan and whole-branch review · scan `git diff main...craft-agents` for project, product and author names outside the tool allowlist, remove any; one read-only `code-reviewer` pass on the branch against the spec; fix findings (re-run Task 37)
 - [x] 39. Report · branch, commits, files added and changed, exact commands and results, anything unverified
 
+## Phase 2: CraftReverse (10th extension agent, still 3.2.0)
+Spec: the Addendum in the [spec](../specs/2026-11-30-craft-agents.md). Base: `craft-agents` @ ac6aadf. No merge, push or PR.
+Baseline: `python3 tests/validate.py --cli` → ALL CHECKS PASSED · 118 scenarios, +25.8% (cap +26%) · SKILL.md 14,365 / 14,400 · GUIDE.md 6,489 / 6,500.
+
+### Decisions needed (Phase 2)
+- **D7. Smoke-test method.** Claude Code 2.1.331 here supports `claude -p --plugin-dir <branch>/plugin`, so a live run is possible under your signed-in account (it uses your usage: about 7 short agent dispatches). `/tasks` needs the interactive UI, so in `-p` mode I'd confirm each subagent's model from its session transcript (the model field recorded per subagent message) instead. Your installed `craftline@uiuxabhishek` 3.1.0 plugin is also enabled; I'd check whether `--plugin-dir` takes precedence and, if both load, report it rather than disable yours. Alternative: skip the live run and give you the manual checklist.
+- **D8. Playwright for the craft-reverse smoke step.** Not installed here (no Python module, nothing cached). Under the missing-tool protocol `craft-reverse` must ask first. Options: (a) run it without Playwright and record that it stops and asks (tests the protocol, not the teardown); (b) you approve one exact command in your reply so the smoke run can do a real teardown of `https://example.com` (I'll state the exact command before running it).
+
+### Decisions (approved 2026-11-30)
+- **D7:** live run, `claude -p --plugin-dir <branch>/plugin` in a scratchpad sample project outside the repository. Disable the installed `craftline` plugin only through that project's own settings file (key checked against the Claude Code settings docs); never touch user settings or uninstall. If project-level disabling isn't possible, run anyway and report which copy handled each dispatch, with transcript evidence. Models from subagent transcripts. About 7 short runs.
+- **D8:** option (b). Playwright installed only in the scratch project (devDependency plus its Chromium). `craft-reverse` must detect it missing, explain, and show the exact command itself; the user has approved that install. Report that it asked first, verify the install, and teardown `https://example.com`. Delete nothing; report the scratch path and size.
+
+### Tasks
+- [ ] 40. Commit the spec addendum and this phase · docs · Commit: "Plan the craft-reverse agent"
+- [ ] 41. Scenarios first: `reverse-teardown`, `reverse-cookies-refused`, `reverse-paywall-refused`, `reverse-no-copy-refused` (each with `rules` on the refusal text), `reverse-not-loaded` ("Find the bug in my code.") · Verify: `python3 tests/validate.py` → the four positive/refusal scenarios FAIL, the negative passes · no commit (lands with 42)
+- [ ] 42. `references/extensions/craft-reverse.md` (targets, hard rules, Playwright method, observed/inferred tagging, output file and screenshots folder, "Original direction for our product"), index row `feature-teardown`, gate signals in SKILL.md · Verify: scenarios PASS; gate-subset check passes; directory-rules scan clean · Commit: "Add the feature-teardown route and CraftReverse guide"
+- [ ] 43. `plugin/agents/craft-reverse.md` (tools Read, Grep, Glob, Bash, Write; no `model` line) and its index roster line · Verify: agents 22, model check passes · Commit: "Add the craft-reverse agent"
+- [ ] 44. Docs: INSTALL, README, `plugin/README.md` (table, reads and sends), GUIDE, PRIVACY, `plugin.json`, `marketplace.json` (21 → 22) · Verify: `python3 tests/validate.py` (install-docs, links, plugin layout) · Commit: "Docs: 22 agents and CraftReverse disclosure"
+- [ ] 45. Provenance: SOURCES.md row and checksums, NOTICE.md (both copies, identical) · Commit with 44 or alone: "SOURCES and NOTICE for craft-reverse"
+- [ ] 46. CHANGELOG `[3.2.0]`: add CraftReverse, counts, scenarios · Commit: "CHANGELOG: craft-reverse in 3.2.0"
+- [ ] 47. Limits (D-limits): measure, then set `MAX_CONTEXT_GROWTH = 30`, `SKILL_MD_MAX_CHARS` and `GUIDE_MAX_CHARS` to measured rounded up to the next 50 (≤ 15,500 and ≤ 6,800); stop and report if any measurement is above its ceiling · Commit: "Validator: limits for craft-reverse"
+- [ ] 48. Full verification: `python3 tests/validate.py --cli`; `claude plugin validate --strict ./plugin` and `.`; `git diff --check main...craft-agents`; throwaway install lists 22 agents; outside-name scan of the branch diff
+- [ ] 49. Live smoke test per D7/D8 in a scratch sample project (outside the repository), or the manual checklist
+- [ ] 50. Report
+
 ## Open questions
 - none
 
