@@ -19,6 +19,7 @@ Bare names are in `references/extensions/`.
 | `voiceover` | voiceover, text to speech, tts, voice clone → `craft-voice.md` + `shared-rules.md` |
 | `platform-research` | reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research → `craft-agent-reach.md` + `shared-rules.md` |
 | `app-automation` | blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app → `craft-cli.md` + `shared-rules.md` |
+| `feature-teardown` | how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → `craft-reverse.md` + `shared-rules.md` |
 
 ## Agents
 The head dispatches these per [agent-plans.md](../workflows/agent-plans.md); agents never start agents. Small tasks run inline from the guide.

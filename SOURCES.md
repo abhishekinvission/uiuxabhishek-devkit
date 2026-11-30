@@ -123,12 +123,13 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  64062501411fb88bd60bea4f0302395e6f5bbcb3cb19df8bf019ce367d74bb40`
+- `references/extensions/craft-reverse.md  f24bf06f416afc203fb3f15915a11cbdaf1e628e356f368e8172e0cee2030dd4`
 - `references/extensions/craft-video.md  478d8084261002802c44d241a9b5f5b428da35e96c2f1efc9fb84437bdd528c5`
 - `references/extensions/craft-voice.md  e149856e57a7a169a01f10ba38daa01d40050cec12044ec4b7c9ce534664708b`
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
 - `references/extensions/shared-rules.md  52edef7c67ae07e54e10b43f0352967f6ae605f6f61a394a013a02548a330326`
-- `references/extensions/using-extensions.md  92aad7754183a9f499258dfab6fc760093635318ccbcde3db87ec6085e0cc7da`
+- `references/extensions/using-extensions.md  ff0753853c8f1e53599b38fa28a97864304dfdb83b28703458559ca852a5982e`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
