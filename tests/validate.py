@@ -928,6 +928,33 @@ def check_directory_rules():
           "and fetch-and-execute")
 
 
+def check_local_paths():
+    """No machine-specific paths, usernames or session IDs in tracked or new files (this file defines the patterns)."""
+    import getpass
+    user = getpass.getuser()
+    pats = [re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+"), re.compile(r"/private/(?:tmp|var)/"), re.compile(r"/var/folders/"),
+            re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")]
+    if len(user) >= 4 and user not in ("root", "runner"):
+        pats.append(re.compile(r"\b" + re.escape(user) + r"\b"))
+    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
+                         capture_output=True, text=True).stdout.split("\n")
+    hits, scanned = [], 0
+    for f in filter(None, out):
+        p = os.path.join(ROOT, f)
+        if f == "tests/validate.py" or not os.path.isfile(p):
+            continue
+        try:
+            text = open(p, encoding="utf-8").read()
+        except (UnicodeDecodeError, OSError):
+            continue  # binary files (the icon)
+        scanned += 1
+        for n, line in enumerate(text.splitlines(), 1):
+            if any(pt.search(line) for pt in pats):
+                hits.append(f"{f}:{n}")
+    check(not hits, f"local paths, usernames or session IDs in: {hits}")
+    print(f"local paths: {scanned} files scanned, no machine-specific paths, usernames or session IDs")
+
+
 def check_security():
     secret = re.compile(r"(ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|"
                         r"(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][^'\"]{8,})", re.I)
@@ -964,6 +991,7 @@ def main():
     check_coverage(caps, never)
     check_budget(text)
     check_security()
+    check_local_paths()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()
