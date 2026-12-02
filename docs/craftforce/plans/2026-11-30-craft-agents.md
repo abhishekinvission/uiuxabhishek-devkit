@@ -217,3 +217,18 @@ Approved 2026-11-30, with two additions: the local-path scan in Task 56, and the
 - 56. done · bdc043a · local-path scan: no hits in tracked files (only this plan's own task text, reworded); new check_local_paths scans tracked and new files for home/temp paths, the macOS username (read at runtime) and UUID session IDs, negative-tested for all three; e6a6aed's history still carries the scratch path (removed in 9d095ca; rewriting history needs approval) · `python3 tests/validate.py --cli` → ALL CHECKS PASSED; `claude plugin validate --strict ./plugin` and `.` → passed; `git diff --check` clean; name scan clean
 - 57. done · re-smoke, 2 `claude -p --plugin-dir` runs in a fresh clone (sample-shop-2, same project-level isolation, only craftline@inline 3.2.0 loaded); handoffs named no guide; both subagents read their guide and shared-rules.md first: craft-graph wrote map.json (sha = HEAD, built, 9 nodes, 12 edges tagged read/inferred) and map.md; craft-memory wrote index line '- M-001 · 2026-11-30 · decision · … · entries/integer-cents-prices.md' and the agreed entry format
 - 58. done · report given in chat
+
+### SHA map after the 2026-12-02 history rewrite
+Two plan lines were corrected in every commit snapshot from e6a6aed on (a local scratch path, and the quoted path patterns of Task 56), using the exact wording later commits wrote. Final files are unchanged. Ledger lines above cite the old SHAs; the new ones are:
+
+| Old | New | Commit |
+| --- | --- | --- |
+| e6a6aed | aa5a6bd | Plan ledger: craft-reverse verification and smoke test |
+| 9d095ca | 478cc11 | Plan self-loading agent guides |
+| 7edfe28 | 56c494f | Plan: approved additions for Phase 3 |
+| 091d121 | 2802ecc | Agents load their own guide when the handoff names none |
+| 185cc2a | a7634b4 | Plan ledger: tasks 52-54 |
+| 19514f1 | 31a0b70 | CHANGELOG: self-loading agent guides |
+| bdc043a | d43bf12 | Validator: no local paths, usernames or session IDs in tracked files |
+| faa6bf7 | ced559f | Plan ledger: tasks 55-56 |
+| c38014d | 05297e9 | Plan ledger: re-smoke and report |
