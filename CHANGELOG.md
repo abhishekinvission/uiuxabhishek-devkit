@@ -4,6 +4,19 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [3.2.1] — 2026-12-02 (stable release)
+
+Plugin directory review fixes. No routing or capability changes beyond Craftvoice.
+
+### Changed
+- **Craftvoice uses only the text-to-speech engine's built-in preset voices.** A request for a voice based on a specific person or a recording gets a preset voice instead.
+- **Natural delivery for every voiceover** (`references/extensions/craft-voice.md`, "Natural, human-like delivery"): voice choice from the engine's most natural presets with 2–3 short samples first; scripts written for the ear; pauses, emphasis, a 140–160 words-per-minute pace and a pronunciation list; locked voice and settings saved per project, rendered in paragraph chunks; a loudness finish at about −16 to −14 LUFS with true peak at or below −1 dBTP; a listening check that re-renders only failing lines. The `craft-voice` agent carries the same points.
+- **The security guide's dependency audit is worded without commands:** run the package manager's built-in audit or the scanner in CI.
+- CraftReverse's setup points to Playwright's own installation documentation, and GUIDE.md points to INSTALL.md for updates, instead of quoting commands.
+
+### Tests
+- `voice-preset-only` asserts the preset-voice rule for a request naming a person; `voice-natural` asserts the natural-delivery section. 124 routing scenarios.
+
 ## [3.2.0] — 2026-12-02 (stable release)
 
 Extensions: ten specialist agents for work around the code, plus shared-baseline, design, QA, review, planning and delivery additions. Original work, MIT.
@@ -17,7 +30,7 @@ Extensions: ten specialist agents for work around the code, plus shared-baseline
   - `craft-clip` (`run-board`, advisory): a run board in the plan ledger with owners, statuses and budgets; stops after two identical failures; gates irreversible steps; never dispatches.
   - `craft-code-setup` (`project-setup`, read-only): fitting capabilities, draft project facts, missing CLIs, a few suggestions and a ranked agent-config safety check.
   - `craft-video` (`promo-video`): Playwright capture of the user's own screens, storyboard, Remotion composition timed to music, captions, MP4 in 16:9, 9:16 or 1:1, frame QA and an asset-source log.
-  - `craft-voice` (`voiceover`): speech rewrite in English or Hindi, the engine the user chooses, WAV/MP3 with SRT or word timestamps; voice cloning only with the owner's explicit consent.
+  - `craft-voice` (`voiceover`): speech rewrite in English or Hindi, engine choice, WAV/MP3 with timing files (SRT or word timestamps).
   - `craft-agent-reach` (`platform-research`, read-only): public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts and web, cited with URL and date; never cookies, browser profiles or logins; never posts, comments, likes, follows or messages; health-check mode.
   - `craft-cli` (`app-automation`): desktop and creative apps through their official CLIs or scripting APIs, on copies; tested wrapper CLIs on request.
   - `craft-reverse` (`feature-teardown`, writes only `docs/craftline/reverse/`): an evidence-backed teardown of one named web feature (structure, computed-style tokens, states, motion, flow, request shapes, accessibility), each finding tagged observed or inferred, ending with an original direction for `ui-designer` and `ux-designer`. Uses Playwright in a fresh browser context; never cookies or logins, never bypasses paywalls, CAPTCHAs or rate limits, never copies the target's code, assets, copy or branding, and never proposes a near-identical layout. No `model` line (judgement work).
@@ -254,6 +267,7 @@ Tag `v1.0.0` (commit `dbb612c`), with the GitHub Release asset `uiuxabhishek-des
 - `f0b098f`: branding, ownership and licensing policy for integrating sources.
 - `8c7c9e5`, `93b5815`, `72d0bbf`: initial skill with Impeccable and Apple Design, the integration workflow and corrected install commands.
 
+[3.2.1]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.2.1
 [3.0.4]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.0.4
 [3.0.3]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.0.3
 [3.0.2]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.0.2

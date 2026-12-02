@@ -5,7 +5,7 @@ license: MIT for Craftline original work; bundled references keep their upstream
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "3.2.0"
+  version: "3.2.1"
 ---
 # Craftline
 
@@ -86,7 +86,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `ado` | azure devops, azure boards, ado, work item, dev.azure.com → `azure-devops-delivery.md` + `ado-configuration.md` + all of `tickets` |
 | `sonar` | sonarqube, sonarcloud, quality gate, code smell → `sonarqube.md` · +look up, analyse, analyze, set up, connect → `sonarqube-lookup-and-setup.md` |
 | `craftforce` | brainstorm, implementation plan, subagent, tdd, root cause, systematic debugging, worktree, finish branch, long-running, parallel agents, reviewer feedback, write a skill, craftforce → [index](references/craftforce/using-craftforce.md) |
-| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, voice clone, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
+| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
 

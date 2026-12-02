@@ -57,5 +57,5 @@ With the Claude Code plugin, the main session can hand parts of a larger task to
 - It follows your framework, design system and conventions and never imposes a style or library.
 - Missing tools: it says why each is needed, gives the exact command for your OS, and changes nothing until you say yes.
 - Impeccable's own tooling isn't bundled; its script steps become manual ones, such as offering directions for you to choose.
-- Update: `npx skills update craftline -g -y`. Plugin, Claude Chat and update notifications: INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
+- Updates for every install type (plugin, Skills CLI, Claude Chat, update notifications): INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
 - Credits and licenses: [NOTICE.md](NOTICE.md).

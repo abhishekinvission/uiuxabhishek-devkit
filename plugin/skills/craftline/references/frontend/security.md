@@ -47,7 +47,7 @@ const safe = /^https?:\/\//i.test(profile.website) ? profile.website : undefined
 - **Sending.** Name the target origin; never use `"*"` with sensitive data.
 
 ## Dependencies
-- Run the project's audit (`npm audit`, `pnpm audit`, `yarn npm audit`, or the scanner in CI) and triage by whether the vulnerable code is reachable.
+- Run the package manager's built-in audit, or the dependency scanner in CI, and triage by whether the vulnerable code is reachable.
 - Commit the lockfile. Before adding a package, check how well it's maintained, whether its manifest declares lifecycle hooks, and its size.
 
 ## Verify
