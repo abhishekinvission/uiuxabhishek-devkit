@@ -24,6 +24,8 @@ In Claude Code:
 /plugin install craftline@uiuxabhishek
 ```
 
+These commands work only in Claude Code (the terminal or the Desktop app's **Code** tab). In Claude Chat, upload the release ZIP instead: see [Claude.ai and Claude Desktop Chat](#claudeai-and-claude-desktop-chat).
+
 Or from a terminal: `claude plugin marketplace add abhishekinvission/uiuxabhishek-devkit`, then `claude plugin install craftline@uiuxabhishek`.
 
 - **What it installs.** The marketplace entry's source is `./plugin`, the repository's `plugin/` folder: `.claude-plugin/plugin.json`, `agents/` and `skills/craftline/` only. Maintainer files (`CLAUDE.md`, `.claude/`, `tests/`, `tools/`) are never installed.

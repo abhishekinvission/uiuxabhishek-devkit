@@ -20,6 +20,8 @@ Created and maintained by **Abhishek Rampal ([uiuxAbhishek](https://github.com/a
 /plugin install craftline@uiuxabhishek
 ```
 
+These commands work only in Claude Code (the terminal or the Desktop app's **Code** tab). In Claude Chat, upload the release ZIP instead: see [Claude.ai and Claude Desktop Chat](INSTALL.md#claudeai-and-claude-desktop-chat).
+
 The plugin is the repository's `plugin/` folder: `.claude-plugin/plugin.json`, `agents/` and `skills/` only, without the repository's maintainer files. It gives Claude Code the skill and the specialist agents, so don't also install the skill for Claude Code with `npx`. The Claude app can add the same marketplace; see [INSTALL.md](INSTALL.md#claude-app-add-marketplace).
 
 ### Codex, Gemini CLI, GitHub Copilot and Antigravity: the Skills CLI
