@@ -4,7 +4,7 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
-## [3.2.0] — 2026-11-30 (development version)
+## [3.2.0] — 2026-12-02 (stable release)
 
 Extensions: ten specialist agents for work around the code, plus shared-baseline, design, QA, review, planning and delivery additions. Original work, MIT.
 
