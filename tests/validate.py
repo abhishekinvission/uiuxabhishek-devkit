@@ -58,7 +58,7 @@ SKILLS_CLI_LATEST = "skills@1.9.0"  # discovery must also work with the newest C
 UPLOAD_MAX_BYTES = 8 * 1024 * 1024  # Claude API skill upload limit
 SKILL_MD_MAX_CHARS = 14600  # 12000 → 12250 in 3.1.0 (sonar route); 3.2.0: measured 14,365 with the extensions → 14400, then 14,496 with craft-reverse → 14500 (maintainer ceiling 15,500); 3.3.0: 14,575 with the store-release row and owner (maintainer ceiling 14,600)
 MAX_CONTEXT_GROWTH = 30  # percent over the pre-router baseline, averaged over all scenarios (10 → 15 in 3.1.0; 3.2.0: → 26 for the extensions at a measured +25.8%, then → 30 by maintainer decision with craft-reverse at a measured +27.1%)
-GUIDE_MAX_CHARS = 6700  # 5000 → 6500 in 3.2.0 for the extension agents, then 6,675 with craft-reverse → 6700 (maintainer ceiling 6,800)
+GUIDE_MAX_CHARS = 6800  # 5000 → 6500 in 3.2.0 for the extension agents, then 6,675 with craft-reverse → 6700 (maintainer ceiling 6,800); 3.3.0: 6,799 with the secret-scan and store-release line (maintainer ceiling 6,800)
 UI_WORDS = {"ui", "page", "screen", "dashboard", "component", "frontend", "design", "interface", "view"}
 
 failures = []

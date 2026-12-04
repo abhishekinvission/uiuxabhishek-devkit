@@ -52,10 +52,10 @@ Formerly UIUX Abhishek DevKit (`uiuxabhishek-devkit`) and UIUX Abhishek Design (
 | **UX review** | Critiques, audits, UX copy, empty and error states, onboarding and edge cases |
 | **Accessibility and platforms** | WCAG audits, keyboard and contrast, responsive web, iOS, Android, React Native, Expo and Flutter |
 | **Fluid motion** | Purposeful animation, gestures, springs, sheets and reduced motion |
-| **Frontend engineering** | Pages, APIs, forms, CRUD, reports, state, tests, code review, packages and SEO |
+| **Frontend engineering** | Pages, APIs, forms, CRUD, reports, state, tests with replay proofs, code review, packages and SEO |
 | **Figma to code** | Frames and tokens mapped to your own components, with a visual diff |
 | **Frontend security** | XSS, CSP, tokens, CSRF, third-party scripts, secrets and dependency audits |
-| **Git and repositories** | Safe commits, branches, PRs/MRs, conflicts, recovery and releases on any Git host |
+| **Git and repositories** | Secret-scanned commits, branches, PRs/MRs, conflicts, recovery and releases on any Git host, plus App Store and Google Play releases |
 | **Ticket delivery** | GitHub Issues, Jira, Linear and Azure Boards, from ticket to **draft** PR |
 | **SonarQube quality gates** | Failed-gate fixes, real tests for coverage, and coverage wiring in CI, in any stack |
 | **Craftforce process** | Brainstorm, plan, build with review and TDD, debug and finish, resumable from a plan file |

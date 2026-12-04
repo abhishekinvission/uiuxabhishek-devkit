@@ -4,6 +4,28 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [3.3.0] — 2026-12-04 (stable release)
+
+Ten additions to existing agents and guides. No new agents; existing routes, gates and agent tools are unchanged.
+
+### Added
+- **Lessons log** (`craft-memory.md`, "Lessons"): a `lesson` entry type with fixed fields (ID, date, agent role, the failed check or finding with `path:line`, the rule for next time), facts only, never secrets or personal data, at most 10 active per role. `craft-clip` records failures on the run board and asks for a lesson; the head adds up to 3 relevant lessons to each handoff.
+- **Strike rule** (`craft-clip.md`): after 3 failed attempts on one task, or one critical failure (a secret in a diff, a data-loss risk, a failing security check), the task is blocked, a lesson is saved and the user gets the evidence. The existing two-identical-failures stop is unchanged.
+- **Secret scan** (`git-workflow.md`): before every commit and push, the staged diff and new files are scanned locally; a hit stops the work and is shown masked, never committed or pushed past, and never removed by an automatic history rewrite.
+- **App Store and Google Play releases** (`workflows/store-release.md`, new `store-release` route owned by `delivery-agent`): versioning, signing kept with the user, builds through the project's stack and official documentation, the store listing, phased rollout, and a gate: submitting is a publish operation that needs a request naming it. The agent never signs in to a store console.
+- **Design-review gate** (`ticket-delivery.md`, `review-and-release.md`): a delivery that changes UI needs a recorded design-review result before the draft PR; a failed gate blocks delivery and is named.
+- **Replay proof** (`testing.md`): for behaviour-preserving changes, recorded inputs and outputs (scrubbed of personal data) or characterization tests, edge cases, about 1 in 5 cases held out for `spec-reviewer`, and a replay after the change.
+- **Performance claims** (`review-and-release.md`): an A/A noise check before claiming a speed-up, median and spread, and a performance change ships enabled only if every check passes and it measured better.
+- Pointer lines in the agents that apply these rules: `craft-memory`, `craft-clip`, `delivery-agent`, `task-implementer`, `code-reviewer`, `ui-designer`, `test-engineer`, `spec-reviewer`, `sonar-engineer`, `frontend-engineer`.
+
+### Changed
+- `git-workflow.md` §5: the no-secrets item links to the new secret scan.
+- SKILL.md: the `store-release` row, and `delivery-agent` owns it. Limits (maintainer decisions, measured sizes rounded up): SKILL.md 14,500 → 14,600 characters, GUIDE.md 6,700 → 6,800.
+- README "What's included" and GUIDE.md mention the secret scan, replay proofs and store releases.
+
+### Tests
+- New routing scenarios for every addition, including a planted-secret commit, a store submission without a named request, a lesson that must not store a secret, a speed claim without an A/A baseline, and an ordinary read-only audit that must route exactly as before. All earlier scenarios are unchanged.
+
 ## [3.2.1] — 2026-12-02 (stable release)
 
 Plugin directory review fixes. No routing or capability changes beyond Craftvoice.
@@ -267,6 +289,7 @@ Tag `v1.0.0` (commit `dbb612c`), with the GitHub Release asset `uiuxabhishek-des
 - `f0b098f`: branding, ownership and licensing policy for integrating sources.
 - `8c7c9e5`, `93b5815`, `72d0bbf`: initial skill with Impeccable and Apple Design, the integration workflow and corrected install commands.
 
+[3.3.0]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.3.0
 [3.2.1]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.2.1
 [3.0.4]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.0.4
 [3.0.3]: https://github.com/abhishekinvission/uiuxabhishek-devkit/releases/tag/v3.0.3

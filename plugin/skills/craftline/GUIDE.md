@@ -55,6 +55,7 @@ With the Claude Code plugin, the main session can hand parts of a larger task to
 ## Good to know
 
 - It follows your framework, design system and conventions and never imposes a style or library.
+- Before every commit and push it runs a local secret scan; App Store and Google Play releases are prepared for you to submit.
 - Missing tools: it says why each is needed, gives the exact command for your OS, and changes nothing until you say yes.
 - Impeccable's own tooling isn't bundled; its script steps become manual ones, such as offering directions for you to choose.
 - Updates for every install type (plugin, Skills CLI, Claude Chat, update notifications): INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
