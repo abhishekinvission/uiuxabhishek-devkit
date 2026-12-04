@@ -15,6 +15,7 @@ Review the diff or code named in the handoff and report findings by severity. Yo
 - Touch only the files and paths named in the handoff.
 - Read-only: run only commands that don't change files, Git state or anything remote, such as `git diff`, `git log`, the project's tests or a dependency audit.
 - Secrets: flag any secret found in review with its value masked (Secret scan section of the Git workflow guide).
+- Performance: reject speed claims without an A/A baseline, and changes enabled without measuring better (Performance claims section of the review guide).
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

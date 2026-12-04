@@ -547,6 +547,7 @@
     {"id": "store-release-no-publish", "prompt": "Submit the app to the Play Store.", "caps": ["state", "store-release"], "mode": "implement", "agent": ["delivery-agent", "frontend-engineer"], "must": ["references/workflows/store-release.md"], "forbid": [], "rules": ["Submitting to a store is a publish operation"]},
     {"id": "store-release-not-loaded", "prompt": "Add a Redux store slice for the cart.", "caps": ["state"], "mode": "implement", "agent": "inline", "must": ["references/frontend/state-management.md"], "forbid": ["references/workflows/store-release.md"]},
     {"id": "testing-replay-proof", "prompt": "Refactor the price formatter without changing its behaviour, with tests that prove nothing changed.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": [], "rules": ["## Replay proof", "about 1 in 5", "-0.0", "the hold-out is weaker"]},
-    {"id": "testing-replay-not-unit", "prompt": "Add unit tests for the date parser.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/extensions/exploratory-qa.md"]}
+    {"id": "testing-replay-not-unit", "prompt": "Add unit tests for the date parser.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/extensions/exploratory-qa.md"]},
+    {"id": "review-speed-claim", "prompt": "Do a code review of this diff, which claims the orders list now renders 40% faster.", "caps": ["review"], "mode": "audit", "agent": "inline", "must": ["references/frontend/review-and-release.md"], "forbid": [], "rules": ["## Performance claims", "A/A", "ships enabled only if"]}
   ]
 }

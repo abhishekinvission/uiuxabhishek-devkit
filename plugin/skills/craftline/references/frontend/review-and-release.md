@@ -30,6 +30,12 @@ Report each finding with severity, location and reason, and a fix when it's clea
 
 Re-run the affected checks after any fix made during review.
 
+## Performance claims
+- **Learn the noise first (A/A):** before claiming a speed-up, measure the unchanged version at least twice under the same conditions (machine, data, build mode, cache state) to see how much results vary on their own.
+- **Then measure the change** several times under those same conditions, and report the median and the spread for both versions.
+- **Claim a gain only** when the difference is clearly bigger than the A/A noise; otherwise report "no measurable change".
+- **Enable only if better:** a performance change ships enabled only if all replay and test checks pass and it measured better. Otherwise it stays off and the result is reported. Keep an easy way back: a flag or a clean revert.
+
 ## Release decision
 - Ready only when blockers are resolved, required checks pass in CI (not only locally), migrations are reversible or explicitly accepted, and the rollback path is known.
 - Never report a merge, deployment or passed check you didn't see.

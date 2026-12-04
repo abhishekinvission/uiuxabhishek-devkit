@@ -140,7 +140,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/microfrontends.md  f79ec3983f518d5eb362920085fe80c4f5fe981ce5a9344f3e57d5410fcfb2e6`
 - `references/frontend/packages-and-components.md  61de77a4bb3a530cdb3bc6c2303b47586263f10f6f2c9630bd7820face798333`
 - `references/frontend/pages-and-routing.md  7ed8444d1806de55ca813cbee015abcaea873a421d4190dc9a835aecaaa2d2a5`
-- `references/frontend/review-and-release.md  9ea6ac69426f41913a70c8535e02c1e97637579c07c71138920715fce2063a65`
+- `references/frontend/review-and-release.md  df34acd103696c4e379279cc8e75b8ba6deca5fe1f837ec9082f05e0e52407f0`
 - `references/frontend/security.md  c65ade1b89fa5d2e95907f709a4233d8c0c6295081c61bbf25e1ae93060307bb`
 - `references/frontend/seo-and-metadata.md  d96ded2de837551a4c5d5da8d9785e850d116e3215aa6ac647d69c9014ff0ddf`
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
@@ -159,7 +159,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 
 Plugin agent files (paths relative to `plugin/`):
 
-- `agents/code-reviewer.md  b708544927b7c2274c874a94127c972f45f7945d2505f9dea01a48a814ba6fc8`
+- `agents/code-reviewer.md  5fdfde0e222e1ab4d70f55fca98c95ae766937ac4ae6fb269e95d8f1b1c65b48`
 - `agents/craft-agent-reach.md  0588b70be000cb6769cc08335f65b43955086426bed1321a86e283ca9d3aa76c`
 - `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
 - `agents/craft-cli.md  7047f64b61370252217dd57bbaf6e7b04a8ee1a5d85cc10247bb86897ee9ed48`
@@ -173,7 +173,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/delivery-agent.md  9e5f8d792868b1d9073e7bd5e71b3782fc10565b78a4d50ff824ca76a62e3acd`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
-- `agents/frontend-engineer.md  376ea5aa112f3fc15e628d20feeee5ca3da67365fa542c0038d4d4fa459c2790`
+- `agents/frontend-engineer.md  4edb07f7c6e18bbe8d96f649be854af64ff99ce41cbf7c1a01dd0ad889be4acf`
 - `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
 - `agents/sonar-engineer.md  056b9d1cb0e6d58dcdc149409df786fa85b0f284a5f81e8f4fcb65858e22c5ad`
 - `agents/spec-reviewer.md  9cec9b5416d847d14fbfcc38b5a0110322b83bb6521e78928119b9753c0350ef`
