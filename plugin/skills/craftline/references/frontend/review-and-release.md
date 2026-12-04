@@ -33,6 +33,7 @@ Re-run the affected checks after any fix made during review.
 ## Release decision
 - Ready only when blockers are resolved, required checks pass in CI (not only locally), migrations are reversible or explicitly accepted, and the rollback path is known.
 - Never report a merge, deployment or passed check you didn't see.
+- A change that touches UI also needs a recorded design-review result (from `design-auditor`, or the head's own audit when inline). If any gate failed, it isn't ready; name the gate that blocked it.
 
 ## PR report
 Use [the PR template](../../templates/pr-description.md), or the repository's own PR template when it has one. Prefer a draft PR while work is in progress.

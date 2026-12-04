@@ -16,6 +16,7 @@
 5. **Implement** the smallest complete scope, mapping each criterion to code and a test; load capabilities as each phase starts.
 6. **Verify** with the gates in [testing.md](../frontend/testing.md); each criterion gets evidence or "unverified".
 7. **Review** the full diff with [review-and-release.md](../frontend/review-and-release.md).
+   - **Design-review gate** (changes that touch UI): before step 8, record a design-review result from `design-auditor`, or from the head's own audit when working inline, beside the test and security results. If any gate failed, don't deliver; name the gate that blocked it.
 8. **Draft PR** (authorized) per [git-workflow.md](git-workflow.md) §4–6 and the [PR template](../../templates/pr-description.md); link the ticket as below and read the PR back.
 9. **Report** with the [delivery report template](../../templates/ticket-delivery-report.md).
 
