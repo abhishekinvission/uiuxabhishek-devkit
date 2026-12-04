@@ -148,7 +148,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/agent-plans.md  b50480d11f26c0085c57f07177253f55a345ca8358d916aac4f2262d71eda347`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
 - `references/workflows/git-recovery-and-release.md  1247d89bb2f4fd3fa1e42a73ec46866367beb312f039b34c0325b1305e811b30`
-- `references/workflows/git-workflow.md  190f6ec34405672fa57504bec7794183724cb39fdbf8238f866de90382e16202`
+- `references/workflows/git-workflow.md  345de78b3498b9c6b4089c3e9f45693bb16464136d7e0303e27064f7a1dc5857`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
 - `references/workflows/ticket-delivery.md  7a8425cacc821082db3f01ee57210b39c8cf2291b4aa808a0a2d7051172d8095`
@@ -157,7 +157,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 
 Plugin agent files (paths relative to `plugin/`):
 
-- `agents/code-reviewer.md  650cacad3d2648efc49c44c033754dd54ef0dd0d0b2264e49df5de86e9c7d6c0`
+- `agents/code-reviewer.md  b708544927b7c2274c874a94127c972f45f7945d2505f9dea01a48a814ba6fc8`
 - `agents/craft-agent-reach.md  0588b70be000cb6769cc08335f65b43955086426bed1321a86e283ca9d3aa76c`
 - `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
 - `agents/craft-cli.md  7047f64b61370252217dd57bbaf6e7b04a8ee1a5d85cc10247bb86897ee9ed48`
@@ -168,14 +168,14 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-reverse.md  b94bce844c02409ff76a5f25c47c2724d2d0b3358776dadfa94b9b9be96d7082`
 - `agents/craft-video.md  fe96328fd45e3739cf89cb0c126d8af63ce944a4069d68d5caff1bfb418a57c6`
 - `agents/craft-voice.md  2aab759418f283f694cc2edd2f0c9b8921339fb55921dc36293baddb417b6d54`
-- `agents/delivery-agent.md  678e3629a88e931264b2ddcfed5be51925c0faa3a508e09c6355401c9498e551`
+- `agents/delivery-agent.md  23fa2f79e87171e87859cc9d399dbac99d8b741514e2a3020ca7d2ad570499c8`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
 - `agents/frontend-engineer.md  cbb3ea70cb81e55c6933b809f8f7feeddc81411ca968149d8d6605eba7c5b925`
 - `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
 - `agents/sonar-engineer.md  44788159ab5809cdb2633ce389b7d6924fbc1771b718b1c0e956e5a668b07e37`
 - `agents/spec-reviewer.md  4b386633253eb08c98b6cda2592a7b9e27e02ef970470d72dd698e4f3d8f9536`
-- `agents/task-implementer.md  33deacc6460ced661accef4b297f40678d65cfba78db8353410721ae2990c24e`
+- `agents/task-implementer.md  be9c8430af2ea12c847102c0f60336e268736317155dbd0147fc7d74c08f96d8`
 - `agents/test-engineer.md  09c8237185f43610cee5114e02b94abb5720d389b215af018d1bebd072746506`
 - `agents/ui-designer.md  dc32b9dc7eccae1299754620ee3277a78fe4463efbaa060951af6967f6e5bf3a`
 - `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`

@@ -65,10 +65,19 @@ Never use `--no-verify`, skip signing, bypass protection or disable CI unless as
 Report each result; stop on failure:
 
 1. Scope: the diff matches the request, nothing unrelated or generated, `git diff --check` clean.
-2. No secrets or personal data in the diff or messages (shared baseline).
+2. No secrets or personal data in the diff or messages (shared baseline); run the [secret scan](#secret-scan).
 3. The project's own tests, lint and build, in the order of [testing.md](../frontend/testing.md); for a full readiness review, [review-and-release.md](../frontend/review-and-release.md).
 4. Target: right remote and branch, allowed by protection, not behind in a way that would reject or clobber.
 5. CI status known from the provider tool when available: passing, pending or failing, never assumed.
+
+## Secret scan
+
+Run it before every commit and every push, in every mode that commits or pushes. It reads local files only and sends nothing anywhere.
+- **What:** the staged diff and any new files.
+- **How:** a secret scanner if one is installed; otherwise check for private key blocks, common token and key formats, high-entropy strings assigned to names like key, secret, token or password, and files such as `.env`, credentials files and keystores.
+- **On a hit:** stop. Show `path:line` with the value masked (for example `sk_live_••••••••3f9a`; never print a full secret) and ask the user. Never commit or push past a hit.
+- **History:** never rewrite history automatically to remove a secret; offer the steps (rotate the secret first, then a history rewrite under §2's gates).
+- **Exceptions:** respect `.gitignore`. Allow clearly marked test fixtures only when the user confirms they're fake.
 
 ## 6. Push, PR/MR and review
 
