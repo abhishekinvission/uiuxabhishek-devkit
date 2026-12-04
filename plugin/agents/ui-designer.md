@@ -14,6 +14,7 @@ Implement the visual side of the task: hierarchy, layout, type, color, tokens an
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - No commits, pushes, PRs or ticket changes. Never replace the project's design system or add a UI library unless the handoff says so.
+- Store listings: prepare store screenshots and listing visuals as the Store listing section of the store release guide says.
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

@@ -85,6 +85,7 @@ All files below stay in the repository and in Skills CLI installs. The release Z
 | `references/workflows/agent-plans.md` | Head-only rules for planning and dispatching Claude Code agents, moved out of SKILL.md §5 on 2026-11-24 | MIT (© Abhishek Rampal) |
 | `references/workflows/sonarqube.md`, `references/workflows/sonarqube-lookup-and-setup.md`, `plugin/agents/sonar-engineer.md` | SonarQube quality-gate guide and agent, written for this project on 2026-11-25 from the maintainer's own project experience and checked against SonarQube Server 2026.4–2026.5 documentation; lookups, file analysis and CLI/MCP setup added the same day from the maintainer's own SonarQube skill and checked against the SonarQube CLI and MCP server documentation (facts only; no Sonar documentation text copied) | MIT (© Abhishek Rampal) |
 | `references/craftforce/` (15 playbooks), `plugin/agents/task-implementer.md`, `plugin/agents/spec-reviewer.md`, `plugin/agents/session-diagnostician.md` | Craftforce process layer (brainstorm → worktree → plan → agent or inline execution with review → verified finish, plus debugging, review handling, parallel agents, skill writing and session diagnosis), written for this project on 2026-11-24 from the maintainer's outline of the 15 capabilities (no third-party text). The outline's session-start hook and browser visual companion were deliberately not built (Markdown only) | MIT (© Abhishek Rampal) |
+| `references/workflows/store-release.md` | App Store and Google Play release workflow, written for this project on 2026-12-04 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/extensions/` (14 files: the index, shared rules, one guide per extension agent, `deslop.md` and `exploratory-qa.md`), `plugin/agents/craft-graph.md`, `craft-memory.md`, `craft-cave.md`, `craft-clip.md`, `craft-code-setup.md`, `craft-video.md`, `craft-voice.md`, `craft-agent-reach.md`, `craft-cli.md`, `craft-reverse.md` | Extension capabilities and agents, written for this project on 2026-11-30 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
 | `plugin/agents/` (agent files), `plugin/README.md`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin agents, directory README and manifests written for this project on 2026-11-24 (no third-party text) | MIT (© Abhishek Rampal) |
 
@@ -132,7 +133,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/using-extensions.md  d96f4b2d2528623dee96c432d3e9db5ea7ff104ad36f3a5d92c56d9a8b32fb49`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
-- `references/frontend/cross-platform-native.md  44a75bd6184e557f6974af45939fc2bc3862fe8ca0977153136f768d5ce89281`
+- `references/frontend/cross-platform-native.md  8ec6a1d865d1f0a5ea8e3f51ee46ebfae2e48953d883d31736db71531e8c66f8`
 - `references/frontend/data-reports.md  94b2384676ebedb857082cc98368c33b611dfbb23486a4dba10a0ab2b5d65288`
 - `references/frontend/figma-to-code.md  1d82e982d6693e1945b386cc3cdd57ec4c559e04d5192db42e41e838912f1453`
 - `references/frontend/forms.md  4e8b6cd9b2a9cfcc88a1eb6bd0962ce570e1201ca5434cca28528ac78cd18519`
@@ -147,10 +148,11 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
 - `references/workflows/agent-plans.md  b50480d11f26c0085c57f07177253f55a345ca8358d916aac4f2262d71eda347`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
-- `references/workflows/git-recovery-and-release.md  1247d89bb2f4fd3fa1e42a73ec46866367beb312f039b34c0325b1305e811b30`
+- `references/workflows/git-recovery-and-release.md  e2d9d9d51a6acb9337545bcb49c7bf02dd4f101113c753c0fd1fbc87d4482919`
 - `references/workflows/git-workflow.md  345de78b3498b9c6b4089c3e9f45693bb16464136d7e0303e27064f7a1dc5857`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
+- `references/workflows/store-release.md  0edaa4c31d227ccdd67fa7301f91a710da7a21fea5396641f9edd2ea6c448450`
 - `references/workflows/ticket-delivery.md  a7274677c32eb2d93e76dd72aa049a9f1189e0b57129df8508cdedeacde2dfb9`
 - `templates/pr-description.md  ed01966273e1e72cdc6c76c8d93a63060fdb3fb8b1e4a0ae0bfd1ab0fa9d3b94`
 - `templates/ticket-delivery-report.md  e13d9e63036843bba0696325f184812d7301a211ad5b34becfe3aac132528b87`
@@ -168,7 +170,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-reverse.md  b94bce844c02409ff76a5f25c47c2724d2d0b3358776dadfa94b9b9be96d7082`
 - `agents/craft-video.md  fe96328fd45e3739cf89cb0c126d8af63ce944a4069d68d5caff1bfb418a57c6`
 - `agents/craft-voice.md  2aab759418f283f694cc2edd2f0c9b8921339fb55921dc36293baddb417b6d54`
-- `agents/delivery-agent.md  c5d541739cc7763773901929c00d0f1a417306b0fe72c2514b85ba99b4c3ff5c`
+- `agents/delivery-agent.md  9e5f8d792868b1d9073e7bd5e71b3782fc10565b78a4d50ff824ca76a62e3acd`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
 - `agents/frontend-engineer.md  cbb3ea70cb81e55c6933b809f8f7feeddc81411ca968149d8d6605eba7c5b925`
@@ -177,7 +179,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/spec-reviewer.md  4b386633253eb08c98b6cda2592a7b9e27e02ef970470d72dd698e4f3d8f9536`
 - `agents/task-implementer.md  be9c8430af2ea12c847102c0f60336e268736317155dbd0147fc7d74c08f96d8`
 - `agents/test-engineer.md  09c8237185f43610cee5114e02b94abb5720d389b215af018d1bebd072746506`
-- `agents/ui-designer.md  dc32b9dc7eccae1299754620ee3277a78fe4463efbaa060951af6967f6e5bf3a`
+- `agents/ui-designer.md  703b49184769f1e243a0f523a435eb08762db46476c0efdd9650289acbabb0c5`
 - `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`
 
 Plugin icon (path relative to `plugin/`; the Craftline logo, a 1254×1254 PNG supplied by the maintainer on 2026-11-24; no third-party source):

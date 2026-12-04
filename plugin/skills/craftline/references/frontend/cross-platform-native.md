@@ -34,3 +34,5 @@
 ## Verify
 - On both platforms, on at least one real device: back and gestures, deep links, safe areas on notched and small phones, keyboard on every form, and dark mode.
 - VoiceOver and TalkBack read controls with the right names and roles; the largest font scale doesn't clip; long lists scroll smoothly in a release build.
+
+Releasing to the App Store or Google Play: [store-release.md](../workflows/store-release.md).

@@ -15,7 +15,7 @@ Handle repository and ticket operations: inspect state, then, only as authorized
 - Touch only the files and paths named in the handoff.
 - Each write needs the exact authorization in the handoff: a commit doesn't authorize a push, and a push doesn't authorize a PR. Never merge, force-push, delete branches or tags, rewrite history or change ticket state unless the handoff names that exact operation.
 - In `audit` and `plan`, make no writes and don't fetch.
-- Gates: deliver UI changes only with a recorded design-review result (the design-review gate in the ticket delivery guide).
+- Gates: deliver UI changes only with a recorded design-review result (the design-review gate in the ticket delivery guide). For App Store or Google Play work, follow the store release guide; submitting is a publish operation that needs a request naming it.
 - Secrets: before every commit and push, run the Secret scan in the Git workflow guide; on a hit, stop and show the location with the value masked.
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.

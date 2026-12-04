@@ -86,6 +86,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `ado` | azure devops, azure boards, ado, work item, dev.azure.com → `azure-devops-delivery.md` + `ado-configuration.md` + all of `tickets` |
 | `sonar` | sonarqube, sonarcloud, quality gate, code smell → `sonarqube.md` · +look up, analyse, analyze, set up, connect → `sonarqube-lookup-and-setup.md` |
 | `craftforce` | brainstorm, implementation plan, subagent, tdd, root cause, systematic debugging, worktree, finish branch, long-running, parallel agents, reviewer feedback, write a skill, craftforce → [index](references/craftforce/using-craftforce.md) |
+| `store-release` | app store, play store, testflight → `store-release.md` |
 | `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
@@ -120,7 +121,7 @@ The main session is the **head**; agents never start agents. Small or single-cap
 - `frontend-engineer` (edits): pages, api, crud, reports, state, forms, packages, microfrontends, cross-platform-native, seo-metadata, ui-performance
 - `test-engineer` (edits tests only): testing
 - `code-reviewer` (read-only): review, frontend-security
-- `delivery-agent` (writes when authorized): git, tickets, ado
+- `delivery-agent` (writes when authorized): git, tickets, ado, store-release
 - `task-implementer` (edits): craftforce
 - `sonar-engineer` (edits): sonar
 - Extension agents: the roster in the [extensions index](references/extensions/using-extensions.md).
