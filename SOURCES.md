@@ -119,7 +119,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-agent-reach.md  5de774e3b8f29bc97ca9b31921b136212fed7abea09254382c5db2cb5abaaab7`
 - `references/extensions/craft-cave.md  73d1ccafd12bc93dd0873891a9cec0c739f94dac71fe17a9dd2f01b3517ab394`
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
-- `references/extensions/craft-clip.md  b17e4dcde8b3cffa38322f344561b38902de81cfc111e0c48f512b693d160e1a`
+- `references/extensions/craft-clip.md  59b4efcdd0634cff56e195c1b85245739f28761644fa0f201b21471047761e3b`
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  ebb6d7f8be41a314ccbdafa588f069c7a87023932d56514f33197ebbf842645e`
@@ -161,7 +161,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-agent-reach.md  0588b70be000cb6769cc08335f65b43955086426bed1321a86e283ca9d3aa76c`
 - `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
 - `agents/craft-cli.md  7047f64b61370252217dd57bbaf6e7b04a8ee1a5d85cc10247bb86897ee9ed48`
-- `agents/craft-clip.md  bb7e382c38792e02beeb5a51b8264e9bad0baa127b50543f67eda58e115f658b`
+- `agents/craft-clip.md  6096a93d6030ad96c3d2603a36ed88ca17c4aebba1030b19c34f1c59f832acf8`
 - `agents/craft-code-setup.md  b18695dbd8a131680f0262292d0e75ffa3790e5067e820895601a2e54d429a35`
 - `agents/craft-graph.md  0c79ff3fa0fe360b5b616b2c310a657d53eb79b92d8471a3311a3028bb9333d6`
 - `agents/craft-memory.md  d9bd54be5d0cf0af1b3092c6ec8a399ce35f9cfa919e1368eec0e4d925c49602`

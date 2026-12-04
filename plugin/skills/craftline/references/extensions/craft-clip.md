@@ -21,6 +21,7 @@ Budget: 3 attempts per task · 40 dispatches per run · stop after two identical
 
 ## Checks after each update
 - **Two identical failures** on a task (same command, same failing output): stop that task and recommend asking the user or revising the plan. No third identical attempt.
+- **Strike rule:** after 3 failed attempts on one task for any reason, or one critical failure (a secret in a diff, a data-loss risk, a failing security check), mark the task `blocked`, have the head save a lesson (above), and escalate to the user with the evidence. Never re-dispatch the same instructions again; a retry needs changed instructions or the user's decision.
 - **Runaway loop:** a task over its attempt budget, the run over its dispatch budget, a fix that reverts an earlier fix, or the same two tasks bouncing work between them. Flag it with the evidence.
 - **Stale work:** a task `in progress` with no result for a full batch.
 - **Failures become lessons:** when a task fails a review or a check, record the failed check or finding and its evidence in Last result, and ask the head to save a lesson through `craft-memory` (Lessons in [craft-memory.md](craft-memory.md)).
