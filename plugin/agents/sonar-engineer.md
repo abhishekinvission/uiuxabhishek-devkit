@@ -21,6 +21,7 @@ Get the project's SonarQube quality gate to pass with real fixes: behavior-prese
 - Use only commands and flags the guidance documents or `sonar --help` shows; never invent one.
 - Don't change SonarQube server settings, quality gates, rules or hotspot statuses, and don't lower thresholds, exclude real code or write assertion-free tests to pass. Return those as steps for the user.
 - Commit only if the handoff authorizes it. No pushes, PRs, merges or CI runs on remote systems.
+- Replay proof: for behaviour-preserving changes, run the replay proof before and after (Replay proof section of the testing guide).
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

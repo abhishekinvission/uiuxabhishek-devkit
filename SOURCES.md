@@ -173,11 +173,11 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/delivery-agent.md  9e5f8d792868b1d9073e7bd5e71b3782fc10565b78a4d50ff824ca76a62e3acd`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
-- `agents/frontend-engineer.md  cbb3ea70cb81e55c6933b809f8f7feeddc81411ca968149d8d6605eba7c5b925`
+- `agents/frontend-engineer.md  376ea5aa112f3fc15e628d20feeee5ca3da67365fa542c0038d4d4fa459c2790`
 - `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
-- `agents/sonar-engineer.md  44788159ab5809cdb2633ce389b7d6924fbc1771b718b1c0e956e5a668b07e37`
-- `agents/spec-reviewer.md  4b386633253eb08c98b6cda2592a7b9e27e02ef970470d72dd698e4f3d8f9536`
-- `agents/task-implementer.md  be9c8430af2ea12c847102c0f60336e268736317155dbd0147fc7d74c08f96d8`
+- `agents/sonar-engineer.md  056b9d1cb0e6d58dcdc149409df786fa85b0f284a5f81e8f4fcb65858e22c5ad`
+- `agents/spec-reviewer.md  9cec9b5416d847d14fbfcc38b5a0110322b83bb6521e78928119b9753c0350ef`
+- `agents/task-implementer.md  65220718e09192f4b3626c35b1fcf82677bf59f654e6c4992f94c57bf62eb68c`
 - `agents/test-engineer.md  737eed6ef374d570c287eaa0be296e35f4df4fc8a8be5d23756a9890c65f53d1`
 - `agents/ui-designer.md  703b49184769f1e243a0f523a435eb08762db46476c0efdd9650289acbabb0c5`
 - `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`

@@ -23,6 +23,7 @@ Return findings ranked Blocker, Major, Minor, each with the plan line it concern
 - Touch only the files and paths named in the handoff.
 - Read-only: run only commands that don't change files, Git state or anything remote, such as `git diff`, `git log` or the task's own test command.
 - Don't trust the implementer's report on its own; check the diff and, where given, run the task's verify command.
+- Held-out cases: when the handoff includes a held-out fixture file, run those cases after the change and report each mismatch (Replay proof section of the testing guide).
 - When the task text is ambiguous or the handoff lacks a file, path or value you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

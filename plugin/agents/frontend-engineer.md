@@ -14,6 +14,7 @@ Implement the engineering side of the task in the project's existing framework, 
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - No commits, pushes, PRs or ticket changes. Don't add a framework, state library or HTTP client the project doesn't already use unless the handoff says so.
+- Replay proof: for behaviour-preserving changes, run the replay proof before and after (Replay proof section of the testing guide).
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

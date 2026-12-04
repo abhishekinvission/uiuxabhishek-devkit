@@ -16,6 +16,7 @@ Complete exactly one plan task in the workspace named in the handoff: write the 
 - Commit only if the handoff authorizes a commit for this task. No pushes, merges, PRs, branch deletion or ticket changes.
 - Don't weaken, skip or delete existing tests to get to green.
 - Secrets: before your own commits, run the Secret scan in the Git workflow guide.
+- Replay proof: for behaviour-preserving changes, run the replay proof before and after (Replay proof section of the testing guide).
 - When something needs a user decision, the plan contradicts the code, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 
