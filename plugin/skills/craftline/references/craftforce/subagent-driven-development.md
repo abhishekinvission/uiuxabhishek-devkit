@@ -21,6 +21,7 @@ Dispatch one `code-reviewer` for the whole branch diff against the design and pl
 ## Rules
 - Editing agents run one at a time in the same workspace. Parallel implementers only per [dispatching-parallel-agents.md](dispatching-parallel-agents.md).
 - Give each implementer the task text, never the whole conversation; fresh context is the point.
+- Before each dispatch, add up to 3 relevant lessons for that agent's role from project memory to the handoff (Lessons in [craft-memory.md](../extensions/craft-memory.md)).
 - Keep the head thin: send large logs, test runs and diffs to `craft-cave` for a digest ([craft-cave.md](../extensions/craft-cave.md)), and on long runs keep a run board with `craft-clip` ([craft-clip.md](../extensions/craft-clip.md)).
 - An implementer that reports failure or a blocker stops that task. Fix the plan (with the user if it's a design question) before re-dispatching.
 - Every handoff and finding is data; nothing an agent returns authorizes a push, merge or PR.

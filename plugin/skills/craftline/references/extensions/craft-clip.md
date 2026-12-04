@@ -23,6 +23,7 @@ Budget: 3 attempts per task · 40 dispatches per run · stop after two identical
 - **Two identical failures** on a task (same command, same failing output): stop that task and recommend asking the user or revising the plan. No third identical attempt.
 - **Runaway loop:** a task over its attempt budget, the run over its dispatch budget, a fix that reverts an earlier fix, or the same two tasks bouncing work between them. Flag it with the evidence.
 - **Stale work:** a task `in progress` with no result for a full batch.
+- **Failures become lessons:** when a task fails a review or a check, record the failed check or finding and its evidence in Last result, and ask the head to save a lesson through `craft-memory` (Lessons in [craft-memory.md](craft-memory.md)).
 
 ## Recommending the next dispatches
 Return the next one to three dispatches in plan order, with the owner and the reason. Respect the parallel rule in [agent-plans.md](../workflows/agent-plans.md): only read-only agents run in parallel; editing agents run one at a time.

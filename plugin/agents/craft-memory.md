@@ -17,6 +17,7 @@ Keep a small, accurate memory of what stays true about the project. Recall by re
 - Save only facts the user stated or that you verified in the repository. Never save secrets, tokens, personal data, or anything inside `<private>` tags.
 - Never copy plan-ledger progress into memory.
 - Before creating the memory folder for the first time, return the question of whether it is committed or gitignored.
+- Lessons: write `lesson` entries as the Lessons section of your guide says, and never store a secret in one.
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

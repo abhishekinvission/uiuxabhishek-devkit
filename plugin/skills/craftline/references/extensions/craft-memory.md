@@ -36,5 +36,14 @@ Saving writes files, so it needs `implement` or `deliver`. The head saves when r
 - **Dedupe:** if an entry already says it, update that entry's date instead of adding a new one.
 - **Supersede, don't stack:** when a new fact contradicts an entry, add the new entry, set the old one to `Status: superseded by M-0NN`, and keep both index lines.
 
+## Lessons
+A fifth entry type, `lesson`, records what an agent got wrong so the next dispatch doesn't repeat it. Lessons follow the Save rules above.
+- **Fields, always these:** ID, date, agent role, what failed (the check or finding name, plus `path:line` where relevant), and the rule to follow next time.
+  `- M-014 · 2026-12-04 · lesson · code-reviewer: missing null guard in cart total · entries/lesson-null-guard.md`
+- **Facts only:** the failed check's name and its evidence, never guesses about the cause.
+- A lesson never stores a secret, token, key, password or personal data; name the kind of value and where it was, not the value.
+- **At most 10 active lessons per role.** When a new one would exceed that, supersede the oldest or a duplicate.
+- **When:** the head saves a lesson after a review or check fails, usually when `craft-clip` records the failure on the run board. Before a dispatch, the head puts up to 3 relevant lessons for that role in the handoff.
+
 ## Output
 The handoff's format, plus the entry IDs read or written.
