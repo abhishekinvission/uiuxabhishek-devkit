@@ -6,7 +6,7 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 ## [3.3.0] — 2026-12-04 (stable release)
 
-Ten additions to existing agents and guides. No new agents; existing routes, gates and agent tools are unchanged.
+Ten additions to existing agents and guides. No new agents; existing route signals, owners and agent tool lists are unchanged.
 
 ### Added
 - **Lessons log** (`craft-memory.md`, "Lessons"): a `lesson` entry type with fixed fields (ID, date, agent role, the failed check or finding with `path:line`, the rule for next time), facts only, never secrets or personal data, at most 10 active per role. `craft-clip` records failures on the run board and asks for a lesson; the head adds up to 3 relevant lessons to each handoff.
@@ -20,11 +20,13 @@ Ten additions to existing agents and guides. No new agents; existing routes, gat
 
 ### Changed
 - `git-workflow.md` §5: the no-secrets item links to the new secret scan.
+- New gates on existing flows: the ticket lifecycle's review step and the review guide's release decision require a recorded design-review result for UI changes; `agent-plans.md` handoffs include the guides that agents' new pointer lines name, and relevant lessons.
+- `templates/ticket-delivery-report.md`: a Design review field.
 - SKILL.md: the `store-release` row, and `delivery-agent` owns it. Limits (maintainer decisions, measured sizes rounded up): SKILL.md 14,500 → 14,600 characters, GUIDE.md 6,700 → 6,800.
 - README "What's included" and GUIDE.md mention the secret scan, replay proofs and store releases.
 
 ### Tests
-- New routing scenarios for every addition, including a planted-secret commit, a store submission without a named request, a lesson that must not store a secret, a speed claim without an A/A baseline, and an ordinary read-only audit that must route exactly as before. All earlier scenarios are unchanged.
+- New routing scenarios for every addition, including a planted-secret commit, store preparation that must not submit without a named request, a lesson that must not store a secret, a speed claim without an A/A baseline, and an ordinary read-only audit that must route exactly as before. All earlier scenarios are unchanged.
 
 ## [3.2.1] — 2026-12-02 (stable release)
 

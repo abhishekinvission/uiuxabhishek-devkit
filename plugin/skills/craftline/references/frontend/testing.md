@@ -47,7 +47,7 @@ For behaviour-preserving changes: refactors, SonarQube fixes, performance change
 1. **Record before the change.** Capture real inputs and outputs of the target function from its tests, fixtures or real runs, and save them as test fixtures. Scrub personal data first.
 2. **Characterize when you can't record.** Write characterization tests that pin the current behaviour, including its odd cases.
 3. **Add edge cases** wherever they make sense for the function: empty values, very large inputs, non-English and non-ASCII text, NaN, +infinity, -infinity and -0.0 for numbers, and null or missing fields.
-4. **Hold out cases.** Put about 1 in 5 recorded cases in a separate held-out fixture file. The head gives the implementing agent only the visible cases; `spec-reviewer` runs the held-out ones after the change. Working inline without subagents, say that the hold-out is weaker, because the same session saw every case.
+4. **Hold out cases.** Put about 1 in 5 recorded cases in a separate held-out fixture file, kept outside the paths the implementing agent may read until the review (or say the hold-out is weaker if it can't be). The head gives the implementing agent only the visible cases; `spec-reviewer` runs the held-out ones after the change. Working inline without subagents, say that the hold-out is weaker, because the same session saw every case.
 5. **Replay after the change.** Run every visible and held-out case against the new code. Any mismatch fails the change, unless the user agreed that exact behaviour should change.
 
 ## Evidence

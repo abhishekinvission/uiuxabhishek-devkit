@@ -38,12 +38,12 @@ Saving writes files, so it needs `implement` or `deliver`. The head saves when r
 
 ## Lessons
 A fifth entry type, `lesson`, records what an agent got wrong so the next dispatch doesn't repeat it. Lessons follow the Save rules above.
-- **Fields, always these:** ID, date, agent role, what failed (the check or finding name, plus `path:line` where relevant), and the rule to follow next time.
+- **Fields, always these:** ID, date, agent role, what failed (the check or finding name, plus `path:line` where relevant), and the rule to follow next time. In the entry file: `Role:`, `What:` (the failed check and evidence), `Where:` (`path:line`) and `Rule:` (the rule to follow next time).
   `- M-014 · 2026-12-04 · lesson · code-reviewer: missing null guard in cart total · entries/lesson-null-guard.md`
 - **Facts only:** the failed check's name and its evidence, never guesses about the cause.
 - A lesson never stores a secret, token, key, password or personal data; name the kind of value and where it was, not the value.
-- **At most 10 active lessons per role.** When a new one would exceed that, supersede the oldest or a duplicate.
-- **When:** the head saves a lesson after a review or check fails, usually when `craft-clip` records the failure on the run board. Before a dispatch, the head puts up to 3 relevant lessons for that role in the handoff.
+- **At most 10 active lessons per role.** A duplicate updates the existing lesson's date (Dedupe). When a new one would exceed 10, mark the oldest `Status: superseded by M-0NN` with the new lesson's ID.
+- **When:** the head saves a lesson after a review or check fails, usually when `craft-clip` records the failure on the run board; it keeps the rule, not the board line. Before a dispatch, the head puts up to 3 relevant lessons for that role in the handoff.
 
 ## Output
 The handoff's format, plus the entry IDs read or written.

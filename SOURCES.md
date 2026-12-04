@@ -120,10 +120,10 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-agent-reach.md  5de774e3b8f29bc97ca9b31921b136212fed7abea09254382c5db2cb5abaaab7`
 - `references/extensions/craft-cave.md  73d1ccafd12bc93dd0873891a9cec0c739f94dac71fe17a9dd2f01b3517ab394`
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
-- `references/extensions/craft-clip.md  59b4efcdd0634cff56e195c1b85245739f28761644fa0f201b21471047761e3b`
+- `references/extensions/craft-clip.md  40393d65de67ce382f83b4acc7249ba9d7a8a5cb49b759771c0a4c04d604a5b7`
 - `references/extensions/craft-code-setup.md  f1deef0bfbaf817cb4d8d4929964f26ed41356b3a0cd1b13d6000b8325720dd6`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
-- `references/extensions/craft-memory.md  ebb6d7f8be41a314ccbdafa588f069c7a87023932d56514f33197ebbf842645e`
+- `references/extensions/craft-memory.md  3aaccfa0fdc44ecbd64e2893c1692bdbdc24e8691ee2f5f3375ba3481fd7f515`
 - `references/extensions/craft-reverse.md  3bb8e1289721d52a67eb30b726aae91c01df1288ea0255cca8be8d441a5df050`
 - `references/extensions/craft-video.md  478d8084261002802c44d241a9b5f5b428da35e96c2f1efc9fb84437bdd528c5`
 - `references/extensions/craft-voice.md  e869b0991be01c0cd7aeb4bbbdae9c248b589851dc6c162e621ecc5bb5fb7292`
@@ -144,18 +144,18 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/security.md  c65ade1b89fa5d2e95907f709a4233d8c0c6295081c61bbf25e1ae93060307bb`
 - `references/frontend/seo-and-metadata.md  d96ded2de837551a4c5d5da8d9785e850d116e3215aa6ac647d69c9014ff0ddf`
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
-- `references/frontend/testing.md  0597b9704f813d97b9eab1c1da376c4357b7725262c5ffb75fae991d0e9c9c6c`
+- `references/frontend/testing.md  76534a6e99a9924695361e4bce7350f2c469ad119d781d0a655300de1a0d3438`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
-- `references/workflows/agent-plans.md  b50480d11f26c0085c57f07177253f55a345ca8358d916aac4f2262d71eda347`
+- `references/workflows/agent-plans.md  e040f58a0f3a33b689cc93424199b416ab3e55cd58531e7dd5863221a7417f75`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
 - `references/workflows/git-recovery-and-release.md  e2d9d9d51a6acb9337545bcb49c7bf02dd4f101113c753c0fd1fbc87d4482919`
-- `references/workflows/git-workflow.md  345de78b3498b9c6b4089c3e9f45693bb16464136d7e0303e27064f7a1dc5857`
+- `references/workflows/git-workflow.md  21f93ea67b9636bf15246254fecf87c47a4bde55907877a5d62310af94da83fe`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
-- `references/workflows/store-release.md  0edaa4c31d227ccdd67fa7301f91a710da7a21fea5396641f9edd2ea6c448450`
-- `references/workflows/ticket-delivery.md  a7274677c32eb2d93e76dd72aa049a9f1189e0b57129df8508cdedeacde2dfb9`
+- `references/workflows/store-release.md  0b8faea9e681ecc692a82710af4bb489ce9b056b291c68b7733b37fafef88b4b`
+- `references/workflows/ticket-delivery.md  0edf20580e43f2904389688ef5ce189565a04ace172576a6e15358845632d13b`
 - `templates/pr-description.md  ed01966273e1e72cdc6c76c8d93a63060fdb3fb8b1e4a0ae0bfd1ab0fa9d3b94`
-- `templates/ticket-delivery-report.md  e13d9e63036843bba0696325f184812d7301a211ad5b34becfe3aac132528b87`
+- `templates/ticket-delivery-report.md  0e60878f9b98a09d331ff5c01ee6125f3a9f2a998f2e7bd9d6fd0fbacf29493b`
 
 Plugin agent files (paths relative to `plugin/`):
 
@@ -170,7 +170,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-reverse.md  b94bce844c02409ff76a5f25c47c2724d2d0b3358776dadfa94b9b9be96d7082`
 - `agents/craft-video.md  fe96328fd45e3739cf89cb0c126d8af63ce944a4069d68d5caff1bfb418a57c6`
 - `agents/craft-voice.md  2aab759418f283f694cc2edd2f0c9b8921339fb55921dc36293baddb417b6d54`
-- `agents/delivery-agent.md  9e5f8d792868b1d9073e7bd5e71b3782fc10565b78a4d50ff824ca76a62e3acd`
+- `agents/delivery-agent.md  f192318e9fe2e0a0b8c3a351ac8cd2f275d59da029da9972f53eb9bc2fca6cbc`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
 - `agents/frontend-engineer.md  4edb07f7c6e18bbe8d96f649be854af64ff99ce41cbf7c1a01dd0ad889be4acf`

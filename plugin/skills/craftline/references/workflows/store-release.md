@@ -3,11 +3,14 @@
 **Use for:** preparing a mobile app release for Apple's App Store (including TestFlight) or Google Play, in any stack: native iOS or Android, Expo or React Native, Flutter. The agent prepares everything in the repository and gives the user the remaining manual steps. The agent never signs in to a store console.
 
 ## Gate
-Submitting to a store is a publish operation: it needs a request that names it ("submit build 42 to the Play Store"). Preparing a build, the listing and the notes doesn't. Uploading to a testing track (TestFlight, internal testing) also needs the user's request naming it. Merges, tags and pushes keep the gates in [git-workflow.md](git-workflow.md) §2, and the secret scan runs before any commit.
+Submitting to a store is a publish operation: it needs a request that names it ("submit build 42 to the Play Store"). Preparing a build, the listing and the notes doesn't. Uploading to a testing track (TestFlight, internal testing) also needs the user's request naming it. An upload or submission runs only in `deliver`, with explicit authorization naming the build and the track, through the user's own signed-in tool, like package publishing in [git-recovery-and-release.md](git-recovery-and-release.md); without that, the agent stops at the Hand-off and the user submits.
+
+## Who does what
+Editing agents change files: `frontend-engineer` (or `task-implementer` outside the frontend stack) updates version and build numbers, config and the changelog; `ui-designer` prepares screenshots and listing visuals; `ux-designer` the listing text. `delivery-agent` never edits files: it commits, runs the build, and uploads or submits only as the gate allows. Inline, the head does each part in that order. Merges, tags and pushes keep the gates in [git-workflow.md](git-workflow.md) §2, and the secret scan runs before any commit.
 
 ## Versioning
 - Two numbers move together: the user-facing version name (for example 2.4.0) and the build number (iOS build, Android version code), which must increase with every upload.
-- Find where the project sets them (the native project files, the Expo or Flutter config) and change them there, in one commit with the changelog.
+- Find where the project sets them (the native project files, the Expo or Flutter config) and change them there, together with the changelog, in one commit when a commit is authorized.
 
 ## Signing
 - Signing keys, keystores, certificates and provisioning profiles stay with the user. They are never committed, copied into the repository or printed. Check `.gitignore` covers them, and run the [secret scan](git-workflow.md#secret-scan).

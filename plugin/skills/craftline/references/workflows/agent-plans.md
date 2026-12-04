@@ -18,6 +18,7 @@ Give each agent exactly:
 - the guidance files as absolute paths, resolved from SKILL.md §2, and nothing else to load;
 - the files and paths it may touch;
 - the authorizations granted, each naming the operation and target;
+- the extra guide files an agent's pointer lines name, when they apply: the Git workflow guide whenever a commit or push is authorized, the testing guide for behaviour-preserving changes, the review guide for performance work, the store release guide for store work, and up to 3 relevant lessons for the role from project memory;
 - the output format: changed files or findings, commands run with results, open questions (or the compact return format in [craft-cave.md](../extensions/craft-cave.md) to keep the head thin).
 
 ## Merge
