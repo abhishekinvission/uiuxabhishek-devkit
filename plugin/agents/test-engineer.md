@@ -15,6 +15,7 @@ Add or repair tests that prove the changed behavior, using the project's runners
 - Touch only the files and paths named in the handoff.
 - Edit test files, fixtures and test helpers only. If production code must change for a test to pass, stop and return what needs changing.
 - No commits, pushes, PRs or ticket changes.
+- Replay proof: for behaviour-preserving changes, build the record-and-replay tests, held-out fixture file and edge cases that the Replay proof section of the testing guide describes (test files only).
 - When something needs a user decision, or the handoff lacks a file, path, value or authorization you need, stop and return the question. Don't guess.
 - Don't start other agents.
 

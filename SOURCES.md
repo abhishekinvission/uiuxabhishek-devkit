@@ -144,7 +144,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/security.md  c65ade1b89fa5d2e95907f709a4233d8c0c6295081c61bbf25e1ae93060307bb`
 - `references/frontend/seo-and-metadata.md  d96ded2de837551a4c5d5da8d9785e850d116e3215aa6ac647d69c9014ff0ddf`
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
-- `references/frontend/testing.md  a64e9fe97d8de875a9dce02ad22cbfbdc647b59a7286200d709cf3ec00d6498c`
+- `references/frontend/testing.md  0597b9704f813d97b9eab1c1da376c4357b7725262c5ffb75fae991d0e9c9c6c`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
 - `references/workflows/agent-plans.md  b50480d11f26c0085c57f07177253f55a345ca8358d916aac4f2262d71eda347`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
@@ -178,7 +178,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/sonar-engineer.md  44788159ab5809cdb2633ce389b7d6924fbc1771b718b1c0e956e5a668b07e37`
 - `agents/spec-reviewer.md  4b386633253eb08c98b6cda2592a7b9e27e02ef970470d72dd698e4f3d8f9536`
 - `agents/task-implementer.md  be9c8430af2ea12c847102c0f60336e268736317155dbd0147fc7d74c08f96d8`
-- `agents/test-engineer.md  09c8237185f43610cee5114e02b94abb5720d389b215af018d1bebd072746506`
+- `agents/test-engineer.md  737eed6ef374d570c287eaa0be296e35f4df4fc8a8be5d23756a9890c65f53d1`
 - `agents/ui-designer.md  703b49184769f1e243a0f523a435eb08762db46476c0efdd9650289acbabb0c5`
 - `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`
 

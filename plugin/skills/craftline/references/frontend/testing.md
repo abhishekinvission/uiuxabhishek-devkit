@@ -42,5 +42,13 @@ Other usual causes: state shared between tests, order dependence, real network o
 - If a gate fails, decide whether the change, the environment or an existing problem caused it; fix in scope and re-run.
 - Never raise coverage by excluding new code. Review snapshot changes as diffs, not automatic approvals.
 
+## Replay proof
+For behaviour-preserving changes: refactors, SonarQube fixes, performance changes and rewrites.
+1. **Record before the change.** Capture real inputs and outputs of the target function from its tests, fixtures or real runs, and save them as test fixtures. Scrub personal data first.
+2. **Characterize when you can't record.** Write characterization tests that pin the current behaviour, including its odd cases.
+3. **Add edge cases** wherever they make sense for the function: empty values, very large inputs, non-English and non-ASCII text, NaN, +infinity, -infinity and -0.0 for numbers, and null or missing fields.
+4. **Hold out cases.** Put about 1 in 5 recorded cases in a separate held-out fixture file. The head gives the implementing agent only the visible cases; `spec-reviewer` runs the held-out ones after the change. Working inline without subagents, say that the hold-out is weaker, because the same session saw every case.
+5. **Replay after the change.** Run every visible and held-out case against the new code. Any mismatch fails the change, unless the user agreed that exact behaviour should change.
+
 ## Evidence
 List the scenarios tested, the commands and results, the coverage if available, and the cases left unverified.
