@@ -5,6 +5,7 @@
 ## Outcomes
 1. **A direction, approved before building.** Short and concrete:
    - who the surface is for, and the one job it does;
+   - the concept: what sets this product apart and what the visitor is deciding here, in two sentences; it picks the layout, not a stock template;
    - three character words that fit this product and no competitor unchanged;
    - the type pairing (at most two families) and the scale;
    - the colour roles: neutral base, one accent, semantic colours;
@@ -14,14 +15,14 @@
 
 ## Checks
 - **Specific direction.** Ban "clean", "modern", "sleek" and "minimal" as character words. A good set reads like "ledger-calm, exact, unhurried" for an accounting tool, not like an adjective cloud.
-- **One concept, committed.** Pick a single idea that comes from this product (its material, its users' work, its promise) and carry it through type, layout and the signature element. A stack of generic template sections with the logo swapped is not a concept.
+- **One concept, committed.** Pick a single idea that comes from this product (its material, its users' work, its promise) and carry it through type, layout and the signature element. A stack of generic template sections with the logo swapped is not a concept; if the layout would fit any competitor unchanged, go back to the concept.
 - **One primary action (rule 4).** Visible without scrolling at 360 × 640 and 1280 × 800. Secondary actions are visibly lighter (outline or text style), never a second solid button of the same weight. On a pricing page the recommended plan holds the single primary action; the other plans' buttons are secondary, never the reverse.
-- **Placeholder figures.** Prices, limits and other figures you were not given are visibly marked, for example `[placeholder: confirm price]`, and listed in the reply as must-confirm before release.
+- **No invented figures.** Never make up prices, limits, percentages or claims. Values you were not given live in one place, a single config object or visible labels such as `[confirm: team price]`, so the page reads them from there, and every one is listed in the reply as must-confirm before release.
 - **Hierarchy.** Blur a screenshot (squint test): one element dominates, then a readable order follows. If three things compete, pick one.
 - **Type (rule 2).** No more than two families and about six sizes, from a consistent ratio (about 1.2–1.333). Body 16–18 px on the web.
 - **Spacing (rule 1).** Every value on the 8-point grid, 4 for tight details. Space inside a group smaller than space between groups.
 - **Colour (rules 3, 7).** One accent, used for action and focus, not decoration. Text pairs 4.5:1, large text and controls 3:1. Status never rides on colour alone.
-- **Sections earn their place.** Each one answers a single visitor question: what is it, who is it for, why trust it, what does it cost, what do I do next. A section that answers none is filler; cut it.
+- **Sections earn their place.** Each one answers a single visitor question: what is it, who is it for, why trust it, what does it cost, what do I do next. A section that answers none is filler; cut it. No empty shells: an FAQ without answers, a logo strip without logos or a feature list of headings only is left out and listed as a follow-up, not shipped blank.
 - **Honest content (rule 8).** Real product screenshots, real people with permission, or clearly illustrative art. No invented logos, testimonials, user counts or round "10,000+" numbers. No lorem ipsum, even in a first build: draft real copy or mark gaps as `[needs copy: pricing note]`.
 - **Copy (rule 10).** Headlines say what the product does in plain words; buttons name the result ("Start free trial", "See pricing"), not "Learn more" everywhere.
 - **States (rule 6).** Forms, buttons and any interactive block have all their states, including loading and error.
@@ -30,10 +31,10 @@
 - **Speed.** The hero image is sized and prioritised, fonts are subset and preloaded or system-backed, and the page stays inside the [ui-performance](ui-performance.md) budgets.
 
 ## Build order (in `implement`, after approval)
-1. **Tokens first.** Add or confirm colour roles, the type scale and spacing steps in the project's token source, so components never carry raw values.
+1. **Tokens first.** Reuse the project's existing colour roles, type scale and spacing steps; add only what is missing, in the token source, so components never carry raw values.
 2. **Structure at mobile width.** Build the sections in content order at 360 px with real copy; check the primary action is above the fold.
 3. **Widen.** Add layout changes at the breakpoints the content needs, up to 1280 px and beyond; cap text columns at about 45–75 characters.
-4. **States.** Hover, focus, pressed, disabled, loading and error for every control, and empty or error versions for any data block.
+4. **States.** Hover, focus, pressed, selected, disabled, loading and error for every control, and empty or error versions for any data block. The result is a finished, working page: semantic landmarks and headings, native buttons and links, toggles and choices that work by keyboard and announce their state, and the recommended option as the only primary action.
 5. **The signature element last,** so it can't distort the rest; give it a static fallback.
 6. **Verify.** Run the [quality floor](quality-floor.md), including its visual check at 375 and 1280 px, then the self-check below.
 
@@ -58,6 +59,8 @@ Told to proceed with no answers: keep existing brand assets, take the most likel
 **A booking page for a small physiotherapy clinic.** Direction: for people in pain who want an appointment this week; job: book a slot. Words: "reassuring, practical, local". Type: one humanist sans for everything, a 1.25 scale with five sizes. Colour: warm off-white base, one deep teal accent for the booking button and focus ring. Layout: the next three free slots sit right under the headline, above the fold on a 360 px phone. Signature: a small hand-drawn map of the street the clinic is on. Self-check caught a stock-photo smiling doctor and a "Trusted by 1000+ patients" badge with no source; both removed.
 
 **A redesign of a developer tool's home page.** The old page had three equal buttons ("Docs", "GitHub", "Get started"). Rule 4 gives one primary: "Install in 2 minutes" as the solid button; Docs and the repository become text links. The feature grid of nine icon cards became three sections, each with a real terminal snippet, because each answered one question a developer asks before trying the tool.
+
+**A pricing page for a self-hosted backup tool, using the existing styles.** Concept: buyers are sysadmins sizing storage, and the product charges by protected server, not by seat; the visitor is deciding how many servers to cover. So the layout is a server-count stepper with a live total and one recommended tier below it, not three equal cards. Prices sit in one `PRICING` object marked `[confirm]` and listed in the reply. The FAQ keeps only the two questions the docs answer (restore limits, offline licences); "refund policy" is listed as a follow-up. The stepper is a labelled number input with buttons, the billing switch a radio group with a visible selected state, all styled from existing tokens. Self-check removed a "Save 40%!" badge with no source.
 
 ## Hand-offs
 - Unclear users or flow: `ux-shape` (`ux-designer`) first, via [ux-shape.md](ux-shape.md).

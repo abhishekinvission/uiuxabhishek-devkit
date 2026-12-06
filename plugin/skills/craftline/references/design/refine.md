@@ -20,6 +20,7 @@ If the request is vague ("make it better"), ask one question: bolder, quieter or
   - More room around the focal element, using larger steps of the 8-point scale (rule 1).
   - Remove timid duplicates of the primary action so one stands out (rule 4).
   - Contrast still passes after any colour change (rule 3).
+  - Keep the project's own corner radius, spacing scale and type scale: emphasis comes from hierarchy, scale contrast and where colour sits, never from new values.
 
 ## Quieter (too loud, tone down)
 - **Outcome:** a calmer screen where the important things still stand out.

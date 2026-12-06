@@ -127,12 +127,12 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/design/ios.md  541b0d9e2bece3914053fbad14669adaed28c041ded8ea5a83039605d8510c20`
 - `references/design/layout.md  2af979a153797e19ee8bd30d035a68df6dbcbceaeb11e135ff97319e11fe389c`
 - `references/design/native-adaptation.md  dad010a645cdfd904f4336a907654a6e71ea8307fd5efa5e63541cab4a494f2a`
-- `references/design/new-work.md  2b83bfd50ee28d69ccedf164788991325e516c79d4727b69cffa20dcd58d7af7`
+- `references/design/new-work.md  9739f1b9867be11e8408240ad91e089293e5eb1d294b9fe45e773d9fc8c2536c`
 - `references/design/onboarding.md  7433466b270ea95e58bd57aa7b998d78b7e307cfe2130cb09717f81b9029b73b`
 - `references/design/polish.md  4bfa2b5692a8f5fec7d0bc2b2e0ccc1fd4c6cda3fedcf6ac421bbf73f6dc0107`
 - `references/design/product-ui.md  a82e9cc2ad0ceb3f9b892c4c53238114cabf25435c3272e57487c419439e21ec`
 - `references/design/quality-floor.md  ca6c8a46d8b774badf22ef223d9e758b1dff3abdb206206972bd3994e5dbd980`
-- `references/design/refine.md  4edb1aa51d9514c1f87bfcb4906a2189d816e965cc75a6dbde3e8d1ee4507932`
+- `references/design/refine.md  3f1629126b294c70679f9472602ca89f971f2980b921ac307f301be4d5388785`
 - `references/design/responsive.md  ac5e89a42cf0bfc65c7dc2d38e05a373f18f727f1037d3585feaa49cf0f21627`
 - `references/design/typography.md  ac7a6ca9df6582125183d8e1a3726ccba12dc0ce833dec44373037bb598e1956`
 - `references/design/ui-performance.md  3649b2b7bd979349731bf95f17c7cee1788805c85314598a9f2eae273a7cf16f`
