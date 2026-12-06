@@ -392,8 +392,20 @@ Notes:
 - Headroom of about 40 KiB is left for the maintainer's rules (section 4) and worked examples.
 
 ## 4. Abhishek's design rules
-*(to be filled in by the maintainer; these rules take priority over the general guidance)*
+These take priority over the general guidance wherever they conflict, and apply in every design file. `quality-floor.md` states all ten in full; every other design file applies the relevant ones inline in its checks and ends with a one-line pointer to the full list.
 
-1. …
-2. …
-3. …
+1. Spacing on an 8-point grid (4 for tight UI details); no arbitrary values.
+2. At most 2 typefaces per product, and a clear type scale of no more than about 6 sizes.
+3. Text contrast at least WCAG AA: 4.5:1 for body text, 3:1 for large text and UI components.
+4. One primary action per screen; everything else is secondary or tertiary.
+5. Touch targets at least 44×44 pt on iOS and 48×48 dp on Android by default (not just as an aim).
+6. Design every component in all its states: default, hover, focus, pressed, disabled, loading, empty and error.
+7. Colour is never the only way to carry meaning; pair it with an icon or text.
+8. Real content in designs and deliverables; no lorem ipsum or fake round numbers.
+9. Motion only when it explains a change, and always respect reduced-motion settings.
+10. Copy is plain, short and specific; buttons say what happens ("Save changes", not "OK").
+
+## 5. Approved additions (2026-12-06)
+- **A. Prevent the generic machine-made look up front.** In `new-work.md`, `refine.md` and `polish.md`, before presenting any new design or refine result, run a self-check against the machine-made tells listed in Craftline's own `references/extensions/deslop.md` (decorative colour effects, typography tells, icon misuse, off-grid spacing, hype copy, fake-looking data, everything emphasised), and fix them before showing the result. Link to `deslop.md`; don't copy its text.
+- **B. Visual verification.** In `quality-floor.md`: when a browser tool is available (for example Playwright), render the changed screen at least at 375 px and 1280 px wide (plus dark mode if the product has it), look at the screenshots, and fix visible problems before reporting done. When no browser is available, say "not visually verified" in the floor report. Never claim a visual check that didn't happen.
+- **C. Worked examples** stay short, are written fresh, and are included in the 8-word overlap scan.
