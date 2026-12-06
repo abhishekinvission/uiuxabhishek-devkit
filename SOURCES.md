@@ -149,7 +149,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/agent-plans.md  e040f58a0f3a33b689cc93424199b416ab3e55cd58531e7dd5863221a7417f75`
 - `references/workflows/azure-devops-delivery.md  5c43d9edb1416222bb3a0c17644273cb8d3da72ef6265c240c6baf1807a0d7bb`
 - `references/workflows/git-recovery-and-release.md  e2d9d9d51a6acb9337545bcb49c7bf02dd4f101113c753c0fd1fbc87d4482919`
-- `references/workflows/git-workflow.md  21f93ea67b9636bf15246254fecf87c47a4bde55907877a5d62310af94da83fe`
+- `references/workflows/git-workflow.md  21e8ebdb3f96c920455b0ac8d3bd9ba0124da1c62eca90e164341b105be8225d`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
 - `references/workflows/store-release.md  0b8faea9e681ecc692a82710af4bb489ce9b056b291c68b7733b37fafef88b4b`

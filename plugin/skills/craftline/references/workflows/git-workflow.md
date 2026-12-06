@@ -56,7 +56,7 @@ Never use `--no-verify`, skip signing, bypass protection or disable CI unless as
 - **Fetch / pull** (not in `audit`, or when told not to fetch or to stay offline): `git fetch --prune <remote>`, check divergence, then `git pull --ff-only`. Not a fast-forward: report ahead/behind and follow policy; rewriting published commits needs approval.
 - **Branch** from the fetched base (`git switch -c <task-branch> <remote>/<base>`), with the repository's naming and a name unused locally and remotely.
 - **Stage** explicit paths (`git add -- <paths>`), never a blind `git add -A`/`.`; review `git diff --cached` first.
-- **Commit** one logical change in the repository's message convention, with the why in the body. No convention found (history, contributing docs, commit-lint config): use Conventional Commits (`type(scope): summary`).
+- **Commit** one logical change in the repository's message convention, with the why in the body. No convention found (history, contributing docs, commit-lint config): use Conventional Commits (`type(scope): summary`). Run the [secret scan](#secret-scan) first.
 - **Sync a feature branch:** merge the base into it, or rebase if it's unpublished or policy prefers it (published: approval gate). Re-run checks.
 - **Forks:** `git fetch upstream` and fast-forward the fork's base; pushing to that base is a shared-branch push, so ask.
 

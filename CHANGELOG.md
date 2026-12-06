@@ -4,7 +4,7 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
-## [3.3.0] — 2026-12-04 (stable release)
+## [3.3.0] — 2026-12-06 (stable release)
 
 Ten additions to existing agents and guides. No new agents; existing route signals, owners and agent tool lists are unchanged.
 
@@ -19,7 +19,7 @@ Ten additions to existing agents and guides. No new agents; existing route signa
 - Pointer lines in the agents that apply these rules: `craft-memory`, `craft-clip`, `delivery-agent`, `task-implementer`, `code-reviewer`, `ui-designer`, `test-engineer`, `spec-reviewer`, `sonar-engineer`, `frontend-engineer`.
 
 ### Changed
-- `git-workflow.md` §5: the no-secrets item links to the new secret scan.
+- `git-workflow.md` §4 and §5: the Commit bullet and the no-secrets item link to the new secret scan.
 - New gates on existing flows: the ticket lifecycle's review step and the review guide's release decision require a recorded design-review result for UI changes; `agent-plans.md` handoffs include the guides that agents' new pointer lines name, and relevant lessons.
 - `templates/ticket-delivery-report.md`: a Design review field.
 - SKILL.md: the `store-release` row, and `delivery-agent` owns it. Limits (maintainer decisions, measured sizes rounded up): SKILL.md 14,500 → 14,600 characters, GUIDE.md 6,700 → 6,800.
