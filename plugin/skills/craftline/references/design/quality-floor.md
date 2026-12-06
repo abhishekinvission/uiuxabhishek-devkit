@@ -31,6 +31,7 @@ These are the maintainer's rules. Where any other Craftline design guidance, or 
 - **Motion (rule 9):** honours `prefers-reduced-motion` or the OS setting; nothing flashes more than three times a second; anything that auto-plays past 5 s has a pause control.
 - **Consistency (rules 1, 2):** spacing, sizes and colours come from the project's tokens and scale; a new value is added to the system on purpose, never dropped in as a one-off.
 - **Content (rules 8, 10):** no lorem ipsum, invented metrics or placeholder names in anything that ships; button labels name the result.
+- **Fix what you touch:** a restyle, refine or quieter pass is not a reason to skip the floor. Inside the parts you edit, a clickable `div` or span becomes a real button or link that keyboards and screen readers reach, hype copy becomes plain and specific, and empty or meaningless blocks get real content or are removed and listed. Outside them, mention only (see Hand-offs); in `audit` and `plan`, report only.
 
 ## Visual verification
 When a browser tool is available (for example Playwright), render each changed screen at least at **375 px** and **1280 px** wide, and in dark mode too if the product has one. Look at the screenshots, fix what is visibly wrong (overlap, clipping, cramped spacing, lost focus ring, unreadable text), then render again. When no browser is available, write **"not visually verified"** in the floor report. Never claim a visual check that didn't happen.

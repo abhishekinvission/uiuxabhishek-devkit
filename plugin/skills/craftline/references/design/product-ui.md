@@ -14,6 +14,15 @@ A returning user can find, compare and act quickly: a stable navigation frame, s
 - **Settings.** Grouped by what the user wants to achieve, not by implementation. Each setting has a label, its current value and one line on the consequence. Destructive settings sit apart and need confirmation. One save model per screen: instant or explicit, never mixed.
 - **States (rule 6).** Every data region has loading (a skeleton shaped like the final layout), empty, partial, error and permission-denied states, and every control has its full state set.
 - **Filters.** Active filters are visible with a one-click clear; the URL holds filters and sort where the stack allows.
+- **Daily-use data screens.** "Make this work as data-dense app UI" asks for working structure, not a cleaner skin. Deliver, where the data supports it:
+  - scannable tables with numbers right- or decimal-aligned in tabular figures;
+  - sorting and filtering on the columns people actually compare;
+  - status as text plus colour (and an icon where it helps), never a bare dot (rule 7);
+  - totals or a summary row/strip so the user doesn't add up figures in their head;
+  - a useful empty state that says why it's empty and offers the next action;
+  - sticky headers on long tables;
+  - density that still meets the touch-target and contrast rules (rules 3, 5).
+- **Sample data.** Any rows you add to show the design are marked as sample in the UI or code, and agree with existing totals (rows add up to the figure shown).
 - **Real data (rule 8).** Design and test with realistic names, lengths and values, including 0, 1 and the maximum count, not "John Doe" and "$1,000".
 - **Copy (rule 10).** Column headers and buttons are short and specific ("Export CSV", not "Go").
 

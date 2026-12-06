@@ -15,7 +15,8 @@
 - **Measure.** 45 to 75 characters per body line, up to about 90 on wide reading layouts.
 - **Heading order.** Each level is visibly distinct by size or weight and matches the HTML heading order; never pick a heading tag for its looks.
 - **Case and alignment.** All caps only for short labels, with slight positive tracking (about 0.02 to 0.06 em). No all-caps paragraphs, no justified text on the web, body text left-aligned (start-aligned in RTL).
-- **Numbers.** Tables, prices, timers and changing values use tabular figures (`font-variant-numeric: tabular-nums`).
+- **Numbers.** Money, counts, tables, timers and changing values use tabular figures (`font-variant-numeric: tabular-nums`). In columns, right-align numbers (or align on the decimal point when decimals vary) and keep the same number of decimals per column, so digits line up for comparison.
+- **Spacing around type (rule 1).** Margins between headings, paragraphs and labels sit on the 8-point grid (4 for tight details); line heights that land on 4 px steps keep text and spacing in rhythm. Space above a heading is larger than below it, so it binds to its content.
 - **Contrast (rule 3).** Secondary and muted text still reaches 4.5:1; light grey on white for "elegance" fails.
 - **Web fonts.** Load only the weights and subsets used, choose `font-display` on purpose, add a metric-matched fallback to limit layout shift, and confirm the licence allows web use.
 - **Languages.** Check glyph coverage, CJK line heights and RTL shaping for every shipped language.

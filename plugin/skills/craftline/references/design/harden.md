@@ -19,7 +19,15 @@
 - **Loading timing.** Show feedback within 100 ms of an action. For waits past about 1 s, show a skeleton that matches the final layout (no jump when content lands). Past about 10 s, show progress and an estimate or explain what is happening. Skip spinners for waits under about 300 ms, which only flicker.
 - **Pending actions.** Buttons show a pending state, keep their width, and block double submission. Optimistic updates only where rollback is safe and visible.
 - **Errors.** Keep user input after any failure. Offer retry for transient failures. Tell apart "you can fix this" (validation, permission) from "we failed" (server, network). No raw stack traces, and no request IDs without context such as "Share this code with support: 8F2K".
-- **Words (rule 10).** Each state message says what happened and what to do next, in plain words; see [ux-copy.md](ux-copy.md).
+- **Words (rule 10).** Each state message says what happened and what to do next, in plain words; see [ux-copy.md](ux-copy.md). One generic "Something went wrong" for every failure is a defect. Write one message per failure kind, for example:
+  - offline: "You're offline. Your changes are kept; we'll save when you reconnect.";
+  - timeout: "Saving is taking too long. Check your connection and try again.";
+  - validation: name the field and the fix, next to it;
+  - permission: "You can't edit this project. Ask an owner for access.";
+  - conflict: "Someone else changed this. Review their version before saving.";
+  - server: "We couldn't save. Your changes are kept. Try again in a minute."
+- **Focus while saving.** Don't disable the button that has focus in a way that drops focus to the page; keep it focusable with `aria-disabled` or a pending state. After an error, move focus to the error summary or the first invalid field; after success, leave focus where it was.
+- **Colour of results (rule 3).** Success and error text and icons meet 4.5:1 (3:1 for icons and large text) in every theme.
 - **Not colour alone (rule 7).** Error, warning and offline states carry an icon and text, not only a red or grey tint.
 - **Content stress (rule 8).** Test with real-shaped data:
   - names and words of 40+ characters, unbroken URLs and email addresses;
@@ -30,7 +38,7 @@
 - **Overflow.** Wrap first; truncate second, and only with a way to see the full text (tooltip, expand or detail view). Add `min-width: 0` to flex and grid children and `overflow-wrap: anywhere` for long tokens.
 - **i18n.** No hard-coded strings, dates, numbers or currencies; use logical CSS properties; mirror directional icons (arrows, back chevrons) in RTL, but not clocks, logos or media controls.
 - **Offline and flaky networks.** Say when the app is offline, what still works and what will sync later. Show queued actions. Reconnecting resumes without duplicate submissions. Data shown while offline is marked as possibly out of date.
-- **Announcements.** Status changes (saved, failed, loading done) are announced through a polite live region without moving focus; urgent errors may use an assertive one.
+- **Announcements.** Every save result (saved, failed, queued) is announced through a polite live region that already exists in the page, without moving focus; urgent errors may use an assertive one.
 
 ## Questions
 - Which failures are realistic here: offline use, slow regions, large data sets, shared editing?

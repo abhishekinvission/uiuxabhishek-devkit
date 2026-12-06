@@ -4,8 +4,10 @@
 
 ## How every move starts
 1. **Diagnose.** List what is weak and where (`path:line`, component or screen region), in a few lines.
-2. **Direction.** For anything beyond small changes in `implement`, write one paragraph the user can veto: what moves, what stays, why. Stop for approval.
+2. **Direction.** In `plan`, the direction (one paragraph: what moves, what stays, why) is the output. In `implement` or `deliver`, a clear request ("make it bolder", "tone it down") is the approval: apply the move and state the direction in the summary. Stop to ask first only when the change would alter brand identity (logo, brand colour, typeface) or the request is genuinely ambiguous.
 3. **Change**, then **self-check** (below), then report a before/after summary.
+
+**Fix the floor in what you touch.** A restyle that leaves broken parts in place is not done. In every region you change: clickable `div`s or spans become real buttons (actions) or links (navigation) that Tab, Enter and screen readers reach; hype copy becomes plain, specific copy (rule 10); empty or meaningless blocks get real content, or are cut and listed in the summary if they serve no job (rule 8). Problems outside the regions you edit are mentions, not fixes; `audit` and `plan` only report them.
 
 If the request is vague ("make it better"), ask one question: bolder, quieter or simpler? Name the likeliest one from what you see.
 
@@ -26,6 +28,7 @@ If the request is vague ("make it better"), ask one question: bolder, quieter or
   - Lower the saturation and size of decoration; swap boxed cards for spacing where grouping still reads.
   - Several solid buttons become one primary and the rest secondary or text (rule 4).
   - Leave focus rings, error and warning colours untouched; quieter never means less accessible (rules 3, 7).
+  - Loud copy counts as noise: replace hype words and exclamation marks with specific statements, and fix non-semantic controls and filler blocks in the same pass.
 
 ## Simplify (simplify, declutter)
 - **Outcome:** fewer elements doing the same job, nothing users need removed.
@@ -59,14 +62,14 @@ Before you show any refine result, run through the machine-made tells in [deslop
 ## Questions
 - Which move, if the request doesn't say (one question, likeliest named).
 - For a signature effect, where it should live.
-- Nothing else unless a change would remove or move something users rely on.
+- Nothing else unless a change would remove or move something users rely on, or alter the logo, brand colour or typeface.
 
 ## Inputs and outputs
 - **In:** the screens and their style files, the design system.
 - **Out:** changed files, the diagnosis list, the self-check result and a before/after summary, plus the [quality floor](quality-floor.md) report in `implement`.
 
 ## Worked examples
-**Quieter, an analytics overview.** Diagnosis: seven coloured badges, a shadow on every card, three solid buttons in the header. Change: badges reduced to two meaningful ones (each with an icon and label), cards separated by 24 px gaps instead of shadows, "Export" kept as the single primary and "Share" and "Filter" made secondary. The red overdue badge stayed exactly as it was.
+**Quieter, an analytics overview.** Diagnosis: seven coloured badges, a shadow on every card, three solid buttons in the header. Change: badges reduced to two meaningful ones (each with an icon and label), cards separated by 24 px gaps instead of shadows, "Export" kept as the single primary and "Share" and "Filter" made secondary. The red overdue badge stayed exactly as it was. In the same pass, a clickable card `div` became a link, "Insane growth!" became "Revenue up 6 % since March", and an empty "Insights" panel was cut and listed in the summary.
 
 **Bolder, a plain pricing section.** Diagnosis: heading at 20 px over 16 px body, three identical plan cards. Change: heading to 40 px bold, the recommended plan gets the accent border and a "Most teams pick this" label, the other two go neutral. Self-check removed a gradient text effect added in the first draft.
 

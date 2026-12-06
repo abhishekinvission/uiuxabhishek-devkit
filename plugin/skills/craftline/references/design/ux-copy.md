@@ -13,6 +13,7 @@
 - **Visible labels.** Labels are short nouns that stay visible; placeholders are examples, not labels. Use the user's words, not database or internal names.
 - **One term per concept.** If the product says "workspace" in one place and "team" in another for the same thing, pick one and list it in a short glossary.
 - **Plain and short (rule 10).** Sentence case unless the style guide says otherwise. Put the key word first. Helper text about 40 to 60 characters; messages at most two short sentences. Cut filler like "Please note that".
+- **Empty states.** At most two short sentences: what the user gains here, in plain words, then a button with a specific verb phrase for the first action ("Add your first client", "Import contacts"). Never "No data", "Nothing here" or "Get started" alone.
 - **No hype.** No "supercharge", "seamless", "effortless", stacked superlatives or exclamation marks. Claims stay within what the product actually does.
 - **Real content (rule 8).** Write with real names, limits and timeframes; ask for any fact the code doesn't show ("How long do deleted items stay in the bin?").
 - **Translation-safe.** Numbers, dates, currencies and plurals go through the project's formatting and i18n tools. No sentences built by joining fragments ("You have " + n + " items"); use whole strings with placeholders and plural rules. Leave room for text up to about 40 % longer.
@@ -39,6 +40,6 @@
 | "Submit" | "Create invoice" | Names the result |
 | "Invalid input" | "Enter an amount above 0" | Says how to fix it |
 | "Are you sure?" / "Yes" | "Remove Priya from this project?" / "Remove" | Repeats the action and the object |
-| "No data" | "No invoices yet. Create one to bill a client." | Explains and offers the next step |
+| "No data" | "Bill clients and see who has paid." / "Create your first invoice" | States the benefit, names the first action |
 
 Rules: apply the ten design rules in [quality-floor.md](quality-floor.md); they win over this guide.

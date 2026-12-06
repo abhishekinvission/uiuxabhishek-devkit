@@ -13,6 +13,7 @@
 - **Permissions in context.** Ask for notifications, location, camera or contacts when the feature needs them, with one sentence on why. Never ask for everything at launch. Handle "denied" with a path to settings.
 - **Empty states.** Each one has: what this area is for, why it's empty, **one primary action (rule 4)**, and optionally a learn-more link. No-results states offer to clear filters or change the search instead.
 - **Plain words (rule 10).** "Create your first project", not "Get started on your journey". See [ux-copy.md](ux-copy.md).
+- **Empty-state copy.** One or two short sentences: the user's benefit in plain words, then the first action as a specific verb phrase on the button. "Track what each client owes in one place." + "Add your first client". Not "Nothing here yet" + "Get started".
 - **Real content (rule 8).** Sample data looks realistic and is clearly labelled as sample, with an easy way to remove it.
 - **Memory.** Progress is saved; skipping and dismissing are remembered per user across devices where the product has accounts.
 - **Short sign-up.** Ask only for what the first session needs; collect the rest later, in context.

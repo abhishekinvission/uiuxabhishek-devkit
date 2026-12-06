@@ -14,7 +14,9 @@
 
 ## Checks
 - **Specific direction.** Ban "clean", "modern", "sleek" and "minimal" as character words. A good set reads like "ledger-calm, exact, unhurried" for an accounting tool, not like an adjective cloud.
-- **One primary action (rule 4).** Visible without scrolling at 360 × 640 and 1280 × 800. Secondary actions are visibly lighter (outline or text style), never a second solid button of the same weight.
+- **One concept, committed.** Pick a single idea that comes from this product (its material, its users' work, its promise) and carry it through type, layout and the signature element. A stack of generic template sections with the logo swapped is not a concept.
+- **One primary action (rule 4).** Visible without scrolling at 360 × 640 and 1280 × 800. Secondary actions are visibly lighter (outline or text style), never a second solid button of the same weight. On a pricing page the recommended plan holds the single primary action; the other plans' buttons are secondary, never the reverse.
+- **Placeholder figures.** Prices, limits and other figures you were not given are visibly marked, for example `[placeholder: confirm price]`, and listed in the reply as must-confirm before release.
 - **Hierarchy.** Blur a screenshot (squint test): one element dominates, then a readable order follows. If three things compete, pick one.
 - **Type (rule 2).** No more than two families and about six sizes, from a consistent ratio (about 1.2–1.333). Body 16–18 px on the web.
 - **Spacing (rule 1).** Every value on the 8-point grid, 4 for tight details. Space inside a group smaller than space between groups.

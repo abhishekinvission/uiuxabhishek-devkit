@@ -29,7 +29,8 @@
 5. **Cognitive load.** Count the choices per decision; flag jargon, long forms and anything the user must remember from a previous screen.
 6. **Trust and clarity.** Price, consequences and data use are clear before the user commits. Content is real, with no fake numbers or placeholder names (rule 8).
 7. **States.** Empty, loading, error and success are designed, not left to chance (rule 6).
-8. **Label every point** as one of: **breaks a heuristic** (evidence-based), **risk worth testing** (plausible, needs users to confirm), or **preference** (taste; say so plainly).
+8. **A fix for every finding.** Each finding ends with a concrete change someone can make today: the new label text, the element to move and where, the value to change, the step to remove. "See the layout guide" or "improve the hierarchy" is not a fix; a hand-off may be added after the fix, never in place of it.
+9. **Label every point** as one of: **breaks a heuristic** (evidence-based), **risk worth testing** (plausible, needs users to confirm), or **preference** (taste; say so plainly).
 
 ## Severity
 Use the shared levels from [audit.md](audit.md): **Critical** (blocks the goal or loses data), **Major** (slows or confuses the main task), **Minor** (friction with a workaround), **Polish** (refinement). Give the location as `path:line`, a frame name or a screen region.
