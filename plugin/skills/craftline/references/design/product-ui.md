@@ -22,7 +22,7 @@ A returning user can find, compare and act quickly: a stable navigation frame, s
   - a useful empty state that says why it's empty and offers the next action;
   - sticky headers on long tables;
   - density that still meets the touch-target and contrast rules (rules 3, 5).
-- **Sample data.** Any rows you add to show the design are marked as sample in the UI or code, and agree with existing totals (rows add up to the figure shown).
+- **Sample data (rule 8).** Any rows you add to show the design use realistic values, carry a visible "Sample" label in the UI, agree with existing totals (rows add up to the figure shown), and are listed in the reply to confirm; they never ship.
 - **Real data (rule 8).** Design and test with realistic names, lengths and values, including 0, 1 and the maximum count, not "John Doe" and "$1,000".
 - **Copy (rule 10).** Column headers and buttons are short and specific ("Export CSV", not "Go").
 

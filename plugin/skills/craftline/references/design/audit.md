@@ -51,7 +51,7 @@ Work through these in order, and stop and report if the scope runs out.
 - One primary action per screen (rule 4); a clear hierarchy.
 - Spacing on the scale (rule 1); at most two typefaces and about six sizes (rule 2).
 - Every component state present: default, hover, focus, pressed, disabled, loading, empty, error (rule 6).
-- Real content, not placeholders (rule 8); plain button labels (rule 10).
+- Real content in shipped UI; drafts use realistic sample values with a visible "Sample" or "Draft" label, never lorem ipsum, "TBD" or bracketed markers (rule 8); plain button labels (rule 10).
 - Responsive behaviour, dark mode, and use of the project's design system instead of one-off values.
 
 ## Questions

@@ -17,13 +17,13 @@
 - **Specific direction.** Ban "clean", "modern", "sleek" and "minimal" as character words. A good set reads like "ledger-calm, exact, unhurried" for an accounting tool, not like an adjective cloud.
 - **One concept, committed.** Pick a single idea that comes from this product (its material, its users' work, its promise) and carry it through type, layout and the signature element. A stack of generic template sections with the logo swapped is not a concept; if the layout would fit any competitor unchanged, go back to the concept.
 - **One primary action (rule 4).** Visible without scrolling at 360 × 640 and 1280 × 800. Secondary actions are visibly lighter (outline or text style), never a second solid button of the same weight. On a pricing page the recommended plan holds the single primary action; the other plans' buttons are secondary, never the reverse.
-- **No invented figures.** Never make up prices, limits, percentages or claims. Values you were not given live in one place, a single config object or visible labels such as `[confirm: team price]`, so the page reads them from there, and every one is listed in the reply as must-confirm before release.
+- **No invented figures (rule 8).** Never present made-up prices, limits, percentages or claims as fact. Values you were not given become realistic sample values kept in one place (a single config object) that the page reads from; the page shows a visible "Sample" or "Draft" label, never bracketed markers such as `[confirm: …]` or "TBD"; and every sample value is listed in the reply for the user to confirm before release.
 - **Hierarchy.** Blur a screenshot (squint test): one element dominates, then a readable order follows. If three things compete, pick one.
 - **Type (rule 2).** No more than two families and about six sizes, from a consistent ratio (about 1.2–1.333). Body 16–18 px on the web.
 - **Spacing (rule 1).** Every value on the 8-point grid, 4 for tight details. Space inside a group smaller than space between groups.
 - **Colour (rules 3, 7).** One accent, used for action and focus, not decoration. Text pairs 4.5:1, large text and controls 3:1. Status never rides on colour alone.
 - **Sections earn their place.** Each one answers a single visitor question: what is it, who is it for, why trust it, what does it cost, what do I do next. A section that answers none is filler; cut it. No empty shells: an FAQ without answers, a logo strip without logos or a feature list of headings only is left out and listed as a follow-up, not shipped blank.
-- **Honest content (rule 8).** Real product screenshots, real people with permission, or clearly illustrative art. No invented logos, testimonials, user counts or round "10,000+" numbers. No lorem ipsum, even in a first build: draft real copy or mark gaps as `[needs copy: pricing note]`.
+- **Honest content (rule 8).** Real product screenshots, real people with permission, or clearly illustrative art. No invented logos, testimonials, user counts or round "10,000+" numbers. No lorem ipsum, even in a first build: draft realistic copy within the product's facts, label the page as a draft, and list drafted lines that need confirming in the reply.
 - **Copy (rule 10).** Headlines say what the product does in plain words; buttons name the result ("Start free trial", "See pricing"), not "Learn more" everywhere.
 - **States (rule 6).** Forms, buttons and any interactive block have all their states, including loading and error.
 - **Motion (rule 9).** Only where it explains a change; reduced-motion fallback always.
@@ -40,6 +40,13 @@
 
 ## Self-check before presenting
 Before you show the direction mock or the built screen, go through the machine-made tells in [deslop.md](../extensions/deslop.md) and fix every one you find: decorative colour effects, typography tells, icon misuse, off-grid spacing, hype copy, fake-looking data, and everything emphasised at once. Note in the reply which tells you caught and fixed, or "none found".
+
+## Complete-page checklist
+Before showing the result, alongside the self-check above, confirm the page type has every section it needs. Cut or swap one only for a stated reason, and list any you left out.
+- **Pricing:** usually three plans unless told otherwise; a clear comparison of what each includes; one primary action per plan (the recommended plan's is the solid one); an FAQ on billing, limits and cancelling; trust signals such as security, refund or support terms.
+- **Landing:** a headline that says what the product does, with the primary action; how it works or key benefits; proof (screenshots, named customers, results with a source); an answer to the main objection; a closing call to action; a footer with legal and contact links.
+- **Sign-up:** only the fields needed now, each labelled; password rules shown up front; a sign-in link for existing users; terms and data-use note; error, loading and success states; what happens next.
+- **Settings:** groups by user goal with clear headings; current value and consequence for each setting; one save model with confirmation; a separated danger zone; a way back.
 
 ## Questions
 Ask at most three, and only what the brief and repository don't already answer:
@@ -60,7 +67,7 @@ Told to proceed with no answers: keep existing brand assets, take the most likel
 
 **A redesign of a developer tool's home page.** The old page had three equal buttons ("Docs", "GitHub", "Get started"). Rule 4 gives one primary: "Install in 2 minutes" as the solid button; Docs and the repository become text links. The feature grid of nine icon cards became three sections, each with a real terminal snippet, because each answered one question a developer asks before trying the tool.
 
-**A pricing page for a self-hosted backup tool, using the existing styles.** Concept: buyers are sysadmins sizing storage, and the product charges by protected server, not by seat; the visitor is deciding how many servers to cover. So the layout is a server-count stepper with a live total and one recommended tier below it, not three equal cards. Prices sit in one `PRICING` object marked `[confirm]` and listed in the reply. The FAQ keeps only the two questions the docs answer (restore limits, offline licences); "refund policy" is listed as a follow-up. The stepper is a labelled number input with buttons, the billing switch a radio group with a visible selected state, all styled from existing tokens. Self-check removed a "Save 40%!" badge with no source.
+**A pricing page for a self-hosted backup tool, using the existing styles.** Concept: buyers are sysadmins sizing storage, and the product charges by protected server, not by seat; the visitor is deciding how many servers to cover. So the layout is a server-count stepper with a live total and one recommended tier below it, not three equal cards. Realistic sample prices sit in one `PRICING` object, the page carries a visible "Sample pricing" label, and every price is listed in the reply to confirm. The FAQ keeps only the two questions the docs answer (restore limits, offline licences); "refund policy" is listed as a follow-up. The stepper is a labelled number input with buttons, the billing switch a radio group with a visible selected state, all styled from existing tokens. Self-check removed a "Save 40%!" badge with no source.
 
 ## Hand-offs
 - Unclear users or flow: `ux-shape` (`ux-designer`) first, via [ux-shape.md](ux-shape.md).

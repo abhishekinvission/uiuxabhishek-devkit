@@ -401,7 +401,7 @@ These take priority over the general guidance wherever they conflict, and apply 
 5. Touch targets at least 44×44 pt on iOS and 48×48 dp on Android by default (not just as an aim).
 6. Design every component in all its states: default, hover, focus, pressed, disabled, loading, empty and error.
 7. Colour is never the only way to carry meaning; pair it with an icon or text.
-8. Real content in designs and deliverables; no lorem ipsum or fake round numbers.
+8. Real content in shipped UI. In drafts and mockups, use realistic sample values (prices, names, numbers) clearly marked as samples, with a visible 'draft' or 'sample' label, and list every sample value for the user to confirm. Never ship sample values, and never use lorem ipsum.
 9. Motion only when it explains a change, and always respect reduced-motion settings.
 10. Copy is plain, short and specific; buttons say what happens ("Save changes", not "OK").
 

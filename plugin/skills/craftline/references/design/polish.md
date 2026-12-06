@@ -12,7 +12,7 @@ A ship-ready finish with every inconsistency closed, and a checklist marking eac
 - **Alignment:** shared edges line up; icons and rounded shapes are optically centred, not just mathematically.
 - **Icons:** one set, one size per context, one stroke width.
 - **Copy (rule 10):** proofread; one case style and one term per concept; buttons name the result.
-- **Content (rule 8):** no lorem ipsum, placeholder names or round fake numbers left anywhere.
+- **Content (rule 8):** no lorem ipsum, placeholder names, round fake numbers, unconfirmed sample values or leftover "Sample"/"Draft" labels in anything that ships; bracketed markers such as "[confirm: …]" or "TBD" never appear in the UI.
 - **Focus and contrast (rules 3, 7):** visible focus on every control; contrast rechecked in every theme; meaning never by colour alone.
 - **Breakpoints and themes:** every breakpoint and dark mode rechecked, not just the one you worked in.
 - **Motion (rule 9):** durations and easings consistent; reduced motion honoured.

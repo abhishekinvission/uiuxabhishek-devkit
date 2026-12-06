@@ -12,7 +12,7 @@ These are the maintainer's rules. Where any other Craftline design guidance, or 
 5. Touch targets at least 44×44 pt on iOS and 48×48 dp on Android by default (not just as an aim).
 6. Design every component in all its states: default, hover, focus, pressed, disabled, loading, empty and error.
 7. Colour is never the only way to carry meaning; pair it with an icon or text.
-8. Real content in designs and deliverables; no lorem ipsum or fake round numbers.
+8. Real content in shipped UI. In drafts and mockups, use realistic sample values (prices, names, numbers) clearly marked as samples, with a visible 'draft' or 'sample' label, and list every sample value for the user to confirm. Never ship sample values, and never use lorem ipsum.
 9. Motion only when it explains a change, and always respect reduced-motion settings.
 10. Copy is plain, short and specific; buttons say what happens ("Save changes", not "OK").
 
@@ -30,7 +30,7 @@ These are the maintainer's rules. Where any other Craftline design guidance, or 
 - **Text:** body at least 16 px on the web, or the platform's default text style; 200 % zoom and the WCAG 1.4.12 text-spacing overrides cause no clipping or overlap; the page reflows at 320 CSS px with no sideways scroll (data tables and maps aside).
 - **Motion (rule 9):** honours `prefers-reduced-motion` or the OS setting; nothing flashes more than three times a second; anything that auto-plays past 5 s has a pause control.
 - **Consistency (rules 1, 2):** spacing, sizes and colours come from the project's tokens and scale; a new value is added to the system on purpose, never dropped in as a one-off.
-- **Content (rules 8, 10):** no lorem ipsum, invented metrics or placeholder names in anything that ships; button labels name the result.
+- **Content (rules 8, 10):** nothing that ships carries lorem ipsum, sample values, invented metrics or placeholder names. In drafts, show realistic sample values with a visible "Sample" or "Draft" label on the page, never bracketed markers such as "[confirm: …]" or "TBD" in the UI, and list every sample value in the reply for the user to confirm. Button labels name the result.
 - **Fix what you touch:** a restyle, refine or quieter pass is not a reason to skip the floor. Inside the parts you edit, a clickable `div` or span becomes a real button or link that keyboards and screen readers reach, hype copy becomes plain and specific, and empty or meaningless blocks get real content or are removed and listed. Outside them, mention only (see Hand-offs); in `audit` and `plan`, report only.
 
 ## Visual verification

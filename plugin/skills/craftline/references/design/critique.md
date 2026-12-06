@@ -5,10 +5,14 @@
 ## Outcomes
 - The goal and primary user stated in one or two lines at the top.
 - What works, briefly (two or three points), so good decisions survive the next change.
-- Problems ranked by their effect on the goal, each tied to a heuristic or principle, with a concrete suggestion.
-- A "top 3 changes" list: the changes with the most leverage.
+- The full list of issues from the sweep, ranked by severity and effect on the goal, each tied to a heuristic or principle, with a concrete fix.
+- A "top 3 changes" list, drawn from the ranked list: the changes with the most leverage.
 
-## Checks
+## Method
+Work in two passes: first sweep everything and record every issue, then rank. Don't stop at the first few problems or rank while sweeping.
+
+**Pass 1: full sweep.** Collect all issues from steps 1 to 7.
+
 1. **Goal first.** Write down what the design is for and who uses it. If neither is known, ask before going on.
 2. **Walk the main task** step by step as that user. Note each moment of hesitation, guesswork or likely error, and count the steps and decisions.
 3. **Usability heuristics.** Check each one:
@@ -27,10 +31,14 @@
    - Is there one obvious primary action (rule 4)?
    - Does colour carry meaning alone anywhere (rule 7)?
 5. **Cognitive load.** Count the choices per decision; flag jargon, long forms and anything the user must remember from a previous screen.
-6. **Trust and clarity.** Price, consequences and data use are clear before the user commits. Content is real, with no fake numbers or placeholder names (rule 8).
+6. **Trust and clarity.** Price, consequences and data use are clear before the user commits. Shipped content is real; a draft may use realistic sample values only with a visible "Sample" or "Draft" label, never lorem ipsum, bracketed markers or "TBD" on screen (rule 8).
 7. **States.** Empty, loading, error and success are designed, not left to chance (rule 6).
-8. **A fix for every finding.** Each finding ends with a concrete change someone can make today: the new label text, the element to move and where, the value to change, the step to remove. "See the layout guide" or "improve the hierarchy" is not a fix; a hand-off may be added after the fix, never in place of it.
-9. **Label every point** as one of: **breaks a heuristic** (evidence-based), **risk worth testing** (plausible, needs users to confirm), or **preference** (taste; say so plainly).
+
+**Pass 2: rank and report.**
+
+8. **Rank every issue** by severity (below), then by effect on the goal and how many users meet it. Report the whole ranked list, then pick the top 3 changes from it; a top-3 change may fix several issues at once.
+9. **A fix for every finding.** Each finding ends with a concrete change someone can make today: the new label text, the element to move and where, the value to change, the step to remove. "See the layout guide" or "improve the hierarchy" is not a fix; a hand-off may be added after the fix, never in place of it.
+10. **Label every point** as one of: **breaks a heuristic** (evidence-based), **risk worth testing** (plausible, needs users to confirm), or **preference** (taste; say so plainly).
 
 ## Severity
 Use the shared levels from [audit.md](audit.md): **Critical** (blocks the goal or loses data), **Major** (slows or confuses the main task), **Minor** (friction with a workaround), **Polish** (refinement). Give the location as `path:line`, a frame name or a screen region.
@@ -41,7 +49,7 @@ Use the shared levels from [audit.md](audit.md): **Critical** (blocks the goal o
 
 ## Inputs and outputs
 - **In:** screenshots, a running build, design frames or code.
-- **Out:** the goal statement, what works, ranked findings in the shared format, and the top 3 changes. No file changes.
+- **Out:** the goal statement, what works, the full ranked list of findings in the shared format, and the top 3 changes. No file changes.
 
 ## Hand-offs
 - Compliance and accessibility failures: [audit.md](audit.md).
