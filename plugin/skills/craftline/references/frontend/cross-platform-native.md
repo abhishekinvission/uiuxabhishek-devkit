@@ -3,7 +3,7 @@
 **Use for:** screens and components in React Native, Expo or Flutter apps that ship to iOS and Android.
 
 ## Platform conventions
-- One codebase still ships two platforms. Follow iOS conventions from [ios.md](../impeccable/reference/ios.md) and Android conventions from [android.md](../impeccable/reference/android.md) where they differ: navigation patterns, back behavior, controls, typography and haptics.
+- One codebase still ships two platforms. Follow iOS conventions from [ios.md](../design/ios.md) and Android conventions from [android.md](../design/android.md) where they differ: navigation patterns, back behavior, controls, typography and haptics.
 - Decide per screen whether the UI is shared with small platform tweaks or deliberately split. Default to shared.
 
 ## Navigation

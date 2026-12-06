@@ -79,12 +79,12 @@ All files below stay in the repository and in Skills CLI installs. The release Z
 | --- | --- | --- |
 | `references/frontend/` (9 guides), `references/workflows/` (2 guides), `templates/` (2 templates) | *UIUX Abhishek Design Frontend Engineering Expansion* pack (named after the project's former name), supplied by the maintainer on 2026-11-03 (`uiuxabhishek-frontend-expansion.zip`, SHA-256 `4a86b38a1efa79b8dfd0760eec70ff2ba2e53b80c9b417a869525c7521a83db1`) | MIT (© Abhishek Rampal) |
 | `references/workflows/git-workflow.md`, `references/workflows/git-recovery-and-release.md` | Universal Git & Repository Workflow, written for this project on 2026-11-04 (no third-party text) | MIT (© Abhishek Rampal) |
-| `references/adapters/impeccable-without-cli.md` | Manual substitutes for Impeccable's unbundled script steps, written for this project on 2026-11-24 (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/frontend/forms.md`, `security.md`, `seo-and-metadata.md`, `figma-to-code.md`, `cross-platform-native.md` | Frontend capability guides written for this project on 2026-11-24 (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/workflows/ticket-delivery.md`, `templates/ticket-delivery-report.md` | Provider-neutral ticket lifecycle and report, split out of `azure-devops-delivery.md` and generalized from `ado-delivery-report.md` on 2026-11-24 | MIT (© Abhishek Rampal) |
 | `references/workflows/agent-plans.md` | Head-only rules for planning and dispatching Claude Code agents, moved out of SKILL.md §5 on 2026-11-24 | MIT (© Abhishek Rampal) |
 | `references/workflows/sonarqube.md`, `references/workflows/sonarqube-lookup-and-setup.md`, `plugin/agents/sonar-engineer.md` | SonarQube quality-gate guide and agent, written for this project on 2026-11-25 from the maintainer's own project experience and checked against SonarQube Server 2026.4–2026.5 documentation; lookups, file analysis and CLI/MCP setup added the same day from the maintainer's own SonarQube skill and checked against the SonarQube CLI and MCP server documentation (facts only; no Sonar documentation text copied) | MIT (© Abhishek Rampal) |
 | `references/craftforce/` (15 playbooks), `plugin/agents/task-implementer.md`, `plugin/agents/spec-reviewer.md`, `plugin/agents/session-diagnostician.md` | Craftforce process layer (brainstorm → worktree → plan → agent or inline execution with review → verified finish, plus debugging, review handling, parallel agents, skill writing and session diagnosis), written for this project on 2026-11-24 from the maintainer's outline of the 15 capabilities (no third-party text). The outline's session-start hook and browser visual companion were deliberately not built (Markdown only) | MIT (© Abhishek Rampal) |
+| `references/design/` (22 guides) | Craftline's own design guidance, written for this project on 2026-12-06 by clean-room authors from the maintainer's specification and design rules, without access to the previously bundled third-party design guide; checked by an 8-word overlap scan against it (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/workflows/store-release.md` | App Store and Google Play release workflow, written for this project on 2026-12-04 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/extensions/` (14 files: the index, shared rules, one guide per extension agent, `deslop.md` and `exploratory-qa.md`), `plugin/agents/craft-graph.md`, `craft-memory.md`, `craft-cave.md`, `craft-clip.md`, `craft-code-setup.md`, `craft-video.md`, `craft-voice.md`, `craft-agent-reach.md`, `craft-cli.md`, `craft-reverse.md` | Extension capabilities and agents, written for this project on 2026-11-30 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
 | `plugin/agents/` (agent files), `plugin/README.md`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin agents, directory README and manifests written for this project on 2026-11-24 (no third-party text) | MIT (© Abhishek Rampal) |
@@ -101,8 +101,7 @@ The pack describes itself as framework-independent guides written for this proje
 
 Checksums (paths relative to `plugin/skills/craftline/`):
 
-- `references/adapters/impeccable-without-cli.md  13232107300aeadcc051fecbcc8dae8c84d483c0c3b15ca2cf3385b599d01571`
-- `references/craftforce/brainstorming.md  5b5b192cdb17d2605ea9d3ea82858569068f93c0ee39cf81e3947dcbae735258`
+- `references/craftforce/brainstorming.md  43de965e43d01b45273d48a5fd293f614d95703c98fc0dfae9dcbb52ef2d141c`
 - `references/craftforce/diagnosing-craftforce.md  798841e33aba2e7a66373bbc249835a92e9eef368017adeaf60a5a263dc3d30a`
 - `references/craftforce/dispatching-parallel-agents.md  d564e483d4562fe82800c4fea7d85e4278c24aba8ae6dbc08a49dafaa4ea4aae`
 - `references/craftforce/executing-plans.md  a9a7c1aae49a0d1fedec3561032e40d7f0a6f47c0d0ed0c89cab52eea38c7298`
@@ -117,6 +116,28 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/verification-before-completion.md  6092220badc76f9e52c5e5716d7269fc59bb36845e252d1d21af049340250789`
 - `references/craftforce/writing-plans.md  dc740160efc3225db2b6977cbee7c0e565b52a88791e0dfd5dc2684247cc9984`
 - `references/craftforce/writing-skills.md  56ef7c43b299e79eda6c22cad97721e43ceb4ebe6e02825e3d6ca8435637f835`
+- `references/design/android.md  d652910a79b94a46328410ef6e0565f3e7b5590e309364101ac954532a310249`
+- `references/design/animate.md  429eaaaa35f7517619ba36ac0e48efddfba0c1607946c407ad7f062341440357`
+- `references/design/audit-native.md  db68e52e4d8ba8021601d25d4c2b32801bbdf0ed5175905d886809b9236a473f`
+- `references/design/audit.md  cad50333098a5263482e135aaa6cc0ee20135e4dcdd1820a0c80acfe7d803554`
+- `references/design/color.md  2d346df5ea02babc176773cb06d444ad74b28d625c853a3c6426336306ee3642`
+- `references/design/critique.md  8ddfc6ffde03919ec613c47e533939bb5fe462faf386d3bda7125d01019df058`
+- `references/design/design-system.md  1596058f7256c61a8cdc29ee63d62f61087238fabf09594ccb9941a30fcc6f94`
+- `references/design/harden.md  c73c471958a1c3219409ec854220642ec64255e7aee06d504ae3ba9fd583764d`
+- `references/design/ios.md  541b0d9e2bece3914053fbad14669adaed28c041ded8ea5a83039605d8510c20`
+- `references/design/layout.md  2af979a153797e19ee8bd30d035a68df6dbcbceaeb11e135ff97319e11fe389c`
+- `references/design/native-adaptation.md  dad010a645cdfd904f4336a907654a6e71ea8307fd5efa5e63541cab4a494f2a`
+- `references/design/new-work.md  d1bf49003b692917bb1aa3cd6e2547391dbe227cef2e6c9ddc8a59737e3a5197`
+- `references/design/onboarding.md  1186f0c3bb9ca4cd5168c93a8f807ad21ddd1e038b159be571d360216c1c975c`
+- `references/design/polish.md  4bfa2b5692a8f5fec7d0bc2b2e0ccc1fd4c6cda3fedcf6ac421bbf73f6dc0107`
+- `references/design/product-ui.md  6c3abb75d53ca5dc14b382eae858792feb574ac41da2e73dbf65e92e871e646d`
+- `references/design/quality-floor.md  2f07c1ad19dfd2e76dca273bb3e65865ec2c7e6a81954a16e5a54d8f3cc129f8`
+- `references/design/refine.md  98284609e6fdb2a5bd49702483d29eb10a0d3c36998be442a4a847d2d10d90cf`
+- `references/design/responsive.md  ac5e89a42cf0bfc65c7dc2d38e05a373f18f727f1037d3585feaa49cf0f21627`
+- `references/design/typography.md  20f94b4a795750e018d5313238a5f5cbbdceaefa84bcdfe14c33ba78fc3db9d3`
+- `references/design/ui-performance.md  3649b2b7bd979349731bf95f17c7cee1788805c85314598a9f2eae273a7cf16f`
+- `references/design/ux-copy.md  3cf8a74db96a3469bd11e31128f64df8132271d16098d7df1044c432867e3487`
+- `references/design/ux-shape.md  540ed94a68215933730de779c9701cd4d2d15bbc51807714d978b175e6dd9d3b`
 - `references/extensions/craft-agent-reach.md  5de774e3b8f29bc97ca9b31921b136212fed7abea09254382c5db2cb5abaaab7`
 - `references/extensions/craft-cave.md  73d1ccafd12bc93dd0873891a9cec0c739f94dac71fe17a9dd2f01b3517ab394`
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
@@ -125,7 +146,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  3aaccfa0fdc44ecbd64e2893c1692bdbdc24e8691ee2f5f3375ba3481fd7f515`
 - `references/extensions/craft-reverse.md  3bb8e1289721d52a67eb30b726aae91c01df1288ea0255cca8be8d441a5df050`
-- `references/extensions/craft-video.md  478d8084261002802c44d241a9b5f5b428da35e96c2f1efc9fb84437bdd528c5`
+- `references/extensions/craft-video.md  d0f16c366e7d27c0409d1dd823c8e08b6f145c2455514f3940c972025aa53db7`
 - `references/extensions/craft-voice.md  e869b0991be01c0cd7aeb4bbbdae9c248b589851dc6c162e621ecc5bb5fb7292`
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
@@ -133,7 +154,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/using-extensions.md  d96f4b2d2528623dee96c432d3e9db5ea7ff104ad36f3a5d92c56d9a8b32fb49`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
-- `references/frontend/cross-platform-native.md  8ec6a1d865d1f0a5ea8e3f51ee46ebfae2e48953d883d31736db71531e8c66f8`
+- `references/frontend/cross-platform-native.md  dec86b8535eff07398176bdd26e14a8a89fc078d4a9650b87db885a0e52811b3`
 - `references/frontend/data-reports.md  94b2384676ebedb857082cc98368c33b611dfbb23486a4dba10a0ab2b5d65288`
 - `references/frontend/figma-to-code.md  1d82e982d6693e1945b386cc3cdd57ec4c559e04d5192db42e41e838912f1453`
 - `references/frontend/forms.md  4e8b6cd9b2a9cfcc88a1eb6bd0962ce570e1201ca5434cca28528ac78cd18519`
@@ -142,7 +163,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/pages-and-routing.md  7ed8444d1806de55ca813cbee015abcaea873a421d4190dc9a835aecaaa2d2a5`
 - `references/frontend/review-and-release.md  df34acd103696c4e379279cc8e75b8ba6deca5fe1f837ec9082f05e0e52407f0`
 - `references/frontend/security.md  c65ade1b89fa5d2e95907f709a4233d8c0c6295081c61bbf25e1ae93060307bb`
-- `references/frontend/seo-and-metadata.md  d96ded2de837551a4c5d5da8d9785e850d116e3215aa6ac647d69c9014ff0ddf`
+- `references/frontend/seo-and-metadata.md  472d0e3777d268f6a35b43875dbde8de88af436be33c04472e02d53ec0c1f4df`
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
 - `references/frontend/testing.md  76534a6e99a9924695361e4bce7350f2c469ad119d781d0a655300de1a0d3438`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`

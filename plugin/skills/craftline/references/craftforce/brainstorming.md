@@ -15,5 +15,5 @@
 ## Rules
 - YAGNI: cut features nobody asked for. Ask before adding "nice to haves".
 - Don't write production code, scaffolding or commits during brainstorming. Writing the design doc file is fine in `implement` mode; committing it needs a request.
-- UI parts: for user flows, briefs and wireframes use `ux-shape` ([shape.md](../impeccable/reference/shape.md)) instead of repeating its questions here; visual work routes through Craftline's Design capabilities. Brainstorming covers the whole feature; `ux-shape` covers its UI.
+- UI parts: for user flows, briefs and wireframes use `ux-shape` ([ux-shape.md](../design/ux-shape.md)) instead of repeating its questions here; visual work routes through Craftline's Design capabilities. Brainstorming covers the whole feature; `ux-shape` covers its UI.
 - If the user says "just build it", confirm the 2–3 riskiest assumptions in one message, then proceed.

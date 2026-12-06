@@ -34,7 +34,7 @@
 ```
 
 ## Performance
-Core Web Vitals (LCP, INP, CLS) affect search and users alike. Diagnose and fix them with [optimize.md](../impeccable/reference/optimize.md).
+Core Web Vitals (LCP, INP, CLS) affect search and users alike. Diagnose and fix them with [ui-performance.md](../design/ui-performance.md).
 
 ## Multilingual pages
 - One URL per language (path or subdomain), never a cookie-only switch. Set `<html lang>`.

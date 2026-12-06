@@ -279,7 +279,7 @@ def parse_router():
     never = re.search(r"\*\*Never load\*\*[^:]*:(.*)", text).group(1)
     never = {"references/impeccable/reference/" + n.rstrip("*")
              for n in re.findall(r"`([\w/.*-]+)`", never)}
-    craft_floor = re.search(r"\[craft-floor\.md\]\(([^)]+)\)", text).group(1)
+    craft_floor = re.search(r"\[quality-floor\.md\]\(([^)]+)\)", text).group(1)
     groups = {}
     for name, body in re.findall(r"^\*\*(Design|Engineering)\*\*(.*?)(?=^\*\*|\Z)",
                                  section, re.S | re.M):
@@ -332,13 +332,13 @@ SHARED_COMPANIONS = ("references/adapters/",  # loaded beside several capabiliti
 def check_coverage(caps, never):
     routed = {f for segs in caps.values() for s in segs for f in s["files"]}
     expected = set()
-    for d in ("references/frontend", "references/workflows", "references/craftforce", "references/adapters", "templates",
-              "references/impeccable/reference", "references/extensions"):
+    for d in ("references/frontend", "references/workflows", "references/craftforce", "templates",
+              "references/design", "references/extensions"):  # 4.0.0: Craftline's own design guides replace the third-party guide
         for r, _, fs in os.walk(os.path.join(SKILL, d)):
             expected |= {rel(os.path.join(r, f)) for f in fs if f.endswith(".md")}
     expected.add("references/apple-design/SOURCE_SKILL.md")
     expected -= {p for p in expected if is_never(p, never)}
-    expected.discard("references/impeccable/reference/craft-floor.md")  # loaded by the shared UI-edit rule
+    expected.discard("references/design/quality-floor.md")  # loaded by the shared UI-edit rule
     skill_text = read(os.path.join(SKILL, "SKILL.md"))
     check(f"]({AGENT_PLANS})" in skill_text.split("## 5.")[-1], f"SKILL.md §5 must link {AGENT_PLANS}")
     routed = routed | {AGENT_PLANS}  # loaded from §5 when the head plans agents
@@ -467,7 +467,7 @@ def baseline_entry_chars():
 def baseline_tokens(old_skill_chars, files, selected, entry_chars):
     """Approximate load under the previous router (entry points read first)."""
     base = set(files) - {"GUIDE.md", "references/impeccable/SOURCE_SKILL.md"}
-    entry = entry_chars if any(f.startswith("references/impeccable/") for f in files) else 0
+    entry = entry_chars if any(f.startswith(("references/impeccable/", "references/design/")) for f in files) else 0  # the old router read its design entry file for every design task
     if "ado" in selected:
         base |= {"references/frontend/testing.md", "references/frontend/review-and-release.md"}
     return (old_skill_chars + entry) // 4 + tokens(sorted(base))
@@ -928,6 +928,22 @@ def check_directory_rules():
           "and fetch-and-execute")
 
 
+PLUGIN_TEXT_MAX_KIB = 480  # plugin directory limit is 500 KiB of text; 4.0.0 targets at most 470
+ASSET_FILE = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".woff", ".woff2", ".ttf", ".otf", ".eot")
+
+
+def check_plugin_text_size():
+    """Plugin text size: every file in plugin/ that isn't an image or a font, in KiB (SVG counts as text)."""
+    total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(PLUGIN) for f in fs
+                if not f.lower().endswith(ASSET_FILE) and f not in (".DS_Store", "Thumbs.db"))
+    kib = total / 1024
+    legacy = os.path.isdir(os.path.join(SKILL, "references", "impeccable"))
+    if not legacy:
+        check(kib <= PLUGIN_TEXT_MAX_KIB, f"plugin text size {kib:.1f} KiB > {PLUGIN_TEXT_MAX_KIB} KiB")
+    print(f"plugin text size: {kib:.1f} KiB (cap {PLUGIN_TEXT_MAX_KIB} KiB"
+          + ("; not enforced until the third-party design guide is removed)" if legacy else ")"))
+
+
 def check_local_paths():
     """No machine-specific paths, usernames or session IDs in tracked or new files (this file defines the patterns)."""
     import getpass
@@ -992,6 +1008,7 @@ def main():
     check_budget(text)
     check_security()
     check_local_paths()
+    check_plugin_text_size()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()
