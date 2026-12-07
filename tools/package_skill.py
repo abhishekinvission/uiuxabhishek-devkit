@@ -54,7 +54,7 @@ def never_load():
     with open(os.path.join(SKILL, "SKILL.md"), encoding="utf-8") as f:
         m = re.search(r"\*\*Never load\*\*[^:]*:(.*)", f.read())
     if not m:
-        return set()  # 4.0.0: nothing bundled needs unbundled tooling
+        return set()  # 4.0.0: nothing bundled needs unbundled tooling; entries, if ever re-added, are paths under references/
     return {"references/" + n.rstrip("*") for n in re.findall(r"`([\w/.*-]+)`", m.group(1))}
 
 

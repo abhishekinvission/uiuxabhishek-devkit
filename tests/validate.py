@@ -4,7 +4,8 @@ Standard library only. Run from anywhere:  python3 tests/validate.py [--cli]
 
 Checks: single-skill discovery and frontmatter, Markdown links, SOURCES.md
 checksums and inventory (skill and agents), license/notice mirrors, router
-parsing and reference coverage, no routed calls to unbundled scripts, routing scenarios with their expected agent plan, the plugin agents
+parsing and reference coverage, no routed calls to unbundled scripts,
+routing scenarios with their expected agent plan, the plugin agents
 (frontmatter, one agent per capability, read-only tools, no guidance copies),
 context budget, a basic secret/executable scan, README install commands, both
 release ZIPs and the plugin and marketplace manifests (built to a temporary
@@ -311,7 +312,7 @@ def parse_rows(section, base, link_dir=""):
     return caps
 
 
-def is_never(path, never):
+def is_never(path, never):  # kept so a future Never load list can be re-enabled; empty since 4.0.0
     return any(path == n or (n.endswith("/") and path.startswith(n)) for n in never)
 
 

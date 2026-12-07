@@ -22,7 +22,7 @@ Craftline's own design guidance replaces the bundled third-party design guide. R
 ### Tests
 - Design scenarios load the new files, with rule-text assertions (375 px, contrast, touch targets, the self-check); 14 scenarios that only forbade the old files forbid the new equivalents; a new Android scenario and iOS assertions cover the platform guidelines, with web-only scenarios that must not load them.
 - The validator checks the plugin's text size (at most 480 KiB of non-image, non-font files; 4.0.0 measures under 470 KiB) and that no routed file calls an unbundled script.
-- A blind comparison against 3.3.0 on 20 design prompts: Craftline's own guides won or tied on 19 of 20.
+- A blind comparison against 3.3.0 on 20 design prompts: Craftline's own guides won or tied on 18 of 20 in a full run; the two losses (a new pricing page and a critique) passed when re-run after targeted fixes. The full set was not re-run after those fixes.
 
 ## [3.3.0] — 2026-12-06 (stable release)
 

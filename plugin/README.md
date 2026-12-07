@@ -83,6 +83,7 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 - When you ask for a video: screens of the URLs or builds you give, captured in a browser.
 - When you ask for a feature teardown: the web pages you name, opened in a fresh browser with no cookies or logins, or the screenshots, recordings and network exports you provide.
 - When you ask: project memory and codebase-map files it keeps in your repository (`docs/craftline/`).
+- When it edits UI and a browser tool is available: the screens it changed, rendered from your local or named build at 375 and 1280 px and viewed as local screenshots; nothing is sent.
 - When you ask to diagnose a session: that session's local transcript files. They stay on your machine; a bug report is only drafted, with secrets and personal data redacted, and is never posted unless you ask.
 
 **What it can send.** It sends only when you authorize that exact action, and only through your own signed-in tools (`git`, `gh`, `glab`, `az`, or your connectors):

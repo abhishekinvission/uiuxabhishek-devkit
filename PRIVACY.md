@@ -14,7 +14,7 @@ Craftline runs inside your own Claude session: Claude Code, Cowork or Claude Cha
 
 ## What it reads
 
-It reads only what your session can already access: your repository's files and Git history, including commit author names and emails. When you ask, it also reads ticket content and Figma files through tools you've connected, SonarQube results through your configured scanner, token or connector, public web and platform content you ask it to research (never with your cookies, browser profiles or logins), screens of the URLs you give for a video, the web pages you name for a feature teardown (in a fresh browser, never with your cookies or logins), and, to diagnose a session, that session's local transcript files. The [plugin README](plugin/README.md#what-it-reads-and-sends) lists exactly what it reads.
+It reads only what your session can already access: your repository's files and Git history, including commit author names and emails. When you ask, it also reads ticket content and Figma files through tools you've connected, SonarQube results through your configured scanner, token or connector, public web and platform content you ask it to research (never with your cookies, browser profiles or logins), screens of the URLs you give for a video, the web pages you name for a feature teardown (in a fresh browser, never with your cookies or logins), the screens it changed when it edits UI and a browser tool is available (rendered from your local or named build and viewed as local screenshots), and, to diagnose a session, that session's local transcript files. The [plugin README](plugin/README.md#what-it-reads-and-sends) lists exactly what it reads.
 
 ## What it sends
 

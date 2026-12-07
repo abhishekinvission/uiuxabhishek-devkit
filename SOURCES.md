@@ -15,7 +15,7 @@ Apple Design came from a locally installed copy; local home-directory paths are 
 
 | File | Source | Retrieved |
 | --- | --- | --- |
-| `LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt` | platform-design-skills `LICENSE` (identical at commit `38dad6e1e3c7`) | 2026-11-03; rechecked 2026-12-07 |
+| `LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt` | platform-design-skills `LICENSE` (identical at commit `38dad6e1e3c7`; its copyright line names no holder, verbatim from upstream) | 2026-11-03; rechecked 2026-12-07 |
 | `LICENSES/APPLE_DESIGN_MIT.txt` | emilkowalski/skills license | Initial import |
 
 The same files are mirrored in `plugin/skills/craftline/LICENSES/` so they travel with installed copies.

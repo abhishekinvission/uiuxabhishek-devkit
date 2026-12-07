@@ -50,7 +50,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `responsive` | responsive, mobile breakpoints, screen sizes → `responsive.md` · +native app, ios, android, swiftui, react native, expo, flutter → `native-adaptation.md` |
 | `ui-performance` | slow ui, jank, layout shift, lcp → `ui-performance.md` |
 | `refine` | bland, bolder → `refine.md` · too loud, tone down → `refine.md` · simplify, declutter → `refine.md` · delight, personality → `refine.md` · wow effect → `refine.md` · polish, final pass → `polish.md` · looks ai-generated, looks generic, vibecoded, machine-made, deslop, make it look designed → [deslop](references/extensions/deslop.md) |
-| `design-system` | design tokens, extract components → `design-system.md` · +document design system → `design-system.md` |
+| `design-system` | design tokens, extract components, document design system → `design-system.md` |
 | `design-audit` | accessibility, a11y, wcag, contrast, keyboard navigation, ui audit → `audit.md` · +native app, ios, android, swiftui, react native, expo, flutter → `audit-native.md` |
 | `critique` | ux critique, heuristic review, design feedback → `critique.md` |
 | `ios` | ios, swiftui, uikit → `ios.md`, [iOS rules](references/platform-design/ios/SOURCE_SKILL.md) |
@@ -123,4 +123,4 @@ The main session is the **head**; agents never start agents. Small or single-cap
 - `sonar-engineer` (edits): sonar
 - Extension agents: the roster in the [extensions index](references/extensions/using-extensions.md).
 
-Credits: [NOTICE.md](NOTICE.md) (Apple Design © Emil Kowalski, MIT).
+Credits: [NOTICE.md](NOTICE.md) (platform-design-skills © ehmo, MIT; Apple Design © Emil Kowalski, MIT).
