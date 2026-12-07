@@ -17,7 +17,9 @@
 - **Specific direction.** Ban "clean", "modern", "sleek" and "minimal" as character words. A good set reads like "ledger-calm, exact, unhurried" for an accounting tool, not like an adjective cloud.
 - **One concept, committed.** Pick a single idea that comes from this product (its material, its users' work, its promise) and carry it through type, layout and the signature element. A stack of generic template sections with the logo swapped is not a concept; if the layout would fit any competitor unchanged, go back to the concept.
 - **One primary action (rule 4).** Visible without scrolling at 360 × 640 and 1280 × 800. Secondary actions are visibly lighter (outline or text style), never a second solid button of the same weight. On a pricing page the recommended plan holds the single primary action; the other plans' buttons are secondary, never the reverse.
-- **No invented figures (rule 8).** Never present made-up prices, limits, percentages or claims as fact. Values you were not given become realistic sample values kept in one place (a single config object) that the page reads from; the page shows a visible "Sample" or "Draft" label, never bracketed markers such as `[confirm: …]` or "TBD"; and every sample value is listed in the reply for the user to confirm before release.
+- **No invented figures (rule 8).** Never present made-up prices, limits, percentages or claims as fact. Values you were not given become realistic sample values written into the HTML (a config object may mirror them, never replace them); the page shows a visible "Sample" or "Draft" label, never bracketed markers such as `[confirm: …]` or "TBD"; and every sample value is listed in the reply for the user to confirm before release.
+- **Reuse before adding.** Use the project's existing components, classes and tokens first (its card and button patterns, say). Add a value only when nothing fits, scoped to the page or component, not the shared global stylesheet, unless the user asks to extend the design system; list new values in the reply.
+- **Content without script.** Prices, plan limits, headings, main copy and primary actions sit in the HTML and read without JavaScript. Script only enhances: a billing toggle swaps prices already in the markup for the default period; never leave them empty for script to fill.
 - **Hierarchy.** Blur a screenshot (squint test): one element dominates, then a readable order follows. If three things compete, pick one.
 - **Type (rule 2).** No more than two families and about six sizes, from a consistent ratio (about 1.2–1.333). Body 16–18 px on the web.
 - **Spacing (rule 1).** Every value on the 8-point grid, 4 for tight details. Space inside a group smaller than space between groups.
@@ -31,7 +33,7 @@
 - **Speed.** The hero image is sized and prioritised, fonts are subset and preloaded or system-backed, and the page stays inside the [ui-performance](ui-performance.md) budgets.
 
 ## Build order (in `implement`, after approval)
-1. **Tokens first.** Reuse the project's existing colour roles, type scale and spacing steps; add only what is missing, in the token source, so components never carry raw values.
+1. **Tokens first.** Reuse the project's existing colour roles, type scale, spacing steps and components; add only what is missing, as named values scoped to the page or component (the token source only when asked to extend the system).
 2. **Structure at mobile width.** Build the sections in content order at 360 px with real copy; check the primary action is above the fold.
 3. **Widen.** Add layout changes at the breakpoints the content needs, up to 1280 px and beyond; cap text columns at about 45–75 characters.
 4. **States.** Hover, focus, pressed, selected, disabled, loading and error for every control, and empty or error versions for any data block. The result is a finished, working page: semantic landmarks and headings, native buttons and links, toggles and choices that work by keyboard and announce their state, and the recommended option as the only primary action.
@@ -43,6 +45,7 @@ Before you show the direction mock or the built screen, go through the machine-m
 
 ## Complete-page checklist
 Before showing the result, alongside the self-check above, confirm the page type has every section it needs. Cut or swap one only for a stated reason, and list any you left out.
+- **Every page:** existing components and tokens reused, new values scoped and listed; key content readable with JavaScript off.
 - **Pricing:** usually three plans unless told otherwise; a clear comparison of what each includes; one primary action per plan (the recommended plan's is the solid one); an FAQ on billing, limits and cancelling; trust signals such as security, refund or support terms.
 - **Landing:** a headline that says what the product does, with the primary action; how it works or key benefits; proof (screenshots, named customers, results with a source); an answer to the main objection; a closing call to action; a footer with legal and contact links.
 - **Sign-up:** only the fields needed now, each labelled; password rules shown up front; a sign-in link for existing users; terms and data-use note; error, loading and success states; what happens next.
@@ -60,14 +63,14 @@ Told to proceed with no answers: keep existing brand assets, take the most likel
 ## Inputs and outputs
 - **In:** the brief or conversation, brand assets, the stack, any design system or `DESIGN.md`/`PRODUCT.md`.
 - **Out in `plan`:** the direction document.
-- **Out in `implement`:** new or changed component and style files, any new tokens added to the token source (not inlined), and a reply listing changed files, the approved direction, the self-check result and the floor report.
+- **Out in `implement`:** new or changed component and style files, any new values (scoped, not inlined), and a reply listing changed files, the approved direction, the self-check result and the floor report.
 
 ## Worked examples
 **A booking page for a small physiotherapy clinic.** Direction: for people in pain who want an appointment this week; job: book a slot. Words: "reassuring, practical, local". Type: one humanist sans for everything, a 1.25 scale with five sizes. Colour: warm off-white base, one deep teal accent for the booking button and focus ring. Layout: the next three free slots sit right under the headline, above the fold on a 360 px phone. Signature: a small hand-drawn map of the street the clinic is on. Self-check caught a stock-photo smiling doctor and a "Trusted by 1000+ patients" badge with no source; both removed.
 
 **A redesign of a developer tool's home page.** The old page had three equal buttons ("Docs", "GitHub", "Get started"). Rule 4 gives one primary: "Install in 2 minutes" as the solid button; Docs and the repository become text links. The feature grid of nine icon cards became three sections, each with a real terminal snippet, because each answered one question a developer asks before trying the tool.
 
-**A pricing page for a self-hosted backup tool, using the existing styles.** Concept: buyers are sysadmins sizing storage, and the product charges by protected server, not by seat; the visitor is deciding how many servers to cover. So the layout is a server-count stepper with a live total and one recommended tier below it, not three equal cards. Realistic sample prices sit in one `PRICING` object, the page carries a visible "Sample pricing" label, and every price is listed in the reply to confirm. The FAQ keeps only the two questions the docs answer (restore limits, offline licences); "refund policy" is listed as a follow-up. The stepper is a labelled number input with buttons, the billing switch a radio group with a visible selected state, all styled from existing tokens. Self-check removed a "Save 40%!" badge with no source.
+**A pricing page for a self-hosted backup tool, using the existing styles.** Concept: buyers are sysadmins sizing storage, and the product charges by protected server, not by seat; the visitor is deciding how many servers to cover. So the layout is a server-count stepper with a live total and one recommended tier below it, not three equal cards. Realistic sample prices are written into the markup for the default period (a `PRICING` object only mirrors them for the toggle), the page carries a visible "Sample pricing" label, and every price is listed in the reply to confirm. The FAQ keeps only the two questions the docs answer (restore limits, offline licences); "refund policy" is listed as a follow-up. The stepper is a labelled number input with buttons, the billing switch a radio group with a visible selected state, all styled from existing tokens. Self-check removed a "Save 40%!" badge with no source.
 
 ## Hand-offs
 - Unclear users or flow: `ux-shape` (`ux-designer`) first, via [ux-shape.md](ux-shape.md).
