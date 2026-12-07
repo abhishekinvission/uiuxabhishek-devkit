@@ -4,6 +4,18 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.3] — 2026-12-07 (stable release)
+
+Wording fixes for two plugin directory warnings. No routing changes; the guidance means the same.
+
+### Changed
+- `frontend/security.md`: the code-execution sinks and the Content Security Policy keywords are described in words, so no paragraph pairs loading with executing.
+- API keys for cloud text-to-speech, platform research and SonarQube scans are provided by the user for the session (shown as placeholders such as `YOUR_API_KEY`); agents ask for them and never look for keys in environment variables, config files or credential stores on the machine, or print them. Variable presence checks and named credential variables are gone from the guides, agents, plugin README and PRIVACY.md.
+- The secret scan describes secret-bearing files in words; CraftCodeSetup's scan still reports only masked findings.
+
+### Tests
+- The validator's download-and-run check now looks at whole paragraphs and lists, not single lines, and a new check fails on text that may use a credential from the user's machine: credential variables and environment names, presence checks, home-folder config or keychain paths, environment files, and keys "set in the user's environment".
+
 ## [4.0.2] — 2026-12-07 (stable release)
 
 Packaging and safety fixes. No routing changes.
