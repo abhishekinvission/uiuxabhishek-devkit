@@ -14,7 +14,7 @@ Removed steps that set up local MCP servers; Craftline uses connected tools only
 - `frontend/figma-to-code.md` reads Figma through tools the user already has connected.
 
 ### Tests
-- A new check fails on plugin text that tells Claude or the user to add a server: MCP add commands, `sonar integrate`, `mcpServers` blocks outside the plugin's own config, container runs, MCP package launchers and `.mcp.json` edits.
+- A new check fails on plugin text that tells the agent or the user to add a server: MCP add commands, `sonar integrate`, `mcpServers` blocks outside the plugin's own config, container runs, MCP package launchers and `.mcp.json` edits.
 - Routing scenarios check the CLI-only setup and the no-server suggestion rule.
 
 ## [4.0.4] — 2026-12-07 (stable release)
