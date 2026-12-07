@@ -1,11 +1,11 @@
 ---
 name: craftline
 description: Craftline router by uiuxAbhishek. Use for UI/UX design, accessibility, motion, native and cross-platform UI, Figma to code, frontend engineering (pages, APIs, forms, state, SEO, security, tests, review), Git on any provider, SonarQube quality gates, ticket-to-draft-PR delivery from GitHub Issues, Jira, Linear or Azure Boards, and extensions (codebase maps, project memory, context compression, run coordination, setup advice, promo videos, voiceover, platform research, desktop-app automation). Loads only what a task needs. Not for other backend-only or infrastructure tasks.
-license: MIT for Craftline original work; bundled references keep their upstream licenses (see NOTICE.md)
+license: MIT for Craftline original work (LICENSE.md); bundled references keep their upstream MIT licenses (see NOTICE.md)
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.0.0"
+  version: "4.0.1"
 ---
 # Craftline
 

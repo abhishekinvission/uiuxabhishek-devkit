@@ -5,7 +5,7 @@ Created and maintained by Abhishek Rampal (uiuxAbhishek) — <https://github.com
 
 ## Ownership
 
-- **Original work.** The routing `SKILL.md`, integration architecture, documentation, maintenance policy, the frontend engineering guides (`references/frontend/`), the ticket, Azure DevOps, Git and SonarQube workflow guides (`references/workflows/`), the design guides (`references/design/`), the Craftforce process playbooks (`references/craftforce/`), the extension guides (`references/extensions/`), `templates/`, the Claude Code plugin agents, README and manifests (`plugin/agents/`, `plugin/README.md`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`), and the repository's packaging, test and optional updater tooling (`tools/`, `tests/`; not part of the installed skill) were written for this project. They are © 2026 Abhishek Rampal and licensed under the MIT License (`LICENSE`).
+- **Original work.** The routing `SKILL.md`, integration architecture, documentation, maintenance policy, the frontend engineering guides (`references/frontend/`), the ticket, Azure DevOps, Git and SonarQube workflow guides (`references/workflows/`), the design guides (`references/design/`), the Craftforce process playbooks (`references/craftforce/`), the extension guides (`references/extensions/`), `templates/`, the Claude Code plugin agents, README and manifests (`plugin/agents/`, `plugin/README.md`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`), and the repository's packaging, test and optional updater tooling (`tools/`, `tests/`; not part of the installed skill) were written for this project. They are © 2026 Abhishek Rampal and licensed under the MIT License (`LICENSE` in the repository, `LICENSE.md` inside the skill).
 - **Third-party work.** Material under `references/platform-design/` and `references/apple-design/` comes from the sources below. It remains the work of its respective authors and is redistributed under their original licenses. Bundling, renaming, reorganising or routing to this material does not transfer its copyright or ownership to Abhishek Rampal or anyone else.
 
 ## Third-party sources
@@ -19,4 +19,4 @@ Craftline is an independent project. It is not affiliated with, sponsored by or 
 
 Only Markdown guidance and templates are bundled. Upstream CLIs, scripts, hooks, binaries and install tooling are not included, and this package is not a replacement for the original projects. Azure DevOps and Azure Boards are trademarks of Microsoft. No Azure credentials or connectors are included.
 
-When redistributing, keep this notice, `LICENSE` and the `LICENSES/` directory.
+When redistributing, keep this notice, the license file (`LICENSE` or `LICENSE.md`) and the `LICENSES/` directory.

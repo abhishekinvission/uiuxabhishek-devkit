@@ -113,7 +113,7 @@ Craftline's original work is © 2026 Abhishek Rampal under the MIT License. It b
 They remain the work of their authors. Craftline is an independent project, not affiliated with or endorsed by them, Apple, Google or Microsoft.
 
 - Repository: <https://github.com/abhishekinvission/uiuxabhishek-devkit>
-- License: [LICENSE](skills/craftline/LICENSE) and third-party licenses in [LICENSES/](skills/craftline/LICENSES/)
+- License: [LICENSE.md](skills/craftline/LICENSE.md) and third-party licenses in [LICENSES/](skills/craftline/LICENSES/)
 - Notice and full attribution: [NOTICE.md](skills/craftline/NOTICE.md)
 - Privacy: [PRIVACY.md](https://github.com/abhishekinvission/uiuxabhishek-devkit/blob/main/PRIVACY.md)
 - Issues: <https://github.com/abhishekinvission/uiuxabhishek-devkit/issues>

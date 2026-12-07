@@ -14,7 +14,7 @@ plugin/                          # The Claude Code plugin; the only thing market
 └── skills/craftline/
     ├── SKILL.md                 # Single entry point: intent, mode and capability router
     ├── GUIDE.md                 # User-facing capability and usage guide
-    ├── NOTICE.md, LICENSE       # In-skill attribution and license (travel with installs)
+    ├── NOTICE.md, LICENSE.md    # In-skill attribution and license (travel with installs)
     ├── LICENSES/                # In-skill copies of required third-party licenses and notices
     ├── templates/               # PR description and ticket delivery report templates
     └── references/              # Guidance, loaded only when relevant

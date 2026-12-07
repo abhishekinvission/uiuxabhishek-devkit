@@ -4,6 +4,17 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.1] — 2026-12-07 (stable release)
+
+Packaging fix for the plugin directory. No routing or guidance changes.
+
+### Changed
+- The skill's license file is renamed `LICENSE` → `LICENSE.md` (same text); the repository-root `LICENSE` is unchanged. NOTICE, CONTRIBUTING, INSTALL, the plugin README, SKILL.md's license field and the release ZIPs refer to the new name.
+- Plugin licence metadata (`plugin.json`) is now `MIT`; the Apache-2.0 component was removed in 4.0.0.
+
+### Tests
+- The validator compares the skill's `LICENSE.md` with the root `LICENSE`, requires `LICENSE.md` in the upload ZIP, and checks that every file in `plugin/` is Markdown, text, JSON, YAML or an image.
+
 ## [4.0.0] — 2026-12-07 (stable release)
 
 Craftline's own design guidance replaces the bundled third-party design guide. Route names, signals, owners and agents are unchanged; the files a design route loads are new, so this is a major version.

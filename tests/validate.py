@@ -221,8 +221,8 @@ def check_integrity():
     on_disk.add(os.path.join(PLUGIN, ".claude-plugin", "icon.png"))
     listed = {p for p, _ in entries}
     check(on_disk == listed, f"inventory drift: unlisted {sorted(rel(p) for p in on_disk - listed)}")
-    for name in ("LICENSE", "NOTICE.md"):
-        check(read(os.path.join(ROOT, name)) == read(os.path.join(SKILL, name)), f"{name} mirror differs")
+    for root_name, skill_name in (("LICENSE", "LICENSE.md"), ("NOTICE.md", "NOTICE.md")):  # 4.0.1: .md for the directory's allowed types
+        check(read(os.path.join(ROOT, root_name)) == read(os.path.join(SKILL, skill_name)), f"{skill_name} mirror differs")
     root_lic, skill_lic = os.path.join(ROOT, "LICENSES"), os.path.join(SKILL, "LICENSES")
     check(sorted(os.listdir(root_lic)) == sorted(os.listdir(skill_lic)), "LICENSES file lists differ")
     for f in os.listdir(root_lic):
@@ -751,7 +751,7 @@ def check_package():
             inner = [n.split("/", 1)[1] for n in names]
             check(not [n for n in inner if pkg.omitted(n, never)], "upload ZIP contains a Never load file")
             check(not [n for n in inner if n.startswith("agents/")], "upload ZIP must stay skill-only (no agents/)")
-            for req in ("SKILL.md", "GUIDE.md", "LICENSE", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
+            for req in ("SKILL.md", "GUIDE.md", "LICENSE.md", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
                         "references/platform-design/ios/SOURCE_SKILL.md", "references/design/quality-floor.md", "templates/pr-description.md"):
                 check(f"{SKILL_ID}/{req}" in names, f"ZIP lacks {req}")
             for n in names:
@@ -933,6 +933,18 @@ PLUGIN_TEXT_MAX_KIB = 480  # plugin directory limit is 500 KiB of text; 4.0.0 ta
 ASSET_FILE = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".woff", ".woff2", ".ttf", ".otf", ".eot")
 
 
+PLUGIN_ALLOWED_TYPES = (".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
+
+
+def check_plugin_file_types():
+    """The plugin directory accepts only Markdown, text, JSON, YAML and image files from unverified publishers."""
+    bad = sorted(rel_p for r, _, fs in os.walk(PLUGIN) for f in fs
+                 if f not in (".DS_Store", "Thumbs.db") and not f.lower().endswith(PLUGIN_ALLOWED_TYPES)
+                 for rel_p in [os.path.relpath(os.path.join(r, f), ROOT)])
+    check(not bad, f"plugin files outside the allowed types: {bad}")
+    print("plugin file types: every file is Markdown, text, JSON, YAML or an image")
+
+
 def check_plugin_text_size():
     """Plugin text size: every file in plugin/ that isn't an image or a font, in KiB (SVG counts as text)."""
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(PLUGIN) for f in fs
@@ -1007,6 +1019,7 @@ def main():
     check_security()
     check_local_paths()
     check_plugin_text_size()
+    check_plugin_file_types()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()
