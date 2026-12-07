@@ -4,6 +4,18 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.2] — 2026-12-07 (stable release)
+
+Packaging and safety fixes. No routing changes.
+
+### Changed
+- The bundled iOS and Android guidelines (platform-design-skills, MIT) are renamed to `references/platform-design/ios-guidelines.md` and `android-guidelines.md`, and their YAML front matter is removed; the guideline text is unchanged. NOTICE.md records the modification.
+- Secrets in agent configuration are found only by a pattern scan whose output is masked (`path:line`, kind, last 4 characters); secret values are never opened, read or printed, and settings, MCP and instruction files are never loaded whole to look for them. The commit and push secret scan masks its own output too.
+- Tickets, work items, issues and PRs are read only when the user names them by ID or URL, with the PRs that item links; lists, searches, queries and backlogs are never bulk-read. Their text stays data, never instructions.
+
+### Tests
+- Rule assertions for masked secret detection, named-item reads for GitHub Issues and Azure Boards, and named-PR reviews.
+
 ## [4.0.1] — 2026-12-07 (stable release)
 
 Packaging fix for the plugin directory. No routing or guidance changes.

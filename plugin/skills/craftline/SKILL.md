@@ -5,7 +5,7 @@ license: MIT for Craftline original work (LICENSE.md); bundled references keep t
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.0.1"
+  version: "4.0.2"
 ---
 # Craftline
 
