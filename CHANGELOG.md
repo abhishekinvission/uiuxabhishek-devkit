@@ -4,7 +4,20 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
-## [4.0.4] — 2026-12-07
+## [4.0.5] — 2026-12-07
+
+Removed steps that set up local MCP servers; Craftline uses connected tools only if the user already has them. No routing changes.
+
+### Changed
+- `workflows/sonarqube-lookup-and-setup.md` no longer connects an agent to SonarQube or troubleshoots a server's container: it uses SonarQube tools only if the user already has them connected, and otherwise the `sonar` CLI, whose install, login and lookups are unchanged. `sonarqube.md` and `sonar-engineer` match.
+- CraftCodeSetup no longer suggests adding MCP servers; it still reviews existing servers and `.mcp.json` in its read-only safety check.
+- `frontend/figma-to-code.md` reads Figma through tools the user already has connected.
+
+### Tests
+- A new check fails on plugin text that tells Claude or the user to add a server: MCP add commands, `sonar integrate`, `mcpServers` blocks outside the plugin's own config, container runs, MCP package launchers and `.mcp.json` edits.
+- Routing scenarios check the CLI-only setup and the no-server suggestion rule.
+
+## [4.0.4] — 2026-12-07 (stable release)
 
 Scope wording for the plugin directory policy review. Every agent and feature stays; the agents that can fetch pages or drive a browser now say they work only inside Craftline's scope.
 

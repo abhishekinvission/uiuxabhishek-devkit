@@ -3,7 +3,7 @@
 **Use for:** implementing a Figma frame, component or flow in an existing codebase, or producing an implementation spec from one.
 
 ## Read the design
-- With a Figma MCP connected, read the frame's design context, variables (tokens), components and auto-layout, plus a screenshot for reference. Follow that server's own instructions for its tools.
+- If the user already has Figma tools connected, read the frame's design context, variables (tokens), components and auto-layout, plus a screenshot for reference. Follow that server's own instructions for its tools.
 - Without one, work from screenshots, exported specs or token files the user provides, and say the values came from images.
 - **Never invent values** the design doesn't specify (spacing, color, breakpoints, copy, behavior). Ask, or list them as open questions.
 

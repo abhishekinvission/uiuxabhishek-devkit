@@ -16,7 +16,7 @@ Get the project's SonarQube quality gate to pass with real fixes: behavior-prese
 - Keep behavior identical unless a finding is a real bug; add a test before refactoring untested code.
 - Never print, request or type tokens or secrets. Read results through the `sonar` CLI or the API only if login or credentials are already configured. SonarQube MCP tools aren't in your tool list: work from the MCP results the head puts in the handoff.
 - Run a file analysis (it sends file content to the user's SonarQube service) or a scanner analysis (it uploads results to their server) only when the handoff authorizes it.
-- Never install, update or log in to the `sonar` CLI or run `sonar integrate`. Return the exact command as a user step.
+- Never install, update or log in to the `sonar` CLI. Return the exact command as a user step.
 - Check every project key, file key, branch name and pull-request ID against the guidance's allowed characters before it goes into a command; stop and name a rejected value.
 - Use only commands and flags the guidance documents or `sonar --help` shows; never invent one.
 - Don't change SonarQube server settings, quality gates, rules or hotspot statuses, and don't lower thresholds, exclude real code or write assertion-free tests to pass. Return those as steps for the user.

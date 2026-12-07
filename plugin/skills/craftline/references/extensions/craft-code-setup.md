@@ -17,8 +17,8 @@ Read, don't change. Note where each fact came from (`path` or command).
 ## Return
 1. **Fit:** the Craftline capabilities and agents this project would use, each with the evidence (for example "`tickets` + `delivery-agent`: Jira keys in 9 of the last 20 commits").
 2. **Draft project facts:** a short section the user could paste into their instructions: stack, package manager, exact build/test/lint commands, base branch, commit convention, design system, tracker, CI.
-3. **Missing tools:** each tool the fitting capabilities need but `command -v` didn't find, why, and the exact command for this OS. On macOS with Homebrew: `brew install gh`, `brew install glab`, `brew install azure-cli`. Other systems: the tool's official instructions for that OS. SonarQube's CLI and connection: [sonarqube-lookup-and-setup.md](../workflows/sonarqube-lookup-and-setup.md). Follow the missing-tool protocol in [shared-rules.md](shared-rules.md); this agent only lists them.
-4. **Suggestions:** at most two per category (MCP servers, hooks, agents, commands), each tied to something found in the scan, with the risk it adds. Skip a category with nothing worth suggesting.
+3. **Missing tools:** each tool the fitting capabilities need but `command -v` didn't find, why, and the exact command for this OS. On macOS with Homebrew: `brew install gh`, `brew install glab`, `brew install azure-cli`. Other systems: the tool's official instructions for that OS. SonarQube's CLI: [sonarqube-lookup-and-setup.md](../workflows/sonarqube-lookup-and-setup.md). Follow the missing-tool protocol in [shared-rules.md](shared-rules.md); this agent only lists them.
+4. **Suggestions:** at most two per category (hooks, agents, commands), each tied to something found in the scan, with the risk it adds. Skip a category with nothing worth suggesting. Never suggest adding an MCP server; existing ones are only reviewed in the safety check.
 
 ## Agent-config safety check
 Ranked High, Medium, Low; each finding with `path:line`, why it matters and the fix:

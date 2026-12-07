@@ -23,7 +23,7 @@ Return, in this order:
 - **Fit:** capabilities and agents, each with evidence.
 - **Project facts:** the draft section.
 - **Missing tools:** tool, why, exact command for this OS.
-- **Suggestions:** at most two per category, with the risk each adds.
+- **Suggestions:** at most two per category (hooks, agents, commands), with the risk each adds. Never suggest adding an MCP server; only review existing ones.
 - **Safety check:** findings ranked High, Medium, Low with `path:line` and fix.
 - **Commands run:** each command you actually ran, with its result.
 - **Open questions:** anything the head must resolve, or "none".

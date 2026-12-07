@@ -1010,6 +1010,29 @@ def check_plugin_machine_credentials():
     print("plugin text: no machine credentials (variables, env names, presence checks, config or keychain paths, .env)")
 
 
+SERVER_ADD = (
+    ("an MCP add command", r"(?i)\bmcp\s+add\b"),
+    ("a SonarQube agent integration", r"(?i)\bsonar\s+integrate\b"),
+    ("an mcpServers block", r"mcpServers"),
+    ("a container run for a server", r"(?i)\b(?:docker|podman|nerdctl)\s+run\b"),
+    ("a package launcher for an MCP server", r"(?i)\b(?:npx|uvx|bunx|pnpm\s+dlx|pipx\s+run)\s+(?:-y\s+)?\S*mcp"),
+    ("an MCP config edit", r"(?i)\b(?:add|write|edit|create|register)\b[^.\n]{0,40}\.mcp\.json"))
+SERVER_CONFIG_OK = {".mcp.json", os.path.join(".claude-plugin", "plugin.json")}  # the plugin's own config may declare servers
+
+
+def check_plugin_server_setup():
+    """4.0.5: the plugin directory refuses text that tells Claude or the user to add an MCP server the plugin doesn't declare.
+    Craftline uses connected tools only if the user already has them; it never installs, integrates or starts a server."""
+    hits = []
+    for r, _, fs in os.walk(PLUGIN):
+        for f in fs:
+            p = os.path.join(r, f)
+            if f.endswith((".md", ".txt", ".json")) and os.path.relpath(p, PLUGIN) not in SERVER_CONFIG_OK:
+                for n, line in enumerate(read(p).splitlines(), 1):
+                    hits += [f"{os.path.relpath(p, PLUGIN)}:{n}: {what}" for what, rx in SERVER_ADD if re.search(rx, line)]
+    check(not hits, f"plugin text tells Claude or the user to add a server: {hits}")
+    print("plugin text: no server-adding steps (mcp add, sonar integrate, mcpServers, container runs, MCP launchers, .mcp.json edits)")
+
 def check_plugin_text_size():
     """Plugin text size: every file in plugin/ that isn't an image or a font, in KiB (SVG counts as text)."""
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(PLUGIN) for f in fs
@@ -1087,6 +1110,7 @@ def main():
     check_plugin_file_types()
     check_plugin_command_like()
     check_plugin_machine_credentials()
+    check_plugin_server_setup()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()

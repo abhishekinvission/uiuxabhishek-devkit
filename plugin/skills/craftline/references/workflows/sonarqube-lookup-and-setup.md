@@ -1,12 +1,12 @@
 # SonarQube lookups, file analysis and setup
 
-**Use for:** reading SonarQube data (projects, gate status, issues, coverage gaps, duplication, dependency risks, rule details), analysing a few files, and setting up or troubleshooting the `sonar` CLI and the SonarQube MCP server. Fixing findings: [sonarqube.md](sonarqube.md). Checked against SonarQube CLI and MCP server documentation on 2026-11-25; the CLI is in beta, so confirm a command in `sonar --help` when it fails.
+**Use for:** reading SonarQube data (projects, gate status, issues, coverage gaps, duplication, dependency risks, rule details), analysing a few files, and setting up or troubleshooting the `sonar` CLI. Fixing findings: [sonarqube.md](sonarqube.md). Checked against SonarQube CLI and MCP tool documentation on 2026-11-25; the CLI is in beta, so confirm a command in `sonar --help` when it fails.
 
 ## 1. Reach SonarQube
 Use the first that works and say which:
-1. **SonarQube MCP tools** in the session. Their prefix comes from the server's configured name (often `mcp__sonarqube__`); match on the tool name.
+1. **SonarQube tools, if the user already has them connected** in the session. Their prefix varies (often `mcp__sonarqube__`); match on the tool name.
 2. **The `sonar` CLI**, logged in (`sonar auth status`).
-3. **Neither:** ask for the pasted gate result, issue list or a screenshot, and offer setup (§4).
+3. **Neither:** ask for the pasted gate result, issue list or a screenshot, and offer CLI setup (§4).
 
 **Input checks** before any value goes into a command (stop and name a rejected value): project and file keys `A–Z a–z 0–9 . _ - :`; branch names the same plus `/`; pull-request IDs digits only; search text letters, digits, spaces and `. _ -`; severities and statuses only from §2. Never invent a command, flag or tool parameter.
 
@@ -23,7 +23,7 @@ Fetch only what the question needs. **Project key:** MCP tools may know a defaul
 | Uncovered lines in one file | `get_file_coverage_details` | `sonar api get "/api/sources/lines?key=<file-key>"` |
 | Most-duplicated files | `search_duplicated_files` | `sonar api get "/api/measures/component_tree?component=<key>&metricKeys=duplicated_lines,duplicated_blocks,duplicated_lines_density&qualifiers=FIL&strategy=leaves"` |
 | Duplicated blocks in one file | `get_duplications` | `sonar api get "/api/duplications/show?key=<file-key>"` |
-| Dependency risks | `search_dependency_risks` (needs SonarQube Advanced Security) | none documented here; use the MCP tool or the UI |
+| Dependency risks | `search_dependency_risks` (needs SonarQube Advanced Security) | none documented here; use a connected SonarQube tool or the UI |
 | Rule details | `show_rule` | `sonar api get "/api/rules/show?key=<rule-key>"` |
 
 - **Severities:** `BLOCKER`, `CRITICAL`, `MAJOR`, `MINOR`, `INFO`; newer versions also `HIGH`, `MEDIUM`, `LOW`. **Statuses:** `OPEN`, `CONFIRMED`, `FALSE_POSITIVE`, `ACCEPTED`, `FIXED`.
@@ -41,15 +41,14 @@ Files only, not folders (given a folder, ask which files). Analysis sends file c
 
 None works: say so and diagnose with §4. Show per file: rule key, line, severity and message, highest first; after a fix, what disappeared and what is new.
 
-## 4. Setup and troubleshooting
-**Diagnose in order:** no SonarQube MCP tools → not connected (step 4); configured but no tools → the MCP server runs in a container, so check `docker ps`, `podman ps` or `nerdctl ps` and ask the user to start the runtime and restart the session; `sonar` not found (`which sonar`, Windows `Get-Command sonar`) → step 2; not logged in or refused → `sonar auth status`, step 3; project not found → `sonar list projects` or `sonar.projectKey`.
+## 4. CLI setup and troubleshooting
+**Diagnose in order:** `sonar` not found (`which sonar`, Windows `Get-Command sonar`) → step 2; not logged in or refused → `sonar auth status`, step 3; project not found → `sonar list projects` or `sonar.projectKey`.
 
-**Setup:** one step at a time; show each install, update or integration command and run it only after the user's explicit yes. Logging in is always the user's.
+**Setup:** one step at a time; show each install or update command and run it only after the user's explicit yes. Logging in is always the user's.
 1. **Check:** `which sonar` or `Get-Command sonar`.
 2. **Install** (pick one): `brew install sonarqube-cli` or `mise use -g sonarqube-cli@latest`. Install scripts and direct downloads (macOS, Linux, Windows): point the user to the [SonarQube CLI quickstart](https://docs.sonarsource.com/sonarqube-cli/quickstart-guide); don't pipe a download into a shell yourself. **Update** the way it was installed: `brew upgrade --cask sonarqube-cli`, through mise, or `sonar update` for a script install. A failed update: show the error and continue with the installed version.
 3. **Log in**, in the user's own terminal (interactive; the token never passes through the chat): `sonar auth login`, or `sonar auth login --server <server-url>`; SonarQube Cloud `--server https://sonarcloud.io` (US: `https://sonarqube.us`). It needs a user token. Confirm with `sonar auth status`.
-4. **Connect the agent:** `sonar integrate claude` (other agents: `sonar integrate` lists them). Global by default since CLI 1.9.0 (`--global` is deprecated); `--non-interactive` when it can't prompt. Ask which agent first.
-5. **Restart and confirm:** the user restarts the session; check the SonarQube MCP tools appear, `sonar auth status` passes and the project key is known.
+4. **Confirm:** `sonar auth status` passes and the project key is known.
 
 ## Report
-Lookups and analyses: a one-line answer (e.g. "Gate: failing, 2 of 6 conditions"), a compact table, then at most two next steps. Setup: CLI version, server or organization (never the token), agent connected, scope; then continue the original request.
+Lookups and analyses: a one-line answer (e.g. "Gate: failing, 2 of 6 conditions"), a compact table, then at most two next steps. Setup: CLI version and server or organization (never the token); then continue the original request.
