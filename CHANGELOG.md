@@ -4,6 +4,26 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.0] — 2026-12-07 (stable release)
+
+Craftline's own design guidance replaces the bundled third-party design guide. Route names, signals, owners and agents are unchanged; the files a design route loads are new, so this is a major version.
+
+### Changed
+- **Design guides** (`references/design/`, 22 files): new work, refinement and polish, product UI, UX shape, design systems, layout, typography, colour, UX copy, hardening, onboarding, motion, responsive and native adaptation, UI performance, audits (web and native), critique, iOS and Android. Written for this project by clean-room authors from the maintainer's specification, with no access to the previous guide, and checked against it by an 8-word overlap scan (no shared runs).
+- **Ten design rules** (`quality-floor.md`), applied by every design guide: an 8-point spacing grid; at most two typefaces and about six sizes; WCAG AA contrast (4.5:1 text, 3:1 large text and UI); one primary action per view; 44 by 44 pt and 48 by 48 dp touch targets; every component state; colour never the only signal; real content in shipped UI, with labelled, listed sample values in drafts; motion that explains, with reduced-motion support; plain, specific copy. UI edits are checked at 375 px and 1280 px when a browser is available, otherwise reported as not visually verified.
+- New work, refinement and polish end with a self-check against [deslop.md](plugin/skills/craftline/references/extensions/deslop.md); new pages also run a complete-page checklist (pricing, landing, sign-up, settings), reuse the project's components and tokens before adding values, and keep key content readable without JavaScript. Critiques sweep every heuristic before ranking issues and picking the top three changes.
+- **iOS and Android guidelines** from platform-design-skills by ehmo (MIT) are bundled directly and unmodified (`references/platform-design/`, commit `38dad6e1e3c7`) and load with the `ios` and `android` routes beside Craftline's own platform guides.
+- SKILL.md: design routes point to `references/design/`; the shared UI-edit rule loads `quality-floor.md`; the script-adapter marker and the Never load line are gone (nothing bundled needs unbundled tooling).
+- Release ZIPs no longer leave files out.
+
+### Removed
+- The third-party design guide (Apache-2.0), its licence and notice files, and the script adapter that substituted for its tooling (`references/adapters/`). Its credit stays in the Git history and in earlier entries below.
+
+### Tests
+- Design scenarios load the new files, with rule-text assertions (375 px, contrast, touch targets, the self-check); 14 scenarios that only forbade the old files forbid the new equivalents; a new Android scenario and iOS assertions cover the platform guidelines, with web-only scenarios that must not load them.
+- The validator checks the plugin's text size (at most 480 KiB of non-image, non-font files; 4.0.0 measures under 470 KiB) and that no routed file calls an unbundled script.
+- A blind comparison against 3.3.0 on 20 design prompts: Craftline's own guides won or tied on 19 of 20.
+
 ## [3.3.0] — 2026-12-06 (stable release)
 
 Ten additions to existing agents and guides. No new agents; existing route signals, owners and agent tool lists are unchanged.
