@@ -14,9 +14,8 @@ Two ZIPs, both deterministic (sorted entries, fixed timestamps and permissions):
   skills/craftline/ at its top level. Marketplaces don't use it: .claude-plugin/marketplace.json
   points at ./plugin in the repository itself.
 
-Both leave out the "Never load" files listed in SKILL.md (they need upstream
-Impeccable tooling that isn't bundled); the repository keeps them. Every other file
-is copied byte for byte. Maintainer files (CLAUDE.md, .claude/, tests/, tools/,
+Both leave out any "Never load" files listed in SKILL.md (none since 4.0.0);
+every other file is copied byte for byte. Maintainer files (CLAUDE.md, .claude/, tests/, tools/,
 docs) are never packaged. The optional updater (tools/updater/devkit-update.mjs)
 is copied beside the ZIPs as a separate release asset with its own checksum.
 """
@@ -55,8 +54,8 @@ def never_load():
     with open(os.path.join(SKILL, "SKILL.md"), encoding="utf-8") as f:
         m = re.search(r"\*\*Never load\*\*[^:]*:(.*)", f.read())
     if not m:
-        sys.exit("SKILL.md has no Never load line")
-    return {"references/impeccable/reference/" + n.rstrip("*") for n in re.findall(r"`([\w/.*-]+)`", m.group(1))}
+        return set()  # 4.0.0: nothing bundled needs unbundled tooling
+    return {"references/" + n.rstrip("*") for n in re.findall(r"`([\w/.*-]+)`", m.group(1))}
 
 
 def omitted(rel, excluded):

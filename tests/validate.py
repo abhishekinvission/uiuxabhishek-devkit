@@ -4,8 +4,7 @@ Standard library only. Run from anywhere:  python3 tests/validate.py [--cli]
 
 Checks: single-skill discovery and frontmatter, Markdown links, SOURCES.md
 checksums and inventory (skill and agents), license/notice mirrors, router
-parsing and reference coverage, script-calling files routed with the Impeccable
-adapter, routing scenarios with their expected agent plan, the plugin agents
+parsing and reference coverage, no routed calls to unbundled scripts, routing scenarios with their expected agent plan, the plugin agents
 (frontmatter, one agent per capability, read-only tools, no guidance copies),
 context budget, a basic secret/executable scan, README install commands, both
 release ZIPs and the plugin and marketplace manifests (built to a temporary
@@ -35,7 +34,7 @@ PLUGIN = os.path.join(ROOT, "plugin")  # the Claude Code plugin; marketplace.jso
 SKILL_ID = "craftline"
 SKILL = os.path.join(PLUGIN, "skills", SKILL_ID)
 AGENT_DIR = os.path.join(PLUGIN, "agents")
-THIRD_PARTY = ("references/impeccable/", "references/apple-design/")
+THIRD_PARTY = ("references/platform-design/", "references/apple-design/")
 BASELINE_COMMIT = "036b394"  # last commit before the router rewrite
 FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 REPO = "abhishekinvission/uiuxabhishek-devkit"
@@ -46,7 +45,7 @@ RENAMED_ID_COMMIT = "3a2eedc"  # v2.1.1, the last release that shipped it
 FORMER_NAMES = (OLD_ID, RENAMED_ID, "UIUX Abhishek Design", "UIUX Abhishek DevKit")
 # Where former names may appear anywhere: history, tests and the updater's migration code. In other
 # docs they may appear only in migration/history sections or on a line that says "formerly".
-FORMER_ALLOWED = ("CHANGELOG.md", "tests/", "tools/updater/", "plugin/skills/craftline/references/impeccable/",
+FORMER_ALLOWED = ("CHANGELOG.md", "tests/", "tools/updater/", "plugin/skills/craftline/references/platform-design/",
                   "plugin/skills/craftline/references/apple-design/")
 # Exact strings that contain a former ID but aren't one: the repository slug, which keeps its name,
 # and the updater's folder and scheduler names, kept so existing schedules are found.
@@ -276,9 +275,8 @@ def parse_router():
             if m and m.group(1) in caps:
                 seg["files"] += caps[m.group(1)][0]["files"]
                 segs += [dict(x) for x in caps[m.group(1)][1:]]
-    never = re.search(r"\*\*Never load\*\*[^:]*:(.*)", text).group(1)
-    never = {"references/impeccable/reference/" + n.rstrip("*")
-             for n in re.findall(r"`([\w/.*-]+)`", never)}
+    never = set()  # 4.0.0: no bundled file needs unbundled tooling, so SKILL.md has no Never load line
+    check("**Never load**" not in text, "SKILL.md has a Never load line but no bundled file needs one")
     craft_floor = re.search(r"\[quality-floor\.md\]\(([^)]+)\)", text).group(1)
     groups = {}
     for name, body in re.findall(r"^\*\*(Design|Engineering)\*\*(.*?)(?=^\*\*|\Z)",
@@ -305,8 +303,6 @@ def parse_rows(section, base, link_dir=""):
             sig, _, targets = seg.lstrip("+").partition(" → ")
             files = [os.path.normpath(link_dir + p) for p in re.findall(r"\]\(([^)]+)\)", targets)]
             files += [base + p for p in re.findall(r"(?<!\()`([\w./-]+\.md)`", targets)]
-            if "†" in targets:
-                files.append(CLI_ADAPTER)  # † = also load the Impeccable script adapter
             check(files, f"router row {row.group(1)} segment has no files: {seg}")
             for f in files:
                 check(os.path.exists(os.path.join(SKILL, f)), f"router target missing: {f}")
@@ -319,13 +315,11 @@ def is_never(path, never):
     return any(path == n or (n.endswith("/") and path.startswith(n)) for n in never)
 
 
-CLI_ADAPTER = "references/adapters/impeccable-without-cli.md"
 AGENT_PLANS = "references/workflows/agent-plans.md"
 SUB_ROUTERS = ("references/craftforce/using-craftforce.md",)  # Craftforce process index (SKILL.md §2)
 EXT_INDEX = "references/extensions/using-extensions.md"  # extension capabilities and their agents (3.2.0)
 EXT_GATE = "extensions"  # the SKILL.md row that opens EXT_INDEX; it routes, it owns no deliverable
-SHARED_COMPANIONS = ("references/adapters/",  # loaded beside several capabilities' primary files
-                     EXT_INDEX, "references/extensions/shared-rules.md",  # beside every extension capability
+SHARED_COMPANIONS = (EXT_INDEX, "references/extensions/shared-rules.md",  # beside every extension capability
                      "references/workflows/ticket-delivery.md", "templates/ticket-delivery-report.md")  # tickets + ado
 
 
@@ -333,7 +327,7 @@ def check_coverage(caps, never):
     routed = {f for segs in caps.values() for s in segs for f in s["files"]}
     expected = set()
     for d in ("references/frontend", "references/workflows", "references/craftforce", "templates",
-              "references/design", "references/extensions"):  # 4.0.0: Craftline's own design guides replace the third-party guide
+              "references/design", "references/extensions", "references/platform-design"):  # 4.0.0: Craftline's own design guides replace the third-party guide
         for r, _, fs in os.walk(os.path.join(SKILL, d)):
             expected |= {rel(os.path.join(r, f)) for f in fs if f.endswith(".md")}
     expected.add("references/apple-design/SOURCE_SKILL.md")
@@ -362,14 +356,13 @@ def check_coverage(caps, never):
                     primary.setdefault(f, set()).add(cap)
     dup = {f: c for f, c in primary.items() if len(c) > 1 and not f.startswith(SHARED_COMPANIONS)}
     check(not dup, f"files routed as primary by several capabilities: {dup}")
-    # A routable file that tells the agent to run an unbundled Impeccable script must
-    # always load together with the adapter that replaces those steps.
+    # No routable file may tell the agent to run a script that isn't bundled.
     script_call = re.compile(r"scripts/[\w.-]+\.mjs")
-    unadapted = sorted({f"{cap}: {f}" for cap, segs in caps.items() for s in segs for f in s["files"]
-                        if script_call.search(read(os.path.join(SKILL, f))) and CLI_ADAPTER not in s["files"]})
-    check(not unadapted, f"script-calling files routed without {CLI_ADAPTER}: {unadapted}")
+    calls = sorted({f for segs in caps.values() for s in segs for f in s["files"]
+                    if script_call.search(read(os.path.join(SKILL, f)))})
+    check(not calls, f"routed files call unbundled scripts: {calls}")
     print(f"coverage: {len(routed)} routed files, {len(never)} never-load entries, no duplicate primaries, "
-          f"script steps always adapted")
+          f"no unbundled script calls")
 
 
 LIMIT_AUDIT = "read-only, dry run, report only, don't change"
@@ -456,18 +449,23 @@ def tokens(paths):
 
 
 def baseline_entry_chars():
-    """Impeccable's entry file as the previous router read it (3.0.2 removed its front matter from the bundle)."""
+    """The previous design guide's entry file as the old router read it (the one SOURCE_SKILL.md at the baseline
+    commit that isn't Apple Design's); the old router read it for every design task."""
     try:
-        return len(subprocess.run(["git", "show", f"{BASELINE_COMMIT}:skills/{OLD_ID}/references/impeccable/SOURCE_SKILL.md"],
+        listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", BASELINE_COMMIT, f"skills/{OLD_ID}/references/"],
+                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        entry = [p for p in listing if p.endswith("/SOURCE_SKILL.md") and "/apple-design/" not in p]
+        check(len(entry) == 1, f"baseline design entry file not found uniquely: {entry}")
+        return len(subprocess.run(["git", "show", f"{BASELINE_COMMIT}:{entry[0]}"],
                                   cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     except (OSError, subprocess.CalledProcessError):
-        return len(read(os.path.join(SKILL, "references", "impeccable", "SOURCE_SKILL.md")))
+        return 0  # history unavailable (shallow clone): compare without the old entry file
 
 
 def baseline_tokens(old_skill_chars, files, selected, entry_chars):
     """Approximate load under the previous router (entry points read first)."""
-    base = set(files) - {"GUIDE.md", "references/impeccable/SOURCE_SKILL.md"}
-    entry = entry_chars if any(f.startswith(("references/impeccable/", "references/design/")) for f in files) else 0  # the old router read its design entry file for every design task
+    base = set(files) - {"GUIDE.md"}
+    entry = entry_chars if any(f.startswith("references/design/") for f in files) else 0  # the old router read its design entry file for every design task
     if "ado" in selected:
         base |= {"references/frontend/testing.md", "references/frontend/review-and-release.md"}
     return (old_skill_chars + entry) // 4 + tokens(sorted(base))
@@ -752,8 +750,8 @@ def check_package():
             inner = [n.split("/", 1)[1] for n in names]
             check(not [n for n in inner if pkg.omitted(n, never)], "upload ZIP contains a Never load file")
             check(not [n for n in inner if n.startswith("agents/")], "upload ZIP must stay skill-only (no agents/)")
-            for req in ("SKILL.md", "GUIDE.md", "LICENSE", "NOTICE.md", "LICENSES/IMPECCABLE_NOTICE.md",
-                        "references/impeccable/SOURCE_SKILL.md", "templates/pr-description.md"):
+            for req in ("SKILL.md", "GUIDE.md", "LICENSE", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
+                        "references/platform-design/ios/SOURCE_SKILL.md", "references/design/quality-floor.md", "templates/pr-description.md"):
                 check(f"{SKILL_ID}/{req}" in names, f"ZIP lacks {req}")
             for n in names:
                 data, src = z.read(n), os.path.join(SKILL, n.split("/", 1)[1])
@@ -902,7 +900,9 @@ EXEC_WORD = re.compile(r"\beval\b|unsafe-eval|new Function|\bexec(?:Sync)?\s*\(|
 def check_directory_rules():
     """Plugin directory rules the CLI doesn't run: assets named from front matter or code, and fetch-and-execute."""
     bundled = {n for r, _, fs in os.walk(PLUGIN) for n in fs if re.search(ASSET_EXT + "$", n, re.I)}
-    front_ok = {os.path.join(SKILL, "SKILL.md"), os.path.join(SKILL, "references", "apple-design", "SOURCE_SKILL.md")}
+    front_ok = {os.path.join(SKILL, "SKILL.md"), os.path.join(SKILL, "references", "apple-design", "SOURCE_SKILL.md"),
+                os.path.join(SKILL, "references", "platform-design", "ios", "SOURCE_SKILL.md"),
+                os.path.join(SKILL, "references", "platform-design", "android", "SOURCE_SKILL.md")}
     texts = 0
     for r, _, fs in os.walk(PLUGIN):
         for n in fs:
@@ -937,11 +937,8 @@ def check_plugin_text_size():
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(PLUGIN) for f in fs
                 if not f.lower().endswith(ASSET_FILE) and f not in (".DS_Store", "Thumbs.db"))
     kib = total / 1024
-    legacy = os.path.isdir(os.path.join(SKILL, "references", "impeccable"))
-    if not legacy:
-        check(kib <= PLUGIN_TEXT_MAX_KIB, f"plugin text size {kib:.1f} KiB > {PLUGIN_TEXT_MAX_KIB} KiB")
-    print(f"plugin text size: {kib:.1f} KiB (cap {PLUGIN_TEXT_MAX_KIB} KiB"
-          + ("; not enforced until the third-party design guide is removed)" if legacy else ")"))
+    check(kib <= PLUGIN_TEXT_MAX_KIB, f"plugin text size {kib:.1f} KiB > {PLUGIN_TEXT_MAX_KIB} KiB")
+    print(f"plugin text size: {kib:.1f} KiB (cap {PLUGIN_TEXT_MAX_KIB} KiB)")
 
 
 def check_local_paths():

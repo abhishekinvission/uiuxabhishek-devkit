@@ -18,9 +18,9 @@ plugin/                          # The Claude Code plugin; the only thing market
     ├── LICENSES/                # In-skill copies of required third-party licenses and notices
     ├── templates/               # PR description and ticket delivery report templates
     └── references/              # Guidance, loaded only when relevant
-        ├── impeccable/          # Visual craft (third-party)
+        ├── design/              # Design guides: new work, refinement, audits, platforms (original)
+        ├── platform-design/     # iOS and Android guidelines (third-party)
         ├── apple-design/        # Interaction and motion (third-party)
-        ├── adapters/            # Manual substitutes for Impeccable's unbundled scripts (original)
         ├── frontend/            # Frontend engineering guides (original)
         ├── craftforce/          # Process playbooks: plan, build, review, debug, finish (original)
         ├── extensions/          # Extension guides, their index and shared rules (original)

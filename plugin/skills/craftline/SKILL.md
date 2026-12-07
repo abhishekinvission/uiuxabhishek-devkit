@@ -53,8 +53,8 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `design-system` | design tokens, extract components → `design-system.md` · +document design system → `design-system.md` |
 | `design-audit` | accessibility, a11y, wcag, contrast, keyboard navigation, ui audit → `audit.md` · +native app, ios, android, swiftui, react native, expo, flutter → `audit-native.md` |
 | `critique` | ux critique, heuristic review, design feedback → `critique.md` |
-| `ios` | ios, swiftui, uikit → `ios.md` |
-| `android` | android, jetpack compose → `android.md` |
+| `ios` | ios, swiftui, uikit → `ios.md`, [iOS rules](references/platform-design/ios/SOURCE_SKILL.md) |
+| `android` | android, jetpack compose → `android.md`, [Android rules](references/platform-design/android/SOURCE_SKILL.md) |
 | `animate` | animation, transition, micro-interaction, hover effect, entrance → `animate.md` |
 | `fluid-motion` | gesture, drag, swipe, spring, bottom sheet, drawer, momentum, velocity, interruptible, press feedback, translucent material, reduced motion → [Apple Design](references/apple-design/SOURCE_SKILL.md) |
 
@@ -91,12 +91,10 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
 
-**Never load** (need unbundled Impeccable tooling): `live.md`, `live-setup.md`, `hooks.md`, `doctor.md`, `visualize.md`, `routing.md`, `init.md`, `craft.md`, `degraded/*`.
-
 ## 3. Combining capabilities
 
 - **Phases.** Load supporting references as their phase starts; over three at once means phasing.
-- **Ownership.** Impeccable: look, copy, states; `animate`: whether motion appears; `fluid-motion`: its physics; frontend guides: contracts, state, routing; `testing`: gate order; `review`: release checks; `git`: publishing gates; `tickets`/`ado`: ticket lifecycle; `craftforce`: work order, evidence.
+- **Ownership.** Design guides: look, copy, states; `animate`: whether motion appears; `fluid-motion`: its physics; frontend guides: contracts, state, routing; `testing`: gate order; `review`: release checks; `git`: publishing gates; `tickets`/`ado`: ticket lifecycle; `craftforce`: work order, evidence.
 - **Shared baseline** (apply once): user scope and repository rules; existing conventions and dependencies; server-side authorization; no secrets or personal data in code, logs or bundles; report exact commands and results, never unrun checks.
 - **Surgical changes:** change only what traces to the request; match local style; don't reformat, rename or refactor neighbouring code; remove only what your change made unused; mention unrelated problems instead of fixing them.
 - **Reuse first:** needed at all? → already in the codebase (reuse it as nearby code does) → platform or standard library → an installed dependency → only then minimal new code. No dependency for a few lines; never trim trust-boundary validation, data-loss handling, security or accessibility to shrink a change.
@@ -125,4 +123,4 @@ The main session is the **head**; agents never start agents. Small or single-cap
 - `sonar-engineer` (edits): sonar
 - Extension agents: the roster in the [extensions index](references/extensions/using-extensions.md).
 
-Credits: [NOTICE.md](NOTICE.md) (Impeccable © Paul Bakaus, Apache-2.0; Apple Design © Emil Kowalski, MIT).
+Credits: [NOTICE.md](NOTICE.md) (Apple Design © Emil Kowalski, MIT).
