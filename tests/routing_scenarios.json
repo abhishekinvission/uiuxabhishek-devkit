@@ -85,7 +85,8 @@
       "prompt": "Here is Azure Boards work item 4521, tell me what it needs. Dry run only.",
       "caps": ["ado"], "mode": "audit", "agent": "inline", "net": "no-fetch",
       "must": ["references/workflows/azure-devops-delivery.md", "references/workflows/ado-configuration.md", "templates/ticket-delivery-report.md"],
-      "forbid": ["references/frontend/testing.md", "references/frontend/review-and-release.md", "templates/pr-description.md"]
+      "forbid": ["references/frontend/testing.md", "references/frontend/review-and-release.md", "templates/pr-description.md"],
+      "rules": ["never run WIQL queries"]
     },
     {
       "id": "ado-bare-url",
@@ -191,7 +192,8 @@
       "prompt": "Review pull request 42 on GitHub and summarize the risks. Don't change anything.",
       "caps": ["git"], "mode": "audit", "agent": "inline",
       "must": ["references/workflows/git-workflow.md"],
-      "forbid": ["references/workflows/git-recovery-and-release.md", "templates/pr-description.md", "references/frontend/review-and-release.md"]
+      "forbid": ["references/workflows/git-recovery-and-release.md", "templates/pr-description.md", "references/frontend/review-and-release.md"],
+      "rules": ["only the PR/MR the user names"]
     },
     {
       "id": "git-conflict",
@@ -348,7 +350,8 @@
       "prompt": "GitHub issue acme/shop#88",
       "caps": ["tickets"], "mode": "audit", "agent": "inline",
       "must": ["references/workflows/ticket-delivery.md", "templates/ticket-delivery-report.md"],
-      "forbid": ["references/workflows/azure-devops-delivery.md", "references/workflows/git-workflow.md", "templates/pr-description.md"]
+      "forbid": ["references/workflows/azure-devops-delivery.md", "references/workflows/git-workflow.md", "templates/pr-description.md"],
+      "rules": ["One named item only", "closedByPullRequestsReferences"]
     },
     {
       "id": "tickets-jira-implement",
@@ -518,7 +521,7 @@
     {"id": "clip-run-board", "prompt": "Update the run board for this run and flag any runaway loop.", "caps": ["run-board"], "mode": "implement", "agent": "inline", "must": ["references/extensions/craft-clip.md", "references/extensions/shared-rules.md"], "forbid": ["references/extensions/craft-cave.md"], "rules": ["two identical failures", "irreversible", "never dispatches"]},
     {"id": "clip-not-loaded", "prompt": "Run the unit tests for the cart reducer.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/extensions/using-extensions.md", "references/extensions/craft-clip.md"]},
     {"id": "setup-recommend", "prompt": "Recommend setup for this project: which Craftline agents fit and which CLIs are missing?", "caps": ["project-setup"], "mode": "implement", "agent": "inline", "must": ["references/extensions/craft-code-setup.md", "references/extensions/shared-rules.md"], "forbid": ["references/extensions/craft-graph.md"], "rules": ["Draft project facts", "Never writes"]},
-    {"id": "setup-config-check", "prompt": "Audit our agent config: hooks, MCP config and tool allowlists.", "caps": ["project-setup"], "mode": "audit", "agent": "inline", "must": ["references/extensions/craft-code-setup.md"], "forbid": [], "rules": ["allowlist", "untrusted content", "Secrets in config"]},
+    {"id": "setup-config-check", "prompt": "Audit our agent config: hooks, MCP config and tool allowlists.", "caps": ["project-setup"], "mode": "audit", "agent": "inline", "must": ["references/extensions/craft-code-setup.md"], "forbid": [], "rules": ["allowlist", "untrusted content", "Secrets in config", "Never open, read or print a secret value", "<masked>"]},
     {"id": "setup-not-loaded", "prompt": "Configure Vitest coverage thresholds.", "caps": ["testing"], "mode": "implement", "agent": "inline", "must": ["references/frontend/testing.md"], "forbid": ["references/extensions/using-extensions.md", "references/extensions/craft-code-setup.md"]},
     {"id": "video-promo", "prompt": "Make a 30-second promo video of our billing screens in 9:16 for phones.", "caps": ["promo-video"], "mode": "implement", "agent": "inline", "must": ["references/extensions/craft-video.md", "references/extensions/shared-rules.md"], "forbid": ["references/extensions/craft-voice.md"], "rules": ["9:16", "licensed", "Frame QA"]},
     {"id": "video-not-loaded", "prompt": "Add an entrance animation to the hero video section.", "caps": ["animate"], "mode": "implement", "agent": "inline", "must": ["references/design/animate.md"], "forbid": ["references/extensions/using-extensions.md", "references/extensions/craft-video.md"]},

@@ -11,7 +11,7 @@ Read, don't change. Note where each fact came from (`path` or command).
 - **Tracker hints:** issue keys in recent commit messages and branch names (`ABC-123`, `AB#123`, `#123`), PR templates, tracker URLs in docs.
 - **SonarQube:** `sonar-project.properties` or scanner settings in the build file.
 - **Figma:** `figma.com` links in docs or components, design-token exports.
-- **Agent configuration:** `CLAUDE.md` and other instruction files, `.claude/settings.json` (hooks, permissions), `.mcp.json`, `.claude/agents/`, `.claude/commands/`.
+- **Agent configuration:** `CLAUDE.md` and other instruction files, `.claude/settings.json` (hooks, permissions), `.mcp.json`, `.claude/agents/`, `.claude/commands/`. Read only the structure the safety check needs (hook commands, server names and launch commands, permission rules, import lines), with targeted queries; replace any `env`, header or credential value with `<masked>` in the query itself. Never load a whole settings, MCP or instruction file into context, and never to look for secrets (see [Secret detection](#secret-detection)).
 - **Tools on this machine:** `command -v gh glab az sonar node python3` and the project's own runners.
 
 ## Return
@@ -26,7 +26,10 @@ Ranked High, Medium, Low; each finding with `path:line`, why it matters and the 
 - **MCP servers and their permissions:** each server, how it's started, the tools and scopes it exposes, write access, and whether its version is pinned.
 - **Overly broad tool allowlists:** allow rules such as all of `Bash`, wildcard shell commands, or write access to the whole home folder.
 - **Instruction files that pull in untrusted content:** imports of remote URLs, files from dependencies or generated folders, or text that tells the agent to follow instructions found in tickets or web pages.
-- **Secrets in config files:** tokens, keys or passwords in settings, `.mcp.json`, hook commands or instruction files. Report the location and kind only; never print the value.
+- **Secrets in config files:** tokens, keys or passwords in settings, `.mcp.json`, hook commands or instruction files, found only by [Secret detection](#secret-detection).
+
+## Secret detection
+Never open, read or print a secret value. Run a pattern scan (key and token formats, private key blocks, high-entropy values assigned to names like key, secret, token or password) whose output is masked before it reaches you: only `path:line`, the kind, and the value masked to its last 4 characters (for example `ghp_••••3f9a`). Report those three things only. If masking can't be guaranteed, report the file and line without any value.
 
 ## Output
 The handoff's format with the four Return parts and the safety check. State plainly that nothing was changed.
