@@ -108,7 +108,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
 - `references/extensions/shared-rules.md  52edef7c67ae07e54e10b43f0352967f6ae605f6f61a394a013a02548a330326`
-- `references/extensions/using-extensions.md  ac10c4457c166984821c2fd400e37d8f401d61e63e19969852d780f9f5c2e45c`
+- `references/extensions/using-extensions.md  825dc7104d0537b0cc0f5a75e69d9159254fd10af443c63f49ad60d230b7b8d8`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  dec86b8535eff07398176bdd26e14a8a89fc078d4a9650b87db885a0e52811b3`

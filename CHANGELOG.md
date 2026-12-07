@@ -9,7 +9,7 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 Scope wording for the plugin directory policy review. Every agent and feature stays; the agents that can fetch pages or drive a browser now say they work only inside Craftline's scope.
 
 ### Changed
-- `craft-agent-reach` is a design and frontend research agent: it answers design, UX, accessibility, frontend, product-UI and developer-tool questions from an approved Craftline plan, or reads the URLs, repos, videos or threads the user names. Every search query and fetched URL comes from that question or request; no open-ended browsing or off-topic links. All its platforms and existing rules stay. The route row adds the signal "design research".
+- `craft-agent-reach` is a design and frontend research agent: it answers design, UX, accessibility, frontend, product-UI and developer-tool questions from an approved Craftline plan, or reads the URLs, repos, videos or threads the user names. Every search query and fetched URL comes from that question or request; no open-ended browsing or off-topic links. All its platforms and existing rules stay; routing is unchanged.
 - `craft-reverse` studies one named UI or UX feature, for design reference only, on a URL the user gives, a local build, an app the user may examine, or captures. Playwright stays on that URL's site and feature: no other domains, no crawling.
 - `craft-video` captures only the URLs or builds the user gives for the promo being made.
 - `task-implementer` covers the Craftforce plan's project work in design, frontend and the code that supports them. Test-first and root-cause behaviour are unchanged.
