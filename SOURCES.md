@@ -130,7 +130,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/git-workflow.md  026fa3bc2b19ddb79ee51c63114405924be55879e879beba07ea6c7b678d3416`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
 - `references/workflows/sonarqube.md  45915adb0d7057abc836636930e9e7817a75d07d3b8ea8d951fe933ae1cc54bc`
-- `references/workflows/store-release.md  506a1c20bd212ea8f9e7847ada6d5e525d1652888d0be5a9012ef351f27e4001`
+- `references/workflows/store-release.md  f6e311421701a003115a3aceb8fc57d421e653d1c0f0343fd7488f115cf7cb9c`
 - `references/workflows/ticket-delivery.md  d92a641d9d83ad43e0284c555bc015b1d2929b261d4c67a6b08a4daab8b32399`
 - `templates/pr-description.md  ed01966273e1e72cdc6c76c8d93a63060fdb3fb8b1e4a0ae0bfd1ab0fa9d3b94`
 - `templates/ticket-delivery-report.md  0e60878f9b98a09d331ff5c01ee6125f3a9f2a998f2e7bd9d6fd0fbacf29493b`
@@ -148,9 +148,9 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-reverse.md  dff18fe0f261be0209ef3c9e32ceb2ea63dfe6e28a16b2399f7082cc3ed75dc6`
 - `agents/craft-video.md  bd16fa5526530b833459bf5baf4911172a44d17b0d956ac0fac0ab70dda116be`
 - `agents/craft-voice.md  ff34f5e68d05086317f7ccff792d85017b75782431a50316800c6d4a0d94c182`
-- `agents/delivery-agent.md  e24050d71638f0f452456443c23f61a7a84ecca248d7034ba8107f585b1926c2`
+- `agents/delivery-agent.md  5908893f05437b864c9a907c853983e1e052c8aade101ca4392b7247d4179132`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
-- `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`
+- `agents/figma-translator.md  2510bfb425220f07d763a57777e99153b22a0171313ffc1778ff144a34dd874e`
 - `agents/frontend-engineer.md  4edb07f7c6e18bbe8d96f649be854af64ff99ce41cbf7c1a01dd0ad889be4acf`
 - `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
 - `agents/sonar-engineer.md  bf89e35751ed088ff9479524915b48358b2ca780b43761c6f85c0808a5cc30b5`

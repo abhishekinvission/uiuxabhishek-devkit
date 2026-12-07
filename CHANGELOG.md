@@ -13,6 +13,7 @@ Scope wording for the plugin directory policy review. Every agent and feature st
 - `craft-reverse` studies one named UI or UX feature, for design reference only, on a URL the user gives, a local build, an app the user may examine, or captures. Playwright stays on that URL's site and feature: no other domains, no crawling.
 - `craft-video` captures only the URLs or builds the user gives for the promo being made.
 - `task-implementer` covers the Craftforce plan's project work in design, frontend and the code that supports them. Test-first and root-cause behaviour are unchanged.
+- Git and Figma agents no longer inherit web fetch or web search; the head now reads store build docs and hands over the exact steps.
 - Descriptions that read as unlimited are tied to Craftline's work: the skill description and scope line, the extensions index, `craft-cli`, `sonar-engineer`, Craftforce's entry guide, GUIDE.md, README.md and the plugin README and manifest.
 
 ### Tests
