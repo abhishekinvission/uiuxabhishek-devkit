@@ -1,6 +1,6 @@
 # Extensions (index)
 
-**Use for:** work around the code rather than in it: mapping a codebase, project memory, compressing large output, coordinating a long run, recommending a project setup, promo videos, voiceover, reading public platforms, and driving desktop apps from the command line. Any repository and stack.
+**Use for:** work around the code rather than in it: mapping a codebase, project memory, compressing large output, coordinating a long run, recommending a project setup, promo videos, voiceover, design and frontend research from public sources, and driving design and media apps from the command line. For Craftline work in the user's project.
 
 ## The one rule
 Load the **one** row whose signals match, plus [shared-rules.md](shared-rules.md). Never load the whole folder. Craftline's modes, gates and shared baseline ([SKILL.md](../../SKILL.md) §1, §3) beat anything here.
@@ -17,7 +17,7 @@ Bare names are in `references/extensions/`.
 | `project-setup` | recommend setup, agent config, mcp config → `craft-code-setup.md` + `shared-rules.md` |
 | `promo-video` | promo video, product video, remotion, storyboard → `craft-video.md` + `shared-rules.md` |
 | `voiceover` | voiceover, text to speech, tts → `craft-voice.md` + `shared-rules.md` |
-| `platform-research` | reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research → `craft-agent-reach.md` + `shared-rules.md` |
+| `platform-research` | reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, design research → `craft-agent-reach.md` + `shared-rules.md` |
 | `app-automation` | blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app → `craft-cli.md` + `shared-rules.md` |
 | `feature-teardown` | how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → `craft-reverse.md` + `shared-rules.md` |
 

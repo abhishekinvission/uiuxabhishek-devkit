@@ -1,6 +1,6 @@
 # Using Craftforce (process index)
 
-**Use for:** building, fixing or debugging anything in any repository and stack where *how* the work runs matters: idea → design → plan → isolated workspace → task-by-task build with review → verified finish. Craftforce is the process layer; domain guidance (UI, frontend, Git, tickets) still comes from [SKILL.md](../../SKILL.md) §2.
+**Use for:** building, fixing or debugging design, frontend and supporting code in the user's project where *how* the work runs matters: idea → design → plan → isolated workspace → task-by-task build with review → verified finish. Craftforce is the process layer; domain guidance (UI, frontend, Git, tickets) still comes from [SKILL.md](../../SKILL.md) §2.
 
 ## The one rule
 Before acting on a build, fix, review or debugging request, check the table below and load the **one** playbook whose signal matches the current step. Load the next one only when its step starts. If none matches, work normally; never load the whole folder.

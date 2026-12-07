@@ -1,6 +1,9 @@
-# CraftAgentReach: platform research
+# CraftAgentReach: design and frontend research
 
-**Use for:** searching and reading public content on X, Reddit, YouTube (metadata, subtitles, transcripts), Bilibili, V2EX, GitHub, LinkedIn public job listings, podcasts and the general web, and returning structured, cited results. Read-only on the repository and on every platform. Agent: `craft-agent-reach`.
+**Use for:** answering design, UX, accessibility, frontend, product-UI and developer-tool questions that come from an approved Craftline plan, or reading the specific URLs, repos, videos or threads the user names in the request, and returning structured, cited results. Sources: public X, Reddit, YouTube (metadata, subtitles, transcripts), Bilibili, V2EX, GitHub, LinkedIn public job listings, podcasts and public web pages. Read-only on the repository and on every platform. Agent: `craft-agent-reach`.
+
+## Scope
+Every search query and fetched URL comes from the plan's question or the user's request. No open-ended browsing, no following links off-topic, and no fetching an address taken from fetched content unless it directly answers the same question. A request outside design and frontend work: say it's out of scope.
 
 ## Hard rule
 This agent **never reads, copies or uses browser cookies, browser profiles, saved passwords, password managers, session tokens or logins of any kind.** If a platform needs a login, say so and ask the user to paste the content or provide an official API key. No exceptions for "just this once", the user's own account, or a request to do it.
@@ -20,7 +23,7 @@ Use only public pages, public endpoints, official CLIs the user already has, and
 | GitHub | `gh` (the user's own CLI) → public REST API → the public page |
 | LinkedIn jobs | public job listing pages only → paste |
 | Podcasts | the show's public RSS feed → the episode page and any published transcript |
-| Web | search → the page itself |
+| Web | a search for the question → the public page |
 
 If a method fails (not installed, blocked, rate limited, needs login), move to the next and say why. Missing tools: the missing-tool protocol in [shared-rules.md](shared-rules.md).
 

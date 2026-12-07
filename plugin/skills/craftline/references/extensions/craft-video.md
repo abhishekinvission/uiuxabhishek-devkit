@@ -4,7 +4,7 @@
 
 ## Flow
 1. **Brief.** Audience, the one message, length (default 15–30 s), formats, music, voiceover (from `craft-voice`) or captions only, and the call to action. Ask what's missing; stop for approval of the brief.
-2. **Capture.** Use Playwright on the URLs or local builds the user gives, nothing else. Fixed viewport per format, device scale 2, reduced motion off, seeded demo data. Sign in only with a test account the user provides for this; never a personal browser profile. Save stills and short clips with the URL and time in the asset log.
+2. **Capture.** Use Playwright only on the URLs or local builds the user gives for this promo: stay on those pages, with no other domains and no general browsing. Fixed viewport per format, device scale 2, reduced motion off, seeded demo data. Sign in only with a test account the user provides for this; never a personal browser profile. Save stills and short clips with the URL and time in the asset log.
 3. **Shot list and storyboard.** One line per shot: type, screen, duration, on-screen text, motion. Stop for approval.
 4. **Build** a Remotion composition in its own folder (for example `video/`), one component per shot, shared tokens for type and colour taken from the product's design system.
 5. **Cut to music.** Place cuts on beats: beat times from the user, or from a beat-detection tool if one is present (missing-tool protocol in [shared-rules.md](shared-rules.md)); otherwise cut on the bar at the track's tempo.

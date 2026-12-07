@@ -59,7 +59,7 @@ Formerly UIUX Abhishek DevKit (`uiuxabhishek-devkit`) and UIUX Abhishek Design (
 | **Ticket delivery** | GitHub Issues, Jira, Linear and Azure Boards, from ticket to **draft** PR |
 | **SonarQube quality gates** | Failed-gate fixes, real tests for coverage, and coverage wiring in CI, in any stack |
 | **Craftforce process** | Brainstorm, plan, build with review and TDD, debug and finish, resumable from a plan file |
-| **Extensions** | Codebase maps, project memory, log digests, run boards, setup advice, promo videos, voiceovers, platform research, desktop apps and feature teardowns |
+| **Extensions** | Codebase maps, project memory, log digests, run boards, setup advice, promo videos, voiceovers, design and frontend research, desktop apps and feature teardowns |
 | **Agents** | 22 specialist agents in the Claude Code plugin (see [GUIDE.md](plugin/skills/craftline/GUIDE.md)) |
 
 ### How it picks what to load

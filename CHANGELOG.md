@@ -4,6 +4,20 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.4] — 2026-12-07
+
+Scope wording for the plugin directory policy review. Every agent and feature stays; the agents that can fetch pages or drive a browser now say they work only inside Craftline's scope.
+
+### Changed
+- `craft-agent-reach` is a design and frontend research agent: it answers design, UX, accessibility, frontend, product-UI and developer-tool questions from an approved Craftline plan, or reads the URLs, repos, videos or threads the user names. Every search query and fetched URL comes from that question or request; no open-ended browsing or off-topic links. All its platforms and existing rules stay. The route row adds the signal "design research".
+- `craft-reverse` studies one named UI or UX feature, for design reference only, on a URL the user gives, a local build, an app the user may examine, or captures. Playwright stays on that URL's site and feature: no other domains, no crawling.
+- `craft-video` captures only the URLs or builds the user gives for the promo being made.
+- `task-implementer` covers the Craftforce plan's project work in design, frontend and the code that supports them. Test-first and root-cause behaviour are unchanged.
+- Descriptions that read as unlimited are tied to Craftline's work: the skill description and scope line, the extensions index, `craft-cli`, `sonar-engineer`, Craftforce's entry guide, GUIDE.md, README.md and the plugin README and manifest.
+
+### Tests
+- Routing scenarios check the new research, teardown and capture limits.
+
 ## [4.0.3] — 2026-12-07 (stable release)
 
 Wording fixes for two plugin directory warnings. No routing changes; the guidance means the same.

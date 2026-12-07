@@ -1,11 +1,11 @@
 ---
 name: craftline
-description: Craftline router by uiuxAbhishek. Use for UI/UX design, accessibility, motion, native and cross-platform UI, Figma to code, frontend engineering (pages, APIs, forms, state, SEO, security, tests, review), Git on any provider, SonarQube quality gates, ticket-to-draft-PR delivery from GitHub Issues, Jira, Linear or Azure Boards, and extensions (codebase maps, project memory, context compression, run coordination, setup advice, promo videos, voiceover, platform research, desktop-app automation). Loads only what a task needs. Not for other backend-only or infrastructure tasks.
+description: Craftline router by uiuxAbhishek. Use for UI/UX design, accessibility, motion, native and cross-platform UI, Figma to code, frontend engineering (pages, APIs, forms, state, SEO, security, tests, review), Git on any provider, SonarQube quality gates, ticket-to-draft-PR delivery from GitHub Issues, Jira, Linear or Azure Boards, and extensions (codebase maps, project memory, context compression, run coordination, setup advice, promo videos, voiceover, design and frontend research, desktop-app automation for design and media assets). Loads only what a task needs. Not for other backend-only or infrastructure tasks.
 license: MIT for Craftline original work (LICENSE.md); bundled references keep their upstream MIT licenses (see NOTICE.md)
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.0.3"
+  version: "4.0.4"
 ---
 # Craftline
 
@@ -13,7 +13,7 @@ metadata:
 
 ## 1. Classify
 
-1. **Scope.** UI and frontend work, plus `git`, `tickets`, `ado`, `sonar`, `craftforce` and `extensions` for any repository and stack. Other backend-only, database or infrastructure work loads nothing. In a mixed task, Design and Engineering rows cover the UI part only: the backend part of a full-stack or `ado` task selects none of them.
+1. **Scope.** UI and frontend work, plus `git`, `tickets`, `ado`, `sonar`, `craftforce` and `extensions` that support that work in the user's project, whatever its stack. Other backend-only, database or infrastructure work loads nothing. In a mixed task, Design and Engineering rows cover the UI part only: the backend part of a full-stack or `ado` task selects none of them.
 2. **Mode** (table) caps what you may change.
 3. **Capabilities** (§2): one owns the deliverable; add others only for a distinct responsibility (§3).
 4. **Project facts** (stack, design system, conventions, tests, repo rules) beat examples.
@@ -87,7 +87,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `sonar` | sonarqube, sonarcloud, quality gate, code smell → `sonarqube.md` · +look up, analyse, analyze, set up, connect → `sonarqube-lookup-and-setup.md` |
 | `craftforce` | brainstorm, implementation plan, subagent, tdd, root cause, systematic debugging, worktree, finish branch, long-running, parallel agents, reviewer feedback, write a skill, craftforce → [index](references/craftforce/using-craftforce.md) |
 | `store-release` | app store, play store, google play, testflight → `store-release.md` |
-| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
+| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, design research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
 

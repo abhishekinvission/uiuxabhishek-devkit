@@ -42,7 +42,7 @@ In Claude Code and Cowork, the main session plans larger tasks and hands parts t
 | `test-engineer` | Writes and fixes tests, editing test files only |
 | `code-reviewer` | Read-only correctness, release-readiness and frontend security review |
 | `delivery-agent` | Git and ticket work: branches, commits, pushes, draft PRs |
-| `task-implementer` | Edits code for one plan task at a time, test first, in any stack |
+| `task-implementer` | Edits code for one Craftforce plan task at a time, test first: design, frontend and the code that supports them |
 | `spec-reviewer` | Read-only: checks each Craftforce task does exactly what its plan says |
 | `session-diagnostician` | Read-only: reads a session transcript to explain what went wrong |
 | `sonar-engineer` | Fixes SonarQube quality-gate failures and single findings: bugs, hotspots, code smells, coverage and its wiring; reads results through the `sonar` CLI |

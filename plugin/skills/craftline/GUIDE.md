@@ -21,13 +21,13 @@
 | Git | status, sync, branches, commits, PRs/MRs, conflicts, recovery, tags and releases on any host | "My branch is behind main; sync it without losing my work." |
 | Ticket delivery | GitHub Issues, Jira, Linear, Azure Boards: ticket → change → draft PR | "Dry-run GitHub issue acme/shop#88." |
 | SonarQube (any stack) | failed quality gates: bugs, hotspots, code smells, coverage and its CI wiring | "Sonar shows 0% coverage; fix the gate." |
-| Craftforce (any stack) | brainstorm → worktree → task plan with a fresh-eyes review → agent or inline build with TDD and reviews → verified finish; root-cause debugging | "Brainstorm the export feature, then plan it for subagents." |
+| Craftforce | brainstorm → worktree → task plan with a fresh-eyes review → agent or inline build with TDD and reviews → verified finish; root-cause debugging | "Brainstorm the export feature, then plan it for subagents." |
 | Codebase map | modules, routes and dependency edges; traces, change impact, onboarding tours, doc-versus-code drift | "Map the codebase: what does changing the cart store affect?" |
 | Project memory | decisions, conventions and gotchas kept in files, recalled with IDs | "What did we decide about date formats?" |
 | Context and runs | digests of large logs and diffs, terse replies, a run board for long agent runs | "Digest this CI log: why did the build fail?" |
 | Project setup | which capabilities fit, project facts, missing CLIs, agent-config safety check | "Recommend setup for this project and audit our agent config." |
 | Video and voice | code-drawn promo videos (16:9, 9:16, 1:1) and voiceovers with timing files | "Make a 20-second 9:16 promo of the billing screens." |
-| Platform research | public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts; cited, read-only, no logins | "Summarize the launch talk's YouTube transcript, with sources." |
+| Design research | public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts; cited, read-only, no logins | "Summarize the launch talk's YouTube transcript, with sources." |
 | Feature teardown | how a web feature works, with evidence, turned into an original direction | "Feature teardown: how does the date picker work on our staging site?" |
 | Desktop apps | Blender, Inkscape, GIMP, LibreOffice, ffmpeg, melt, Audacity through their CLIs, on copies; wrapper CLIs | "Convert these docs to PDF with LibreOffice." |
 
