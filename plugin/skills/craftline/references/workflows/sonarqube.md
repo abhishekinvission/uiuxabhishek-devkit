@@ -5,7 +5,7 @@
 ## 1. Detect before changing anything
 - **Product and version:** SonarQube Server (self-hosted, with a version) or SonarQube Cloud. Menus, defaults and features differ by version; when a step depends on it, check the documentation for that version.
 - **How analysis runs:** CI step (e.g. a scan action), `sonar-scanner`, or the Maven, Gradle or .NET scanner. Find `sonar-project.properties` or the build-file equivalent and the CI file.
-- **Access you have, without exposing secrets** (reading results through the API or a connector is read-only; running an analysis uploads to the server and needs the user's request): SonarQube MCP tools, then the logged-in `sonar` CLI, then `sonar-scanner` with `SONAR_TOKEN`/`SONAR_HOST_URL` already set (check presence only, e.g. `test -n "$SONAR_TOKEN"`; never print, request or type a token). Say which one you use. None: ask the user to paste the gate result, issue list or a screenshot. Lookups, file analysis and setup: [sonarqube-lookup-and-setup.md](sonarqube-lookup-and-setup.md).
+- **Access you have, without exposing secrets** (reading results through the API or a connector is read-only; running an analysis uploads to the server and needs the user's request): SonarQube MCP tools, then the logged-in `sonar` CLI, then `sonar-scanner` with a token and server URL the user has provided for this session in their own terminal (ask them to confirm; never look for, print, request in chat or type a token). Say which one you use. None: ask the user to paste the gate result, issue list or a screenshot. Lookups, file analysis and setup: [sonarqube-lookup-and-setup.md](sonarqube-lookup-and-setup.md).
 - **The gate:** which quality gate the project uses and which conditions failed. The built-in **Sonar way** gate (SonarQube Server 2026.5 docs) checks new code only: no new issues, all new security hotspots reviewed, coverage ≥ 80%, duplication ≤ 3%. Projects often use a custom gate (e.g. 95% coverage); use the real one.
 
 ## 2. Work order
@@ -69,10 +69,10 @@ SonarQube doesn't run tests or produce coverage; it imports a report your test r
 
 ## 6. Steps the user does (give them, don't do them)
 Give numbered steps for the user's product and version, and say which permission each needs:
-- **Token:** create it in the user's own SonarQube account, store it as a CI secret or environment variable (`SONAR_TOKEN`), never in the repository or the chat.
+- **Token:** create it in the user's own SonarQube account, store it as a CI secret, or provide it in their own terminal for a session, under the name the scanner's documentation gives; never in the repository or the chat.
 - **Security hotspots:** review status is set in the UI. Give a verdict per hotspot (fixed in code, or safe with a reason to paste). Recent SonarQube Server versions are phasing hotspots out in favor of vulnerabilities or security issues; follow the instance's version.
 - **Quality gate, rules, new-code definition, project settings:** changed in the UI by users with the matching permission (e.g. Administer Quality Gates). Recommend a change only with a reason; lowering a gate to pass is the user's decision, not a fix.
-- **CI:** add or order the coverage step before the scan, check out full history when the docs require it (e.g. `fetch-depth: 0` in GitHub Actions), and pass `SONAR_TOKEN`/`SONAR_HOST_URL` from secrets. Editing the pipeline file in the repository is an `implement` change; pushing it follows [git-workflow.md](git-workflow.md).
+- **CI:** add or order the coverage step before the scan, check out full history when the docs require it (e.g. `fetch-depth: 0` in GitHub Actions), and pass the token and server URL from CI secrets. Editing the pipeline file in the repository is an `implement` change; pushing it follows [git-workflow.md](git-workflow.md).
 
 ## Report
 Gate before → after per condition, findings fixed by category with counts, files changed, tests added, commands run with results, anything left for the user (§6) and what wasn't verified.

@@ -921,11 +921,24 @@ def check_directory_rules():
                 check(asset not in text, f"{name} names the bundled asset {asset}")
             for m in FETCH_EXEC.finditer(text):
                 check(False, f"{name}:{text.count(chr(10), 0, m.start()) + 1} pipes a download into an interpreter")
-            for n_, line in enumerate(text.splitlines(), 1):
-                if LOAD_WORD.search(line) and EXEC_WORD.search(line):
-                    check(False, f"{name}:{n_} puts loading and executing on one line (directory RUNTIME_FETCH_EXEC)")
+            for start, block in text_blocks(text):  # 4.0.3: a paragraph or list, not only one line, as the directory reads it
+                if LOAD_WORD.search(block) and EXEC_WORD.search(block):
+                    check(False, f"{name}:{start} puts loading and executing in one block (directory download-and-run)")
     print(f"directory rules: {texts} text files checked for front matter, {len(bundled)} bundled asset name(s) "
           "and fetch-and-execute")
+
+
+def text_blocks(text):
+    """(first line number, text) for each block of consecutive non-blank, non-heading lines."""
+    block, start = [], 1
+    for n, line in enumerate(text.splitlines() + [""], 1):
+        if line.strip() and not line.startswith("#"):
+            if not block:
+                start = n
+            block.append(line)
+        elif block:
+            yield start, "\n".join(block)
+            block = []
 
 
 PLUGIN_TEXT_MAX_KIB = 480  # plugin directory limit is 500 KiB of text; 4.0.0 targets at most 470
@@ -972,6 +985,29 @@ def check_plugin_command_like():
                 hits.append(f"{name}: command frontmatter key {COMMAND_KEYS.search(fm.group(1)).group(1)}")
     check(not hits, f"command-like text in plugin Markdown: {hits}")
     print("plugin Markdown: nothing command-like ($digit, $ARGUMENTS, !`, @ outside or dotfile, ${...} names, keys, size)")
+
+
+MACHINE_CREDENTIAL = (
+    ("a credential variable", r"\$\{?[A-Z][A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD|PAT)\b"),
+    ("a credential environment name", r"\b(?!YOUR_)[A-Z][A-Z0-9]*_[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET|PASSWORD)\b"),
+    ("a presence check on a variable", r"test\s+-n\s+[\"']?\$"),
+    ("a home-folder config path", r"~/\.config\b"), ("a keychain", r"(?i)\bkeychains?\b"),
+    ("an .env file", r"(?<![\w/])\.env\b"),
+    ("a key taken from the user's machine", r"(?i)\b(?:user's (?:own )?key|own (?:api )?key|already set in the environment|set in their own environment)\b"))
+
+
+def check_plugin_machine_credentials():
+    """4.0.3: the plugin directory warns when text may use a credential from the user's machine. Keys are provided by the
+    user for the session and shown as placeholders such as YOUR_API_KEY; agents never look for them."""
+    hits = []
+    for r, _, fs in os.walk(PLUGIN):
+        for f in fs:
+            if f.endswith((".md", ".txt", ".json")):
+                p = os.path.join(r, f)
+                for n, line in enumerate(read(p).splitlines(), 1):
+                    hits += [f"{os.path.relpath(p, PLUGIN)}:{n}: {what}" for what, rx in MACHINE_CREDENTIAL if re.search(rx, line)]
+    check(not hits, f"plugin text may use a credential from the user's machine: {hits}")
+    print("plugin text: no machine credentials (variables, env names, presence checks, config or keychain paths, .env)")
 
 
 def check_plugin_text_size():
@@ -1050,6 +1086,7 @@ def main():
     check_plugin_text_size()
     check_plugin_file_types()
     check_plugin_command_like()
+    check_plugin_machine_credentials()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()

@@ -5,7 +5,7 @@
 ## XSS sinks
 Treat any value from users, URLs, APIs or storage as untrusted when it reaches:
 - **HTML:** `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `dangerouslySetInnerHTML`, Vue `v-html`, Angular `[innerHTML]`, and any `bypassSecurityTrust*` call.
-- **Code:** `eval`, `new Function`, and string arguments to `setTimeout` or `setInterval`.
+- **Code:** anything that turns a string into code: the global string evaluator, the `Function` constructor, and string arguments to `setTimeout` or `setInterval`.
 - **URLs:** `href`, `src`, `action`, `formaction` and `location`. Treat `javascript:` and `data:` values there as code, not links.
 
 Prefer the framework's text binding, which escapes. Allow only safe URL schemes:
@@ -24,7 +24,7 @@ const safe = /^https?:\/\//i.test(profile.website) ? profile.website : undefined
 
 ## Content Security Policy
 - Aim for `script-src` with nonces or hashes plus `'strict-dynamic'`, `object-src 'none'`, `base-uri 'none'` and `frame-ancestors` set to who may embed you.
-- Leave out `'unsafe-inline'` and `'unsafe-eval'`: each reopens the hole the policy exists to close.
+- Leave out both `unsafe-` source keywords, the one for inline script and the one for string evaluation: each reopens the hole the policy exists to close.
 - Roll out with `Content-Security-Policy-Report-Only` first, fix the reports, then enforce.
 
 ## Tokens and sessions

@@ -8,7 +8,7 @@ Use only the engine's built-in preset voices. If asked for a voice based on a sp
 ## 1. Choose the engine
 **Ask which engine to use; never assume one.** Options:
 - A **local engine** the user already has. Detect it with the missing-tool protocol in [shared-rules.md](shared-rules.md).
-- A **cloud service** the user configures, with their own key already set in the environment. Check that the variable is set without printing it (for example `test -n "$VAR"`). Before the first request, tell the user the script text will be sent to that service.
+- A **cloud service** the user chooses. Ask the user to provide its API key for this session themselves (for example as `YOUR_API_KEY` in the terminal they start the engine from) and to confirm when it's ready. Never look for a key on the machine, and never print it. Before the first request, tell the user the script text will be sent to that service.
 
 ## 2. Natural, human-like delivery
 Apply all of this to every voiceover.

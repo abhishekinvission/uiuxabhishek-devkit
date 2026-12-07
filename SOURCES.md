@@ -95,7 +95,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/design/ui-performance.md  3649b2b7bd979349731bf95f17c7cee1788805c85314598a9f2eae273a7cf16f`
 - `references/design/ux-copy.md  6a5c8e548ff031af94820e35794abe5ac3d46276e6cfd833955d54bb477f0488`
 - `references/design/ux-shape.md  540ed94a68215933730de779c9701cd4d2d15bbc51807714d978b175e6dd9d3b`
-- `references/extensions/craft-agent-reach.md  5de774e3b8f29bc97ca9b31921b136212fed7abea09254382c5db2cb5abaaab7`
+- `references/extensions/craft-agent-reach.md  c50138d83880b5047d7e5635a3ee5117a56f5e507ff2e7ea0a272c6b6ff18425`
 - `references/extensions/craft-cave.md  73d1ccafd12bc93dd0873891a9cec0c739f94dac71fe17a9dd2f01b3517ab394`
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
 - `references/extensions/craft-clip.md  40393d65de67ce382f83b4acc7249ba9d7a8a5cb49b759771c0a4c04d604a5b7`
@@ -104,7 +104,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-memory.md  3aaccfa0fdc44ecbd64e2893c1692bdbdc24e8691ee2f5f3375ba3481fd7f515`
 - `references/extensions/craft-reverse.md  3bb8e1289721d52a67eb30b726aae91c01df1288ea0255cca8be8d441a5df050`
 - `references/extensions/craft-video.md  d0f16c366e7d27c0409d1dd823c8e08b6f145c2455514f3940c972025aa53db7`
-- `references/extensions/craft-voice.md  e869b0991be01c0cd7aeb4bbbdae9c248b589851dc6c162e621ecc5bb5fb7292`
+- `references/extensions/craft-voice.md  b256b5169ad5a4e68dafc3da019b5c5e740f7c36ec350136c92a6841c99659c4`
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
 - `references/extensions/shared-rules.md  52edef7c67ae07e54e10b43f0352967f6ae605f6f61a394a013a02548a330326`
@@ -119,7 +119,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/packages-and-components.md  61de77a4bb3a530cdb3bc6c2303b47586263f10f6f2c9630bd7820face798333`
 - `references/frontend/pages-and-routing.md  7ed8444d1806de55ca813cbee015abcaea873a421d4190dc9a835aecaaa2d2a5`
 - `references/frontend/review-and-release.md  df34acd103696c4e379279cc8e75b8ba6deca5fe1f837ec9082f05e0e52407f0`
-- `references/frontend/security.md  c65ade1b89fa5d2e95907f709a4233d8c0c6295081c61bbf25e1ae93060307bb`
+- `references/frontend/security.md  a6debe76c996af578b5b37a9a5bc1eea2e56264b740abae395b8a37ad0afc2ac`
 - `references/frontend/seo-and-metadata.md  472d0e3777d268f6a35b43875dbde8de88af436be33c04472e02d53ec0c1f4df`
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
 - `references/frontend/testing.md  76534a6e99a9924695361e4bce7350f2c469ad119d781d0a655300de1a0d3438`
@@ -127,10 +127,10 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/workflows/agent-plans.md  e040f58a0f3a33b689cc93424199b416ab3e55cd58531e7dd5863221a7417f75`
 - `references/workflows/azure-devops-delivery.md  d096898d6553b6e0e122f1384d48ad8cdf241494796b246a16882f5f0d3bb9ec`
 - `references/workflows/git-recovery-and-release.md  e2d9d9d51a6acb9337545bcb49c7bf02dd4f101113c753c0fd1fbc87d4482919`
-- `references/workflows/git-workflow.md  a710b1740ae796c2ca39b782aa4ce6e39f40ee1120e26aa3bee250fb306fa1f2`
+- `references/workflows/git-workflow.md  026fa3bc2b19ddb79ee51c63114405924be55879e879beba07ea6c7b678d3416`
 - `references/workflows/sonarqube-lookup-and-setup.md  422de2c9af364d94d3c4135b00897081aea3863c2db723ad809e8198ecc28925`
-- `references/workflows/sonarqube.md  4e53b34fa0d223a00be0ce9d157f43c9bf940c712d4897dd83f8f0ef3ba00b62`
-- `references/workflows/store-release.md  0b8faea9e681ecc692a82710af4bb489ce9b056b291c68b7733b37fafef88b4b`
+- `references/workflows/sonarqube.md  45915adb0d7057abc836636930e9e7817a75d07d3b8ea8d951fe933ae1cc54bc`
+- `references/workflows/store-release.md  506a1c20bd212ea8f9e7847ada6d5e525d1652888d0be5a9012ef351f27e4001`
 - `references/workflows/ticket-delivery.md  d92a641d9d83ad43e0284c555bc015b1d2929b261d4c67a6b08a4daab8b32399`
 - `templates/pr-description.md  ed01966273e1e72cdc6c76c8d93a63060fdb3fb8b1e4a0ae0bfd1ab0fa9d3b94`
 - `templates/ticket-delivery-report.md  0e60878f9b98a09d331ff5c01ee6125f3a9f2a998f2e7bd9d6fd0fbacf29493b`
@@ -138,7 +138,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 Plugin agent files (paths relative to `plugin/`):
 
 - `agents/code-reviewer.md  5fdfde0e222e1ab4d70f55fca98c95ae766937ac4ae6fb269e95d8f1b1c65b48`
-- `agents/craft-agent-reach.md  0588b70be000cb6769cc08335f65b43955086426bed1321a86e283ca9d3aa76c`
+- `agents/craft-agent-reach.md  8aab90676ca18d6eafc82b94ddc3e4f4d2da11dfbf221291f64837c304863760`
 - `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
 - `agents/craft-cli.md  7047f64b61370252217dd57bbaf6e7b04a8ee1a5d85cc10247bb86897ee9ed48`
 - `agents/craft-clip.md  6096a93d6030ad96c3d2603a36ed88ca17c4aebba1030b19c34f1c59f832acf8`
@@ -147,7 +147,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-memory.md  d9bd54be5d0cf0af1b3092c6ec8a399ce35f9cfa919e1368eec0e4d925c49602`
 - `agents/craft-reverse.md  b94bce844c02409ff76a5f25c47c2724d2d0b3358776dadfa94b9b9be96d7082`
 - `agents/craft-video.md  fe96328fd45e3739cf89cb0c126d8af63ce944a4069d68d5caff1bfb418a57c6`
-- `agents/craft-voice.md  2aab759418f283f694cc2edd2f0c9b8921339fb55921dc36293baddb417b6d54`
+- `agents/craft-voice.md  ff34f5e68d05086317f7ccff792d85017b75782431a50316800c6d4a0d94c182`
 - `agents/delivery-agent.md  e24050d71638f0f452456443c23f61a7a84ecca248d7034ba8107f585b1926c2`
 - `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
 - `agents/figma-translator.md  17ef255b3104fa7bdd0d52d07a36bbe8ba15f09808ec64c8356d48ff77f478d4`

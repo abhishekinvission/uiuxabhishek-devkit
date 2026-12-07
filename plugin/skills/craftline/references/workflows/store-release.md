@@ -14,7 +14,7 @@ Editing agents change files: `frontend-engineer` (or `task-implementer` outside 
 
 ## Signing
 - Signing keys, keystores, certificates and provisioning profiles stay with the user. They are never committed, copied into the repository or printed. Check `.gitignore` covers them, and run the [secret scan](git-workflow.md#secret-scan).
-- The agent never types or stores their passwords. When a build needs them, the user supplies them through their own keychain, CI secrets or prompt.
+- The agent never types or stores their passwords. When a build needs them, the user enters them in their own signing tool, CI secret settings or prompt; the agent never sees them.
 
 ## Build
 Build with the project's own stack and scripts, following the official documentation for it (Apple's Xcode archiving guide, Android's app bundle signing guide, Expo's build service, Flutter's deployment guides). Don't paste build or upload commands from memory; read the project's scripts and the current official docs, and report exactly what ran.

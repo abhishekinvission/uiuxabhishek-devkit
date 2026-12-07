@@ -79,7 +79,7 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 - When you ask: ticket content from GitHub Issues, Jira, Linear or Azure Boards.
 - When you ask: Figma files, through your connected Figma tools.
 - When you ask: SonarQube results, through your configured scanner, API token or connector.
-- When you ask: public pages, posts, videos' subtitles and transcripts, and job listings on the platforms and sites you name, through public pages, official CLIs or an official API key you set. Never cookies, browser profiles or logins.
+- When you ask: public pages, posts, videos' subtitles and transcripts, and job listings on the platforms and sites you name, through public pages, official CLIs or an official API key you provide for the session. Never cookies, browser profiles or logins.
 - When you ask for a video: screens of the URLs or builds you give, captured in a browser.
 - When you ask for a feature teardown: the web pages you name, opened in a fresh browser with no cookies or logins, or the screenshots, recordings and network exports you provide.
 - When you ask: project memory and codebase-map files it keeps in your repository (`docs/craftline/`).
@@ -93,7 +93,7 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 - Links or comments on tickets.
 - A SonarQube analysis run with your own configured scanner, which uploads results to your SonarQube server.
 - The content of files you ask SonarQube to analyse, sent to your own SonarQube service.
-- Text you ask to have voiced, sent to a cloud text-to-speech service you configure with your own key (you're told before the first request). A local engine sends nothing.
+- Text you ask to have voiced, sent to a cloud text-to-speech service you choose, with an API key you provide for the session (you're told before the first request). A local engine sends nothing.
 - Search queries and read requests to the public sites and official APIs you ask it to research. It never posts, comments, likes, follows or messages.
 - For a feature teardown: the page loads and feature interactions on the site you name. Screenshots and network metadata (endpoints, methods, payload shapes; no personal data) are recorded locally in `docs/craftline/reverse/`, never sent anywhere.
 - When you approve adding a tool: your package manager's request to its registry.

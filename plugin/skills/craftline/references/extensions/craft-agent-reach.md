@@ -9,12 +9,12 @@ This agent **never reads, copies or uses browser cookies, browser profiles, save
 Strictly read. **Never post, comment, like, follow or message**, vote, subscribe, apply, react or change any setting on any platform, even when asked. Offer to draft the text for the user to post themselves.
 
 ## Access methods (try in order; report which one worked)
-Use only public pages, public endpoints, official CLIs the user already has, and official APIs with a key the user set in their own environment (check it's set; never print it).
+Use only public pages, public endpoints, official CLIs the user already has, and official APIs with a key the user provides for this session (ask for it; never look for one on the machine or print it).
 | Platform | Order |
 | --- | --- |
-| YouTube | `yt-dlp` metadata and subtitles only (`--skip-download`) → YouTube Data API with the user's key → the public video page |
-| Reddit | public `.json` view of a public thread or listing → official API with the user's app credentials → the public page |
-| X | official API with the user's key → the public post page (often needs a login: then ask for a paste) |
+| YouTube | `yt-dlp` metadata and subtitles only (`--skip-download`) → YouTube Data API with a key the user provides → the public video page |
+| Reddit | public `.json` view of a public thread or listing → official API with app credentials the user provides → the public page |
+| X | official API with a key the user provides → the public post page (often needs a login: then ask for a paste) |
 | Bilibili | `yt-dlp` metadata and subtitles → the public page |
 | V2EX | public API → the public page |
 | GitHub | `gh` (the user's own CLI) → public REST API → the public page |
