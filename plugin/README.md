@@ -107,7 +107,7 @@ Privacy: [PRIVACY.md](https://github.com/abhishekinvission/uiuxabhishek-devkit/b
 
 Craftline's original work is © 2026 Abhishek Rampal under the MIT License. It bundles:
 
-- **platform-design-skills** by ehmo, under the MIT License: its iOS and Android guidelines, unmodified.
+- **platform-design-skills** by ehmo, under the MIT License: its iOS and Android guidelines, with their front matter removed for Craftline and the text unchanged.
 - **Apple Design** by Emil Kowalski, under the MIT License, unmodified.
 
 They remain the work of their authors. Craftline is an independent project, not affiliated with or endorsed by them, Apple, Google or Microsoft.

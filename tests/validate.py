@@ -752,7 +752,7 @@ def check_package():
             check(not [n for n in inner if pkg.omitted(n, never)], "upload ZIP contains a Never load file")
             check(not [n for n in inner if n.startswith("agents/")], "upload ZIP must stay skill-only (no agents/)")
             for req in ("SKILL.md", "GUIDE.md", "LICENSE.md", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
-                        "references/platform-design/ios/SOURCE_SKILL.md", "references/design/quality-floor.md", "templates/pr-description.md"):
+                        "references/platform-design/ios-guidelines.md", "references/design/quality-floor.md", "templates/pr-description.md"):
                 check(f"{SKILL_ID}/{req}" in names, f"ZIP lacks {req}")
             for n in names:
                 data, src = z.read(n), os.path.join(SKILL, n.split("/", 1)[1])
@@ -901,9 +901,8 @@ EXEC_WORD = re.compile(r"\beval\b|unsafe-eval|new Function|\bexec(?:Sync)?\s*\(|
 def check_directory_rules():
     """Plugin directory rules the CLI doesn't run: assets named from front matter or code, and fetch-and-execute."""
     bundled = {n for r, _, fs in os.walk(PLUGIN) for n in fs if re.search(ASSET_EXT + "$", n, re.I)}
-    front_ok = {os.path.join(SKILL, "SKILL.md"), os.path.join(SKILL, "references", "apple-design", "SOURCE_SKILL.md"),
-                os.path.join(SKILL, "references", "platform-design", "ios", "SOURCE_SKILL.md"),
-                os.path.join(SKILL, "references", "platform-design", "android", "SOURCE_SKILL.md")}
+    front_ok = {os.path.join(SKILL, "SKILL.md"), os.path.join(SKILL, "references", "apple-design", "SOURCE_SKILL.md")}
+    # 4.0.2: the platform guidelines' front matter was removed for the plugin directory
     texts = 0
     for r, _, fs in os.walk(PLUGIN):
         for n in fs:

@@ -6,10 +6,10 @@ Provenance record for content bundled in **Craftline** (`craftline`), formerly U
 
 | Source | Author | License | Bundled version | Bundled path |
 | --- | --- | --- | --- | --- |
-| [platform-design-skills](https://github.com/ehmo/platform-design-skills) | ehmo | MIT | commit `38dad6e1e3c7f0c430a87903b3237f52922e0f4c` (`main`, retrieved 2026-12-07) | `references/platform-design/` (2 Markdown files) |
+| [platform-design-skills](https://github.com/ehmo/platform-design-skills) | ehmo | MIT | commit `38dad6e1e3c7f0c430a87903b3237f52922e0f4c` (`main`, retrieved 2026-12-07) | `references/platform-design/` (2 Markdown files, front matter removed) |
 | [Apple Design](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | Exact commit not recorded | `references/apple-design/` (1 Markdown file) |
 
-Apple Design came from a locally installed copy; local home-directory paths are intentionally left out. platform-design-skills was fetched from GitHub at the commit above: only `skills/ios/SKILL.md`, `skills/android/SKILL.md` and `LICENSE`. Each entry-point `SKILL.md` was renamed to `SOURCE_SKILL.md` (so it isn't discovered as a separate skill); the content is unmodified. Not bundled from platform-design-skills: each platform's `AGENTS.md` (a summary of the same rules), `metadata.json` (packaging metadata) and `rules/_sections.md` (section introductions that the guidance already covers), and every other platform in that repository. Executable scripts, binaries and non-Markdown assets are never bundled.
+Apple Design came from a locally installed copy; local home-directory paths are intentionally left out. platform-design-skills was fetched from GitHub at the commit above: only `skills/ios/SKILL.md`, `skills/android/SKILL.md` and `LICENSE`. Apple Design's entry-point `SKILL.md` was renamed to `SOURCE_SKILL.md` (so it isn't discovered as a separate skill) and is unmodified. The two platform files were renamed to `ios-guidelines.md` and `android-guidelines.md` and their YAML front matter was removed on 2026-12-07 (a modification under the MIT License, recorded in NOTICE.md); the guideline text is otherwise unchanged. Not bundled from platform-design-skills: each platform's `AGENTS.md` (a summary of the same rules), `metadata.json` (packaging metadata) and `rules/_sections.md` (section introductions that the guidance already covers), and every other platform in that repository. Executable scripts, binaries and non-Markdown assets are never bundled.
 
 ## License and notice files
 
@@ -25,8 +25,8 @@ The same files are mirrored in `plugin/skills/craftline/LICENSES/` so they trave
 Paths are relative to `plugin/skills/craftline/references/`. Every file below ships in the repository, Skills CLI installs and both release ZIPs.
 
 - `apple-design/SOURCE_SKILL.md  77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7`
-- `platform-design/android/SOURCE_SKILL.md  403458e7700c7aabf5f7096151065de38619ec58648a011dc6a9c7900f7f02e3`
-- `platform-design/ios/SOURCE_SKILL.md  76260eaca00b70d0f5fda733dc83b5ae6c8e8b845abdca3ac363f8683823c53c`
+- `platform-design/android-guidelines.md  5fa3aaec64844e9a5b5919ee608356eda77084974ac5524dab656716f1eb7259`
+- `platform-design/ios-guidelines.md  5654abd1b817d9911bc418dec5e621bf80dd833d3325da5887d5af242a1b35fb`
 
 Earlier releases (up to 3.3.0) also bundled a third-party design guide under the Apache License 2.0; 4.0.0 replaced it with Craftline's own design guides (`references/design/`). Its record stays in the Git history and in `CHANGELOG.md`.
 

@@ -10,7 +10,7 @@ Created and maintained by Abhishek Rampal (uiuxAbhishek) — <https://github.com
 
 ## Third-party sources
 
-- **platform-design-skills** by ehmo — <https://github.com/ehmo/platform-design-skills> — MIT (`LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt`). Bundled directly since 4.0.0: its iOS and Android guidelines at commit `38dad6e1e3c7`, in `references/platform-design/ios/` and `references/platform-design/android/`. Markdown content is unmodified; each entry-point file was renamed from `SKILL.md` to `SOURCE_SKILL.md`.
+- **platform-design-skills** by ehmo — <https://github.com/ehmo/platform-design-skills> — MIT (`LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt`). Bundled directly since 4.0.0: its iOS and Android guidelines at commit `38dad6e1e3c7`, as `references/platform-design/ios-guidelines.md` and `references/platform-design/android-guidelines.md`. Modified for Craftline on 2026-12-07 by Abhishek Rampal: each file was renamed from `skills/<platform>/SKILL.md` and its YAML front matter (`name`, `description`, `license`, `metadata`) was removed, so the plugin directory accepts it and it isn't discovered as a separate skill. The guideline text is otherwise unchanged.
 - **Apple Design** by Emil Kowalski — <https://github.com/emilkowalski/skills> — MIT (`LICENSES/APPLE_DESIGN_MIT.txt`). Markdown content is unmodified; the entry-point file was renamed from `SKILL.md` to `SOURCE_SKILL.md`.
 
 ## Disclaimers
