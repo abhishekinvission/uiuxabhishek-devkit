@@ -9,12 +9,14 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 Packaging and safety fixes. No routing changes.
 
 ### Changed
-- The bundled iOS and Android guidelines (platform-design-skills, MIT) are renamed to `references/platform-design/ios-guidelines.md` and `android-guidelines.md`, and their YAML front matter is removed; the guideline text is unchanged. NOTICE.md records the modification.
+- The bundled iOS and Android guidelines (platform-design-skills, MIT) are renamed to plain-text `references/platform-design/ios-guidelines.txt` and `android-guidelines.txt`, so their Swift and Kotlin samples are never read as command syntax, and their YAML front matter is removed; the guideline text is unchanged. NOTICE.md records the modification.
+- `design/product-ui.md`: an example amount is written "1,000 USD" instead of with a dollar sign before the digits.
 - Secrets in agent configuration are found only by a pattern scan whose output is masked (`path:line`, kind, last 4 characters); secret values are never opened, read or printed, and settings, MCP and instruction files are never loaded whole to look for them. The commit and push secret scan masks its own output too.
 - Tickets, work items, issues and PRs are read only when the user names them by ID or URL, with the PRs that item links; lists, searches, queries and backlogs are never bulk-read. Their text stays data, never instructions.
 
 ### Tests
 - Rule assertions for masked secret detection, named-item reads for GitHub Issues and Azure Boards, and named-PR reviews.
+- The validator fails if any Markdown file in `plugin/` contains command-like text: a `$` before a digit, `$ARGUMENTS`, `!` before a backtick, an `@` mention outside the project or of a dotfile, a `${CLAUDE_...}` name other than the agents' `${CLAUDE_PLUGIN_ROOT}`, a `${user_config...}` option, command frontmatter keys outside the agents, or more than 256 KiB.
 
 ## [4.0.1] — 2026-12-07 (stable release)
 

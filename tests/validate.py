@@ -752,7 +752,7 @@ def check_package():
             check(not [n for n in inner if pkg.omitted(n, never)], "upload ZIP contains a Never load file")
             check(not [n for n in inner if n.startswith("agents/")], "upload ZIP must stay skill-only (no agents/)")
             for req in ("SKILL.md", "GUIDE.md", "LICENSE.md", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
-                        "references/platform-design/ios-guidelines.md", "references/design/quality-floor.md", "templates/pr-description.md"):
+                        "references/platform-design/ios-guidelines.txt", "references/design/quality-floor.md", "templates/pr-description.md"):
                 check(f"{SKILL_ID}/{req}" in names, f"ZIP lacks {req}")
             for n in names:
                 data, src = z.read(n), os.path.join(SKILL, n.split("/", 1)[1])
@@ -944,6 +944,36 @@ def check_plugin_file_types():
     print("plugin file types: every file is Markdown, text, JSON, YAML or an image")
 
 
+COMMAND_LIKE = (("a $ before a digit", r"\$[0-9]"), ("$ARGUMENTS", r"\$ARGUMENTS"), ("! before a backtick", r"!`"),
+                ("an @ mention outside the project or of a dotfile", r"@(?:\.|/|~)"),
+                ("a ${CLAUDE_...} name", r"\$\{CLAUDE_(?!PLUGIN_ROOT\})"), ("a ${user_config...} option", r"\$\{user_config"))
+COMMAND_KEYS = re.compile(r"^(hooks|mcpServers|permissionMode|allowed-tools|allowedTools)\s*:", re.M)
+
+
+def check_plugin_command_like():
+    """The plugin directory refuses a Markdown file that looks like a command: $1-style or $ARGUMENTS placeholders, !`...`,
+    @ mentions outside the project or of dotfiles, ${CLAUDE_...}/${user_config...} names, command frontmatter keys, or
+    more than 256 KiB. Agents may use ${CLAUDE_PLUGIN_ROOT}; third-party text with code samples ships as .txt instead."""
+    hits = []
+    for r, _, fs in os.walk(PLUGIN):
+        for f in fs:
+            if not f.endswith(".md"):
+                continue
+            p = os.path.join(r, f)
+            name, text = os.path.relpath(p, PLUGIN), read(p)
+            if len(text.encode("utf-8")) > 256 * 1024:
+                hits.append(f"{name}: over 256 KiB")
+            for n, line in enumerate(text.splitlines(), 1):
+                hits += [f"{name}:{n}: {what}" for what, rx in COMMAND_LIKE if re.search(rx, line)]
+                if "${CLAUDE_PLUGIN_ROOT}" in line and not name.startswith("agents/"):
+                    hits.append(f"{name}:{n}: ${{CLAUDE_PLUGIN_ROOT}} outside an agent")
+            fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
+            if fm and not name.startswith("agents/") and COMMAND_KEYS.search(fm.group(1)):
+                hits.append(f"{name}: command frontmatter key {COMMAND_KEYS.search(fm.group(1)).group(1)}")
+    check(not hits, f"command-like text in plugin Markdown: {hits}")
+    print("plugin Markdown: nothing command-like ($digit, $ARGUMENTS, !`, @ outside or dotfile, ${...} names, keys, size)")
+
+
 def check_plugin_text_size():
     """Plugin text size: every file in plugin/ that isn't an image or a font, in KiB (SVG counts as text)."""
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(PLUGIN) for f in fs
@@ -1019,6 +1049,7 @@ def main():
     check_local_paths()
     check_plugin_text_size()
     check_plugin_file_types()
+    check_plugin_command_like()
     check_install_docs()
     check_plugin_layout()
     check_directory_rules()

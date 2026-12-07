@@ -53,8 +53,8 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `design-system` | design tokens, extract components, document design system → `design-system.md` |
 | `design-audit` | accessibility, a11y, wcag, contrast, keyboard navigation, ui audit → `audit.md` · +native app, ios, android, swiftui, react native, expo, flutter → `audit-native.md` |
 | `critique` | ux critique, heuristic review, design feedback → `critique.md` |
-| `ios` | ios, swiftui, uikit → `ios.md`, [iOS rules](references/platform-design/ios-guidelines.md) |
-| `android` | android, jetpack compose → `android.md`, [Android rules](references/platform-design/android-guidelines.md) |
+| `ios` | ios, swiftui, uikit → `ios.md`, [iOS rules](references/platform-design/ios-guidelines.txt) |
+| `android` | android, jetpack compose → `android.md`, [Android rules](references/platform-design/android-guidelines.txt) |
 | `animate` | animation, transition, micro-interaction, hover effect, entrance → `animate.md` |
 | `fluid-motion` | gesture, drag, swipe, spring, bottom sheet, drawer, momentum, velocity, interruptible, press feedback, translucent material, reduced motion → [Apple Design](references/apple-design/SOURCE_SKILL.md) |
 
