@@ -218,7 +218,6 @@ def check_integrity():
     on_disk = {os.path.join(r, f) for d in ("references", "templates")
                for r, _, fs in os.walk(os.path.join(SKILL, d)) for f in fs}
     on_disk |= {os.path.join(AGENT_DIR, f) for f in os.listdir(AGENT_DIR)}
-    on_disk.add(os.path.join(PLUGIN, ".claude-plugin", "icon.png"))
     listed = {p for p, _ in entries}
     check(on_disk == listed, f"inventory drift: unlisted {sorted(rel(p) for p in on_disk - listed)}")
     for root_name, skill_name in (("LICENSE", "LICENSE.md"), ("NOTICE.md", "NOTICE.md")):  # 4.0.1: .md for the directory's allowed types
@@ -777,9 +776,9 @@ def check_package():
             pnames = z.namelist()
             tops = {n.split("/", 1)[0] for n in pnames}
             check(tops == {".claude-plugin", "README.md", "agents", "skills"}, f"plugin ZIP has unexpected top-level entries {tops}")
-            check({".claude-plugin/plugin.json", ".claude-plugin/icon.png"} <= set(pnames)
-                  and ".claude-plugin/marketplace.json" not in pnames,
-                  "plugin ZIP must carry plugin.json and icon.png and not marketplace.json")
+            check(".claude-plugin/plugin.json" in pnames and ".claude-plugin/marketplace.json" not in pnames
+                  and not any(n.lower().endswith(ASSET_FILE) for n in pnames),
+                  "plugin ZIP must carry plugin.json, no images or fonts and not marketplace.json")
             agents_in = sorted(n for n in pnames if n.startswith("agents/"))
             check(agents_in == sorted(f"agents/{f}" for f in os.listdir(AGENT_DIR)
                                      if f.endswith(".md")), "plugin ZIP agents differ from agents/")
@@ -800,17 +799,9 @@ def check_plugin_layout():
     ls = lambda *p: sorted(n for n in os.listdir(os.path.join(PLUGIN, *p)) if n not in (".DS_Store", "Thumbs.db"))
     check(ls() == [".claude-plugin", "README.md", "agents", "skills"],
           f"plugin/ must hold only .claude-plugin, README.md, agents and skills, found {ls()}")
-    check(ls(".claude-plugin") == ["icon.png", "plugin.json"], "plugin/.claude-plugin must hold only icon.png and plugin.json")
-    # The plugin directory reads .claude-plugin/icon.png: a complete square PNG, 512-2048 px, under 2 MB.
-    icon = os.path.join(PLUGIN, ".claude-plugin", "icon.png")
-    if check(os.path.isfile(icon), "plugin/.claude-plugin/icon.png is missing"):
-        with open(icon, "rb") as f:
-            png = f.read()
-        w, h = (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) if len(png) > 24 else (0, 0)
-        check(png[:8] == b"\x89PNG\r\n\x1a\n" and png[12:16] == b"IHDR" and png.endswith(b"IEND\xaeB`\x82"),
-              "icon.png is not a complete PNG")
-        check(w == h and 512 <= w <= 2048 and len(png) < 2 * 1024 * 1024,
-              f"icon.png must be square, 512-2048 px and under 2 MB, got {w}x{h}, {len(png)} bytes")
+    # 4.0.6: the directory refused 4.0.5 for images or fonts its automated review can't check, so the
+    # plugin ships none; the listing icon moved to docs/brand/ (repository only).
+    check(ls(".claude-plugin") == ["plugin.json"], "plugin/.claude-plugin must hold only plugin.json")
     check(ls("skills") == [SKILL_ID], "plugin/skills must hold only the one skill")
     for stale in ("skills", "agents", ".claude-plugin/plugin.json"):
         check(not os.path.exists(os.path.join(ROOT, stale)), f"{stale} must live under plugin/, not the repository root")
@@ -942,19 +933,21 @@ def text_blocks(text):
 
 
 PLUGIN_TEXT_MAX_KIB = 480  # plugin directory limit is 500 KiB of text; 4.0.0 targets at most 470
-ASSET_FILE = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".woff", ".woff2", ".ttf", ".otf", ".eot")
+ASSET_FILE = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".avif",
+              ".woff", ".woff2", ".ttf", ".otf", ".eot")
 
 
-PLUGIN_ALLOWED_TYPES = (".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
+PLUGIN_ALLOWED_TYPES = (".md", ".txt", ".json", ".yaml", ".yml")  # 4.0.6: no images or fonts
 
 
 def check_plugin_file_types():
-    """The plugin directory accepts only Markdown, text, JSON, YAML and image files from unverified publishers."""
+    """The plugin directory accepts only Markdown, text, JSON, YAML and image files from unverified publishers,
+    and refuses images or fonts its automated review can't check (4.0.6), so the plugin ships text only."""
     bad = sorted(rel_p for r, _, fs in os.walk(PLUGIN) for f in fs
                  if f not in (".DS_Store", "Thumbs.db") and not f.lower().endswith(PLUGIN_ALLOWED_TYPES)
                  for rel_p in [os.path.relpath(os.path.join(r, f), ROOT)])
     check(not bad, f"plugin files outside the allowed types: {bad}")
-    print("plugin file types: every file is Markdown, text, JSON, YAML or an image")
+    print("plugin file types: every file is Markdown, text, JSON or YAML; no images or fonts")
 
 
 COMMAND_LIKE = (("a $ before a digit", r"\$[0-9]"), ("$ARGUMENTS", r"\$ARGUMENTS"), ("! before a backtick", r"!`"),

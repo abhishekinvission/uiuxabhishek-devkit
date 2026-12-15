@@ -159,7 +159,3 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/test-engineer.md  737eed6ef374d570c287eaa0be296e35f4df4fc8a8be5d23756a9890c65f53d1`
 - `agents/ui-designer.md  703b49184769f1e243a0f523a435eb08762db46476c0efdd9650289acbabb0c5`
 - `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`
-
-Plugin icon (path relative to `plugin/`; the Craftline logo, a 1254×1254 PNG supplied by the maintainer on 2026-11-24; no third-party source):
-
-- `.claude-plugin/icon.png  c30e3abde88d746f043a79948a758223f6b1501dfad742368e2b5d8c0811f764`

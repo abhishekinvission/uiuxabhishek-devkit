@@ -7,8 +7,7 @@ Notes for maintainers and contributors: how the repository is laid out and how t
 ```text
 plugin/                          # The Claude Code plugin; the only thing marketplaces install
 ├── .claude-plugin/
-│   ├── plugin.json              # Plugin manifest (name, version, directory listing fields)
-│   └── icon.png                 # Directory listing icon
+│   └── plugin.json              # Plugin manifest (name, version, directory listing fields)
 ├── README.md                    # Plugin directory listing
 ├── agents/                      # 22 specialist agents (plugin only)
 └── skills/craftline/
@@ -28,6 +27,7 @@ plugin/                          # The Claude Code plugin; the only thing market
 .claude-plugin/marketplace.json  # Marketplace "uiuxabhishek"; its one plugin's source is ./plugin
 .claude/settings.json            # Project settings for working on this repository
 docs/craftforce/                 # Plans and specs for past and current work
+docs/brand/                      # Craftline logo (not shipped: the plugin carries no images or fonts)
 tools/                           # ZIP builder (Chat upload and plugin) and the optional updater (not installed)
 tests/                           # Validation, routing, Git, updater and migration tests (not installed)
 README.md                        # Overview and quick install

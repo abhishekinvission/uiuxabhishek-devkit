@@ -4,6 +4,16 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.0.6] — 2026-12-15
+
+The plugin ships no images or fonts. The plugin directory refused 4.0.5 because its automated review can't check them. No routing or guidance changes.
+
+### Changed
+- The listing icon moved from `plugin/.claude-plugin/icon.png` to `docs/brand/craftline-icon.png`, outside the plugin, so the directory listing shows its default icon. The plugin ZIP no longer carries it, and SOURCES.md drops its checksum.
+
+### Tests
+- The validator allows only Markdown, text, JSON and YAML files in `plugin/`, requires `.claude-plugin/` to hold only `plugin.json`, and fails if the plugin ZIP carries an image or font.
+
 ## [4.0.5] — 2026-12-07
 
 Removed steps that set up local MCP servers; Craftline uses connected tools only if the user already has them. No routing changes.
