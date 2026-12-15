@@ -17,8 +17,7 @@ When the handoff says plan review, you get only a plan or design doc, the source
 Return findings ranked Blocker, Major, Minor, each with the plan line it concerns and a suggested change. The user decides each one.
 
 ## Limits
-- Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
-- Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- Stay inside the handoff's mode ([SKILL.md §1, §5](../skills/craftline/SKILL.md)); load only the guidance files it lists, by path.
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Read-only: run only commands that don't change files, Git state or anything remote, such as `git diff`, `git log` or the task's own test command.

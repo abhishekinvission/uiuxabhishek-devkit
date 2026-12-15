@@ -137,25 +137,25 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 
 Plugin agent files (paths relative to `plugin/`):
 
-- `agents/code-reviewer.md  5fdfde0e222e1ab4d70f55fca98c95ae766937ac4ae6fb269e95d8f1b1c65b48`
-- `agents/craft-agent-reach.md  cfba72663d68942ff9e79ea9f87ed9afb9b8c3c2a6e998c162fcb0a3b364be4e`
-- `agents/craft-cave.md  5df2e7bd4c84619fa83b713ed9ef5630c48c3264c44f4a535ce86bcc2453901f`
-- `agents/craft-cli.md  ac5d21952337bdf4ee9d72f6823679bb010aec30bd2efd4fff0811acd103f97c`
-- `agents/craft-clip.md  6096a93d6030ad96c3d2603a36ed88ca17c4aebba1030b19c34f1c59f832acf8`
-- `agents/craft-code-setup.md  dcfcb9521eb4a3cea6ee642c9601fe1c1549c1a676255a87fb6c63497b795833`
-- `agents/craft-graph.md  0c79ff3fa0fe360b5b616b2c310a657d53eb79b92d8471a3311a3028bb9333d6`
-- `agents/craft-memory.md  d9bd54be5d0cf0af1b3092c6ec8a399ce35f9cfa919e1368eec0e4d925c49602`
-- `agents/craft-reverse.md  dff18fe0f261be0209ef3c9e32ceb2ea63dfe6e28a16b2399f7082cc3ed75dc6`
-- `agents/craft-video.md  bd16fa5526530b833459bf5baf4911172a44d17b0d956ac0fac0ab70dda116be`
-- `agents/craft-voice.md  ff34f5e68d05086317f7ccff792d85017b75782431a50316800c6d4a0d94c182`
-- `agents/delivery-agent.md  5908893f05437b864c9a907c853983e1e052c8aade101ca4392b7247d4179132`
-- `agents/design-auditor.md  4ec7b486c55fa8174c3c645666f25c3f6b4dc21d2ac8904dd6e2dcef9534fa2a`
-- `agents/figma-translator.md  2510bfb425220f07d763a57777e99153b22a0171313ffc1778ff144a34dd874e`
-- `agents/frontend-engineer.md  4edb07f7c6e18bbe8d96f649be854af64ff99ce41cbf7c1a01dd0ad889be4acf`
-- `agents/session-diagnostician.md  c4fd254e4be02ec87c03489fe455473a5801ff1973ab94720ad1d0ff9597ee00`
-- `agents/sonar-engineer.md  19b7b02875bef9181da60254573b1de00ef49835931c0565db87f8c218952866`
-- `agents/spec-reviewer.md  9cec9b5416d847d14fbfcc38b5a0110322b83bb6521e78928119b9753c0350ef`
-- `agents/task-implementer.md  1caaaa0b8c6dcadbc6219ddb7fb3d748cc1d1aa0626b6ac841253542de891990`
-- `agents/test-engineer.md  737eed6ef374d570c287eaa0be296e35f4df4fc8a8be5d23756a9890c65f53d1`
-- `agents/ui-designer.md  703b49184769f1e243a0f523a435eb08762db46476c0efdd9650289acbabb0c5`
-- `agents/ux-designer.md  1c6faa99bfaecdce5203941d370589b693a7532df3446eeca2342629eca2f9e1`
+- `agents/code-reviewer.md  20bb1684336d9790233fd673c3eea4e105ee864db42550732d772775a69a7fc5`
+- `agents/craft-agent-reach.md  02b5841daf803b82c42b23c490b9a65d650f4ddf5f847b3e02899d8ea5e2b3fd`
+- `agents/craft-cave.md  12e92abb108661b92c133e1871b58c3ea15f4a8bac40279cc08244b98874563d`
+- `agents/craft-cli.md  240d76ec9dceb1b96629b579438c800b0327be233f48cb890248654fe57d55ff`
+- `agents/craft-clip.md  d71154bb378f1fbc5679f4aa5ac81c76a04d082435556a47ec309e24535a228e`
+- `agents/craft-code-setup.md  6232dc163c3c63cc39a5f3666c986f15efaa3805ac4edf02bd8c2ccb6efafd9d`
+- `agents/craft-graph.md  e6ec9e1dd81d88434f9d5ee14288c152eeb04dbf2d1c2ac4d035298058964b41`
+- `agents/craft-memory.md  6d7348febcff785a078ea9b874042eed7347876ff2de08ac44007bdcc5901be3`
+- `agents/craft-reverse.md  208ecd2222a329bb8727d71b8f1d38b7e3834bef24519e8b8772e394f3ba5d33`
+- `agents/craft-video.md  688d5919e6fa6b2d18fd84dcc4869a3b219acaced7dc23f7abea07e4cf940ebf`
+- `agents/craft-voice.md  864e3ea14b91caee51b2d1aa6db8f4fa2ddf0c7b9198f42a4df2d8721876eb56`
+- `agents/delivery-agent.md  54c62c7ba363ad4b3b23a4591c78858fb2e0a5edec98b62de51a6ad390c338d5`
+- `agents/design-auditor.md  82c6073e6d62366f33189f4807ba309b5782dacf4a380c642d519efff24a31e1`
+- `agents/figma-translator.md  d6b128f424c71c7c4a176cd04e435ad3292536b374034154c380e15a0a056cff`
+- `agents/frontend-engineer.md  8d83c8de7a503c32acf6ebcf0ce6705438d3aa30005c1a779c877258146056c6`
+- `agents/session-diagnostician.md  d4f1bd21139509db6ad4d891506e9bc48fbc3f4322c45e3a7aed1d99234416c7`
+- `agents/sonar-engineer.md  2eba5969f6f5d1fbe7165ac801624ce843631e4e8b72826ac2830e6d8ecb1119`
+- `agents/spec-reviewer.md  fa93d4dd526a65927cc47d02388c9942acdf47630372f55d5a4e1454ae1538b9`
+- `agents/task-implementer.md  4e9a4c3db34259ce29701ebbbca2774005cbfbf65021e8b258011f3b5e5a27ec`
+- `agents/test-engineer.md  1126e26c18d0cf8bf72cbda8be076befa24d3c9bd6796446908d9b64fb9390e7`
+- `agents/ui-designer.md  ef142d52ea80c4ce3563b78b71e0b4ddadcf46f9195fb0d55adc00e7df8a1da3`
+- `agents/ux-designer.md  2c481fd8436621814a5d08a2be5d6f223fcc38a251016aac65b267a96de2c45d`

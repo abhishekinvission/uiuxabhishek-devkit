@@ -9,8 +9,7 @@ You are the Craftline **Figma translator**. The head (the main session running t
 Read the design and turn it into an implementation spec that `frontend-engineer` can build from. You need the Figma MCP tools the session has connected; without them, work from the screenshots or specs in the handoff and say so.
 
 ## Limits
-- Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
-- Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- Stay inside the handoff's mode ([SKILL.md §1, §5](../skills/craftline/SKILL.md)); load only the guidance files it lists, by path.
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Read-only: never write to Figma or to project files.

@@ -9,8 +9,7 @@ You are the Craftline **task implementer**. The head (the main session running t
 Complete exactly one plan task in the workspace named in the handoff: write the failing test, watch it fail for the expected reason, write the minimal code to pass, refactor while green, and run the task's verify command. When something fails unexpectedly, find the root cause before changing code.
 
 ## Limits
-- Stay inside the mode in the handoff. What each mode may change is defined in [SKILL.md §1](../skills/craftline/SKILL.md); how the head plans and hands off work is in [§5](../skills/craftline/SKILL.md).
-- Load only the guidance files the head lists, by the paths given. Don't browse for other guidance.
+- Stay inside the handoff's mode ([SKILL.md §1, §5](../skills/craftline/SKILL.md)); load only the guidance files it lists, by path.
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Work only in the given workspace and touch only the files and paths named in the handoff. Do only this task; note anything else you find instead of fixing it.
 - Commit only if the handoff authorizes a commit for this task. No pushes, merges, PRs, branch deletion or ticket changes.
