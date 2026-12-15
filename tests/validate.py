@@ -316,6 +316,7 @@ def is_never(path, never):  # kept so a future Never load list can be re-enabled
 
 
 AGENT_PLANS = "references/workflows/agent-plans.md"
+MODEL_ROUTING = "references/craftforce/model-routing.md"  # 4.1.0: the head picks each dispatch's model; loaded from §5 with agent plans
 SUB_ROUTERS = ("references/craftforce/using-craftforce.md",)  # Craftforce process index (SKILL.md §2)
 EXT_INDEX = "references/extensions/using-extensions.md"  # extension capabilities and their agents (3.2.0)
 EXT_GATE = "extensions"  # the SKILL.md row that opens EXT_INDEX; it routes, it owns no deliverable
@@ -335,7 +336,8 @@ def check_coverage(caps, never):
     expected.discard("references/design/quality-floor.md")  # loaded by the shared UI-edit rule
     skill_text = read(os.path.join(SKILL, "SKILL.md"))
     check(f"]({AGENT_PLANS})" in skill_text.split("## 5.")[-1], f"SKILL.md §5 must link {AGENT_PLANS}")
-    routed = routed | {AGENT_PLANS}  # loaded from §5 when the head plans agents
+    check(f"]({MODEL_ROUTING})" in skill_text.split("## 5.")[-1], f"SKILL.md §5 must link {MODEL_ROUTING}")
+    routed = routed | {AGENT_PLANS, MODEL_ROUTING}  # loaded from §5 when the head plans agents
     for index in SUB_ROUTERS:  # a routed index whose own table routes, one step at a time, to its playbooks
         if index in routed:
             folder = os.path.dirname(index)
@@ -490,6 +492,7 @@ def check_scenarios(modes, caps, never, craft_floor, groups, text, roster):
         if "net" in sc and net != sc["net"]:
             errs.append(f"network {net} != {sc['net']}")
         planned = plan_agents(selected, mode, roster, groups, caps)
+        dispatch = [AGENT_PLANS, MODEL_ROUTING] if planned != "inline" else []  # §5 files the head reads to dispatch
         if planned != sc.get("agent"):
             errs.append(f"agent {planned} != {sc.get('agent')}")
         if selected != set(sc["caps"]):
@@ -499,14 +502,15 @@ def check_scenarios(modes, caps, never, craft_floor, groups, text, roster):
         if outcome not in sc.get("outcome", ["route"]):
             errs.append(f"outcome {outcome}")
         errs += [f"missing {f}" for f in sc["must"] if f not in files]
-        errs += [f"loaded forbidden {f}" for f in sc["forbid"] if f in files]
+        errs += [f"loaded forbidden {f}" for f in sc["forbid"] if f in files + dispatch]
+        errs += [f"missing dispatch file {f}" for f in sc.get("dispatch", []) if f not in dispatch]
         # rules: phrases that must appear in SKILL.md or a loaded file, so refusals and gates are tested, not just loads
-        loaded = text + "".join(read(os.path.join(SKILL, f)) for f in files if os.path.isfile(os.path.join(SKILL, f)))
+        loaded = text + "".join(read(os.path.join(SKILL, f)) for f in files + dispatch if os.path.isfile(os.path.join(SKILL, f)))
         errs += [f'missing rule "{r}"' for r in sc.get("rules", []) if r not in loaded]
         errs += [f"loaded never-load {f}" for f in files if is_never(f, never)]
         if "ado" not in sc["caps"]:
             errs += [f"loaded ADO file {f}" for f in files if f in ado_files]
-        new = skill_tokens + tokens(files + ([AGENT_PLANS] if planned != "inline" else []))
+        new = skill_tokens + tokens(files + dispatch)
         before = baseline_tokens(len(old), files, selected, entry_chars) if old else 0
         total_new += new
         total_old += before
@@ -525,7 +529,7 @@ def check_scenarios(modes, caps, never, craft_floor, groups, text, roster):
 # ------------------------------------------------------------------- agents
 AGENT_KEYS = {"name", "description", "tools", "disallowedTools", "model", "color", "maxTurns", "skills",
               "memory", "background", "effort", "isolation"}  # documented for plugin agents (code.claude.com/docs/en/sub-agents)
-HAIKU_AGENTS = {"craft-cave", "craft-memory", "craft-agent-reach"}  # light, mechanical work; every other agent omits `model`
+HAIKU_AGENTS = {"craft-cave", "craft-memory", "craft-agent-reach", "craft-concise"}  # light, mechanical work; every other agent omits `model`
 WRITE_TOOLS = {"Edit", "Write", "NotebookEdit", "MultiEdit"}
 AGENT_BODY_MAX_LINES = 45
 

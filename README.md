@@ -6,7 +6,7 @@
 
 Created and maintained by **Abhishek Rampal ([uiuxAbhishek](https://github.com/abhishekinvission))**.
 
-Craftline is one installable skill, `craftline`, that gives coding agents senior-level judgment for UI/UX design, frontend engineering, Git and ticket delivery, plus extensions for work around the code. It works with Claude Code (as a plugin with 22 specialist agents), Codex, Gemini CLI, GitHub Copilot and Antigravity. It loads only the guidance each task needs.
+Craftline is one installable skill, `craftline`, that gives coding agents senior-level judgment for UI/UX design, frontend engineering, Git and ticket delivery, plus extensions for work around the code. It works with Claude Code (as a plugin with 23 specialist agents), Codex, Gemini CLI, GitHub Copilot and Antigravity. It loads only the guidance each task needs.
 
 ## Install Craftline
 
@@ -60,7 +60,7 @@ Formerly UIUX Abhishek DevKit (`uiuxabhishek-devkit`) and UIUX Abhishek Design (
 | **SonarQube quality gates** | Failed-gate fixes, real tests for coverage, and coverage wiring in CI, in any stack |
 | **Craftforce process** | Brainstorm, plan, build with review and TDD, debug and finish, resumable from a plan file |
 | **Extensions** | Codebase maps, project memory, log digests, run boards, setup advice, promo videos, voiceovers, design and frontend research, desktop apps and feature teardowns |
-| **Agents** | 22 specialist agents in the Claude Code plugin (see [GUIDE.md](plugin/skills/craftline/GUIDE.md)) |
+| **Agents** | 23 specialist agents in the Claude Code plugin (see [GUIDE.md](plugin/skills/craftline/GUIDE.md)) |
 
 ### How it picks what to load
 

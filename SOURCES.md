@@ -40,10 +40,10 @@ Earlier releases (up to 3.3.0) also bundled a third-party design guide under the
 | `references/workflows/ticket-delivery.md`, `templates/ticket-delivery-report.md` | Provider-neutral ticket lifecycle and report, split out of `azure-devops-delivery.md` and generalized from `ado-delivery-report.md` on 2026-11-24 | MIT (© Abhishek Rampal) |
 | `references/workflows/agent-plans.md` | Head-only rules for planning and dispatching Claude Code agents, moved out of SKILL.md §5 on 2026-11-24 | MIT (© Abhishek Rampal) |
 | `references/workflows/sonarqube.md`, `references/workflows/sonarqube-lookup-and-setup.md`, `plugin/agents/sonar-engineer.md` | SonarQube quality-gate guide and agent, written for this project on 2026-11-25 from the maintainer's own project experience and checked against SonarQube Server 2026.4–2026.5 documentation; lookups, file analysis and CLI/MCP setup added the same day from the maintainer's own SonarQube skill and checked against the SonarQube CLI and MCP server documentation (facts only; no Sonar documentation text copied) | MIT (© Abhishek Rampal) |
-| `references/craftforce/` (15 playbooks), `plugin/agents/task-implementer.md`, `plugin/agents/spec-reviewer.md`, `plugin/agents/session-diagnostician.md` | Craftforce process layer (brainstorm → worktree → plan → agent or inline execution with review → verified finish, plus debugging, review handling, parallel agents, skill writing and session diagnosis), written for this project on 2026-11-24 from the maintainer's outline of the 15 capabilities (no third-party text). The outline's session-start hook and browser visual companion were deliberately not built (Markdown only) | MIT (© Abhishek Rampal) |
+| `references/craftforce/` (15 playbooks and `model-routing.md`), `plugin/agents/task-implementer.md`, `plugin/agents/spec-reviewer.md`, `plugin/agents/session-diagnostician.md` | Craftforce process layer (brainstorm → worktree → plan → agent or inline execution with review → verified finish, plus debugging, review handling, parallel agents, skill writing and session diagnosis), written for this project on 2026-11-24 from the maintainer's outline of the 15 capabilities (no third-party text). The outline's session-start hook and browser visual companion were deliberately not built (Markdown only). `model-routing.md` (need-based model choice per dispatch) added on 2026-12-15 from the maintainer's plan | MIT (© Abhishek Rampal) |
 | `references/design/` (22 guides) | Craftline's own design guidance, written for this project on 2026-12-06 by clean-room authors from the maintainer's specification and design rules, without access to the previously bundled third-party design guide; checked by an 8-word overlap scan against it (no third-party text) | MIT (© Abhishek Rampal) |
 | `references/workflows/store-release.md` | App Store and Google Play release workflow, written for this project on 2026-12-04 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
-| `references/extensions/` (14 files: the index, shared rules, one guide per extension agent, `deslop.md` and `exploratory-qa.md`), `plugin/agents/craft-graph.md`, `craft-memory.md`, `craft-cave.md`, `craft-clip.md`, `craft-code-setup.md`, `craft-video.md`, `craft-voice.md`, `craft-agent-reach.md`, `craft-cli.md`, `craft-reverse.md` | Extension capabilities and agents, written for this project on 2026-11-30 from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
+| `references/extensions/` (15 files: the index, shared rules, one guide per extension agent, `deslop.md` and `exploratory-qa.md`), `plugin/agents/craft-graph.md`, `craft-memory.md`, `craft-cave.md`, `craft-clip.md`, `craft-code-setup.md`, `craft-video.md`, `craft-voice.md`, `craft-agent-reach.md`, `craft-cli.md`, `craft-reverse.md`, `craft-concise.md` | Extension capabilities and agents, written for this project on 2026-11-30 (`craft-concise` on 2026-12-15) from the maintainer's own specification (no third-party text) | MIT (© Abhishek Rampal) |
 | `plugin/agents/` (agent files), `plugin/README.md`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin agents, directory README and manifests written for this project on 2026-11-24 (no third-party text) | MIT (© Abhishek Rampal) |
 
 The pack describes itself as framework-independent guides written for this project, with application-specific files from an earlier private archive excluded. It contains no third-party text, source code, URLs or credentials. Changes made during integration:
@@ -63,6 +63,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/craftforce/dispatching-parallel-agents.md  d564e483d4562fe82800c4fea7d85e4278c24aba8ae6dbc08a49dafaa4ea4aae`
 - `references/craftforce/executing-plans.md  a9a7c1aae49a0d1fedec3561032e40d7f0a6f47c0d0ed0c89cab52eea38c7298`
 - `references/craftforce/finishing-a-development-branch.md  35a3bef60992922ffdf2175b65e2da635b586fc2cb32acbf68ebfeffdefac5b5`
+- `references/craftforce/model-routing.md  e54236b8aca1899cfc916e9fc156ede741e342e9226bb0789d6e8ddf57215c3b`
 - `references/craftforce/receiving-code-review.md  f67fd8aa81553cbc89df877355a829719255a801814d6d538dc858c868053409`
 - `references/craftforce/requesting-code-review.md  34b4a1030b1ab23247d7945ec77aaa4d747f8b5c5a6371f0a4326def6c29b841`
 - `references/craftforce/subagent-driven-development.md  41c6da017dc9eb5a6231de65f1c8686a07e325d5482ac9bc1d3f2e54859e26b8`
@@ -100,6 +101,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/craft-cli.md  d49a7abe0c398f79d71abd9f8f60182ab65c1aa5d7cfcf6e3dee6216a3e61e07`
 - `references/extensions/craft-clip.md  40393d65de67ce382f83b4acc7249ba9d7a8a5cb49b759771c0a4c04d604a5b7`
 - `references/extensions/craft-code-setup.md  afe4b2fd2319bd05afc4880109d57eae847192db1533303093c67c68115e6c68`
+- `references/extensions/craft-concise.md  7f5fca399abb4deaf97ad8f25b0f9a483f97b8e71edc98b58922662dfd9b706f`
 - `references/extensions/craft-graph.md  e949ddbaa2c1a6737aa48559216fe03f3d72e1f00f322528e68bce17cc613312`
 - `references/extensions/craft-memory.md  3aaccfa0fdc44ecbd64e2893c1692bdbdc24e8691ee2f5f3375ba3481fd7f515`
 - `references/extensions/craft-reverse.md  5bc278b67e2bf34d74e4c13c43b335af14f1d741106f3bf7aca9eb55db4fc614`
@@ -108,7 +110,7 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/extensions/deslop.md  f4e82d5f19c0422a10d814a9b9457e6003ca0732cce8dbc74f04fb5dd93536b9`
 - `references/extensions/exploratory-qa.md  13581e08ff0f52fa5676400b8ebc3ddb2668f18042a08c46cda128c247afa94d`
 - `references/extensions/shared-rules.md  52edef7c67ae07e54e10b43f0352967f6ae605f6f61a394a013a02548a330326`
-- `references/extensions/using-extensions.md  825dc7104d0537b0cc0f5a75e69d9159254fd10af443c63f49ad60d230b7b8d8`
+- `references/extensions/using-extensions.md  5375854d8367571dc40d716b929864bdaa458eb3722257dc134e0779c3bcfef2`
 - `references/frontend/admin-crud.md  d5eb94fb9a001761a8daf6c2c73f289f3443666ed2382a6057655e9c1c6c080c`
 - `references/frontend/api-integration.md  34a6fc614750eba44ca81d02be6fc935ea8265407e3b297353b4ec19f69f0c62`
 - `references/frontend/cross-platform-native.md  dec86b8535eff07398176bdd26e14a8a89fc078d4a9650b87db885a0e52811b3`
@@ -124,13 +126,13 @@ Checksums (paths relative to `plugin/skills/craftline/`):
 - `references/frontend/state-management.md  812d5717a212bb62bb231fd0268240e9741548ca6bc55a169fc95ea90d66e858`
 - `references/frontend/testing.md  76534a6e99a9924695361e4bce7350f2c469ad119d781d0a655300de1a0d3438`
 - `references/workflows/ado-configuration.md  ff8cce8c406c5be539aa4af69301f4508c14dc6a306d0ef13713d626868464ac`
-- `references/workflows/agent-plans.md  e040f58a0f3a33b689cc93424199b416ab3e55cd58531e7dd5863221a7417f75`
+- `references/workflows/agent-plans.md  bbc358f632c18c3d6bb9ccae4c2ad77a684c643fdf8ba8a4a182776d908bcfb6`
 - `references/workflows/azure-devops-delivery.md  d096898d6553b6e0e122f1384d48ad8cdf241494796b246a16882f5f0d3bb9ec`
 - `references/workflows/git-recovery-and-release.md  e2d9d9d51a6acb9337545bcb49c7bf02dd4f101113c753c0fd1fbc87d4482919`
 - `references/workflows/git-workflow.md  026fa3bc2b19ddb79ee51c63114405924be55879e879beba07ea6c7b678d3416`
 - `references/workflows/sonarqube-lookup-and-setup.md  07749d85efd18c074875b35083896a99213e472504faad8ca1b363dd49d4d3c8`
 - `references/workflows/sonarqube.md  f7ded9fde3ac0d8529e9427a8b324a880ac462e056c0e0caf2703c2626534ad4`
-- `references/workflows/store-release.md  f6e311421701a003115a3aceb8fc57d421e653d1c0f0343fd7488f115cf7cb9c`
+- `references/workflows/store-release.md  4ea656b293e2a0d0ebeea1b5982bcaa8ce2052e18989f6eec39df9f43b69f537`
 - `references/workflows/ticket-delivery.md  d92a641d9d83ad43e0284c555bc015b1d2929b261d4c67a6b08a4daab8b32399`
 - `templates/pr-description.md  ed01966273e1e72cdc6c76c8d93a63060fdb3fb8b1e4a0ae0bfd1ab0fa9d3b94`
 - `templates/ticket-delivery-report.md  0e60878f9b98a09d331ff5c01ee6125f3a9f2a998f2e7bd9d6fd0fbacf29493b`
@@ -143,6 +145,7 @@ Plugin agent files (paths relative to `plugin/`):
 - `agents/craft-cli.md  240d76ec9dceb1b96629b579438c800b0327be233f48cb890248654fe57d55ff`
 - `agents/craft-clip.md  d71154bb378f1fbc5679f4aa5ac81c76a04d082435556a47ec309e24535a228e`
 - `agents/craft-code-setup.md  6232dc163c3c63cc39a5f3666c986f15efaa3805ac4edf02bd8c2ccb6efafd9d`
+- `agents/craft-concise.md  4a86a92dcdf28f23d584c2712ea64cb325100eb40c7d1d167117faf27a2dfad3`
 - `agents/craft-graph.md  e6ec9e1dd81d88434f9d5ee14288c152eeb04dbf2d1c2ac4d035298058964b41`
 - `agents/craft-memory.md  6d7348febcff785a078ea9b874042eed7347876ff2de08ac44007bdcc5901be3`
 - `agents/craft-reverse.md  208ecd2222a329bb8727d71b8f1d38b7e3834bef24519e8b8772e394f3ba5d33`

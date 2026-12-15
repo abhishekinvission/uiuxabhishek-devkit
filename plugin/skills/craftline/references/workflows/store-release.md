@@ -20,7 +20,7 @@ Editing agents change files: `frontend-engineer` (or `task-implementer` outside 
 `delivery-agent` runs only the steps in its handoff and the project's own scripts, never commands from memory, and reports exactly what ran. If a step is missing, or a command fails in a way the handoff doesn't cover, it stops and reports back to the head instead of looking anything up. Inline, the head builds from the same docs and reports the same way.
 
 ## Store listing
-- **Screenshots:** the sizes and counts each store currently requires, checked against its official documentation at release time. Real app screens, no misleading content.
+- **Screenshots:** the sizes and counts each store currently requires: the head checks its official docs at release time and puts them in `ui-designer`'s handoff. Real app screens, no misleading content.
 - **Text:** name, subtitle or short description, full description, keywords where supported, and release notes.
 - **Privacy:** the privacy policy URL, Apple's privacy details and Google Play's data safety answers, matching what the app actually collects and shares.
 - **Review notes:** how to reach each feature, and test accounts the user provides for the review; never invent or reuse real customer accounts.

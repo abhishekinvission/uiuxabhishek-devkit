@@ -9,7 +9,7 @@ plugin/                          # The Claude Code plugin; the only thing market
 ├── .claude-plugin/
 │   └── plugin.json              # Plugin manifest (name, version, directory listing fields)
 ├── README.md                    # Plugin directory listing
-├── agents/                      # 22 specialist agents (plugin only)
+├── agents/                      # 23 specialist agents (plugin only)
 └── skills/craftline/
     ├── SKILL.md                 # Single entry point: intent, mode and capability router
     ├── GUIDE.md                 # User-facing capability and usage guide

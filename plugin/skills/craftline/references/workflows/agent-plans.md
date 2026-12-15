@@ -6,7 +6,7 @@
 Before starting any agent, show a short plan: each agent's job, the order, what runs in parallel, and which writes need authorization. Ask any open question in the same message, then **end your turn**. Dispatch only after the user approves the plan in a later message. Authorizations in the original request (to commit, push or open a PR) cover those writes; they don't approve the plan.
 
 ## Order
-- Read-only agents (`design-auditor`, `code-reviewer`, `figma-translator`, `craft-cave`, `craft-code-setup`, `craft-agent-reach`, and `delivery-agent` doing reads) may run in parallel.
+- Read-only agents (`design-auditor`, `code-reviewer`, `figma-translator`, `craft-cave`, `craft-code-setup`, `craft-agent-reach`, `craft-concise`, and `delivery-agent` doing reads) may run in parallel.
 - Editing agents run one at a time, in plan order, except independent tasks on disjoint files that each run in their own Git worktree ([dispatching-parallel-agents.md](../craftforce/dispatching-parallel-agents.md)). `delivery-agent` writes last, after every edit and review.
 - In `audit` and `plan`, extension capabilities whose agent edits (such as a drift report or a memory recall) run inline in the head from their guide.
 - In `audit` and `plan`, only read-only work runs: design capabilities go to `design-auditor`, engineering ones to `code-reviewer`, and `git`, `tickets` and `ado` reads to `delivery-agent` with no writes.

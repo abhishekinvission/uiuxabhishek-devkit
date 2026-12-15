@@ -30,7 +30,7 @@ On earlier versions, add the marketplace first:
 
 ## Agents
 
-In Claude Code and Cowork, the main session plans larger tasks and hands parts to 22 specialist agents:
+In Claude Code and Cowork, the main session plans larger tasks and hands parts to 23 specialist agents:
 
 | Agent | Role |
 | --- | --- |
@@ -56,6 +56,7 @@ In Claude Code and Cowork, the main session plans larger tasks and hands parts t
 | `craft-agent-reach` | Read-only research on public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs and podcasts; no logins or cookies |
 | `craft-cli` | Drives desktop and creative apps you name through their official CLIs, on copies |
 | `craft-reverse` | Studies how one web feature works (structure, tokens, states, motion, flow, requests) and writes an original direction; never copies code, assets or copy; writes only `docs/craftline/reverse/` |
+| `craft-concise` | Read-only: tightens drafts it is given (handoffs, reports, PR text), keeping every essential |
 
 For long Craftforce plans, each task gets a fresh agent and two reviews (`spec-reviewer`, then `code-reviewer`), and progress is ticked in a plan file in your project, so the work picks up where it stopped after compaction or in a new session.
 

@@ -24,7 +24,7 @@
 | Craftforce | brainstorm → worktree → task plan with a fresh-eyes review → agent or inline build with TDD and reviews → verified finish; root-cause debugging | "Brainstorm the export feature, then plan it for subagents." |
 | Codebase map | modules, routes and dependency edges; traces, change impact, onboarding tours, doc-versus-code drift | "Map the codebase: what does changing the cart store affect?" |
 | Project memory | decisions, conventions and gotchas kept in files, recalled with IDs | "What did we decide about date formats?" |
-| Context and runs | digests of large logs and diffs, terse replies, a run board for long agent runs | "Digest this CI log: why did the build fail?" |
+| Context and runs | digests of large logs and diffs, terse replies, tighter drafts, a run board for long agent runs | "Digest this CI log: why did the build fail?" |
 | Project setup | which capabilities fit, project facts, missing CLIs, agent-config safety check | "Recommend setup for this project and audit our agent config." |
 | Video and voice | code-drawn promo videos (16:9, 9:16, 1:1) and voiceovers with timing files | "Make a 20-second 9:16 promo of the billing screens." |
 | Design research | public X, Reddit, YouTube, Bilibili, V2EX, GitHub, LinkedIn jobs, podcasts; cited, read-only, no logins | "Summarize the launch talk's YouTube transcript, with sources." |
@@ -50,7 +50,7 @@ It never merges, deploys, force-pushes, deletes or moves branches and tags, rewr
 
 ## Agents (Claude Code)
 
-With the Claude Code plugin, the main session can hand parts of a larger task to `ui-designer`, `ux-designer`, `design-auditor`, `figma-translator`, `frontend-engineer`, `test-engineer`, `code-reviewer`, `delivery-agent`, `task-implementer`, `sonar-engineer`, `spec-reviewer` and `session-diagnostician`, plus ten extension agents: `craft-graph`, `craft-memory`, `craft-cave`, `craft-clip`, `craft-code-setup`, `craft-video`, `craft-voice`, `craft-agent-reach`, `craft-cli` and `craft-reverse`. Small tasks stay direct. Long plans run one fresh agent per task, tracked in a plan file so work resumes after compaction. Bigger ones get a plan first (who does what, in what order, which writes need your authorization), and nothing starts until you approve it. Read-only checks may run in parallel; delivery always runs last. Other tools run the same plan one step at a time.
+With the Claude Code plugin, the main session can hand work to `ui-designer`, `ux-designer`, `design-auditor`, `figma-translator`, `frontend-engineer`, `test-engineer`, `code-reviewer`, `delivery-agent`, `task-implementer`, `sonar-engineer`, `spec-reviewer` and `session-diagnostician`, plus eleven extension agents: `craft-graph`, `craft-memory`, `craft-cave`, `craft-clip`, `craft-code-setup`, `craft-video`, `craft-voice`, `craft-agent-reach`, `craft-cli`, `craft-reverse` and `craft-concise`. Each runs on a model fit for its task, or the one you name. Small tasks stay direct. Long plans run one fresh agent per task, tracked in a plan file that survives compaction. Bigger ones get a plan first (who does what, in what order, which writes need your authorization); nothing starts until you approve it. Read-only checks may run in parallel; delivery always runs last. Other tools run the same plan one step at a time.
 
 ## Good to know
 
@@ -58,5 +58,5 @@ With the Claude Code plugin, the main session can hand parts of a larger task to
 - Before every commit and push it runs a local secret scan; App Store and Google Play releases are prepared for you to submit.
 - Design work follows ten built-in rules (spacing, contrast, touch targets, states), checked at 375 and 1280 px when possible.
 - Missing tools: it says why each is needed, gives the exact command for your OS, and changes nothing until you say yes.
-- Updates for every install type (plugin, Skills CLI, Claude Chat, update notifications): INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
+- Updates for every install type: INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
 - Credits and licenses: [NOTICE.md](NOTICE.md).

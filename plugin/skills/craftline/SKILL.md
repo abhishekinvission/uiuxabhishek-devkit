@@ -5,7 +5,7 @@ license: MIT for Craftline original work (LICENSE.md); bundled references keep t
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.0.6"
+  version: "4.1.0"
 ---
 # Craftline
 
@@ -87,7 +87,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `sonar` | sonarqube, sonarcloud, quality gate, code smell → `sonarqube.md` · +look up, analyse, analyze, set up, connect → `sonarqube-lookup-and-setup.md` |
 | `craftforce` | brainstorm, implementation plan, subagent, tdd, root cause, systematic debugging, worktree, finish branch, long-running, parallel agents, reviewer feedback, write a skill, craftforce → [index](references/craftforce/using-craftforce.md) |
 | `store-release` | app store, play store, google play, testflight → `store-release.md` |
-| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build → [index](references/extensions/using-extensions.md) |
+| `extensions` | craftline extensions, codebase map, dependency graph, trace the call path, what does changing, codebase tour, explain this file, drift report, project memory, what did we decide, remember this decision, be terse, terse replies, digest the log, compress this output, compress the memory file, update the run board, coordinate the run, runaway loop, recommend setup, agent config, mcp config, promo video, product video, remotion, storyboard, voiceover, text to speech, tts, reddit, youtube transcript, youtube subtitles, bilibili, v2ex, x posts, linkedin jobs, podcast, platform research, blender, inkscape, gimp, libreoffice, kdenlive, melt, audacity, ffmpeg, wrapper cli, desktop app, how does this feature work on, feature teardown, reverse engineer this feature, study this competitor feature, how did they build, tighten this draft, tighten this prompt, tighten this report → [index](references/extensions/using-extensions.md) |
 
 `git` covers repository operations, not code that mentions Git. `ado` and `tickets` load it themselves: when either is selected, don't select `git` separately. Azure Boards → `ado` (wins over `tickets`); GitHub Issues, Jira, Linear → `tickets`; no tracker named → ask. A bare ticket ID or URL is a dry run. `sonar` owns its tests: don't also select `testing`. Both add capabilities per phase, never change ticket state unless asked, and never infer organization, project, repository or base branch.
 
@@ -109,7 +109,7 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 
 ## 5. Agents (Claude Code)
 
-The main session is the **head**; agents never start agents. Small or single-capability tasks run inline. Capabilities owned by two or more agents below, or a large task: follow [agent-plans.md](references/workflows/agent-plans.md): show the plan, then stop until the user approves it.
+The main session is the **head**; agents never start agents. Small or single-capability tasks run inline. Capabilities owned by two or more agents below, or a large task: follow [agent-plans.md](references/workflows/agent-plans.md): show the plan, then stop until the user approves it. Models: [model-routing.md](references/craftforce/model-routing.md).
 
 - `ui-designer` (edits): design-new, product-ui, layout, typography, color, refine, design-system, responsive, animate, fluid-motion, ios, android
 - `ux-designer` (edits): ux-shape, ux-copy, onboarding, harden

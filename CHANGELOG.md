@@ -4,6 +4,23 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.1.0] — 2026-12-15
+
+Need-based model routing: the head picks Haiku, Sonnet or Opus per task, and the user's choice always wins. A 23rd agent, CraftConcise, tightens Craftline's own drafts. Routing between the existing agents is unchanged.
+
+### Added
+- `references/craftforce/model-routing.md`, linked from SKILL.md §5. Per dispatch: `haiku` for reading, summaries, lookups, simple checks and mechanical edits; `sonnet` for normal implementation, tests, routine reviews, UX copy and delivery; `opus` (or the session's model when it is already Opus) for design direction, plans and plan reviews, hard debugging, large refactors, security and final release reviews; inherit when in doubt. A model the user names wins, and the head never picks one above the session's model without the user's say. A failed or low-confidence `haiku` or `sonnet` run is re-dispatched one tier up, once. Each agent's model is shown in the plan and recorded in the plan ledger and run board. Tested in Claude Code: a model named in the dispatch replaces an agent's `model: haiku` line for that run. Without a per-dispatch option, agents inherit the session's model.
+- `craft-concise` (CraftConcise): a read-only Haiku agent, its guide `references/extensions/craft-concise.md` and the `concise-text` extension row (tighten this draft, tighten this prompt, tighten this report). It shortens handoffs, plan entries, run reports, commit, PR and ticket text and release notes the head gives it, keeping every requirement, number, path, command and warning, and never edits files. Written in Craftline's own words.
+
+### Changed
+- Each agent's two handoff lines ("Stay inside the mode…" and "Load only the guidance files…") are merged into one with the same meaning, 3.7 KiB smaller in all.
+- `workflows/store-release.md`: the head checks each store's current screenshot sizes and counts in its official docs and puts them in `ui-designer`'s handoff.
+- `agent-plans.md` lists `craft-concise` among the read-only agents that may run in parallel. README, INSTALL, CONTRIBUTING, GUIDE.md, the plugin README, manifest and marketplace say 23 agents; INSTALL's agent-models note describes the per-task choice.
+
+### Tests
+- The validator requires SKILL.md §5 to link `model-routing.md`, reads it with `agent-plans.md` for every scenario that dispatches agents (rules, `forbid` and token counts), and expects `model: haiku` on `craft-concise`.
+- Ten new routing scenarios: light, normal and hard tasks find the `haiku`, `sonnet` and `opus` rules; a user-named model wins; a failed run escalates once; an inline task doesn't load model routing; CraftConcise tightens a handoff and a report, and doesn't route for an ordinary question or "be terse". 150 scenarios pass at +27.7% context (budget +30%); plugin text is 469.97 KiB.
+
 ## [4.0.6] — 2026-12-15
 
 The plugin ships no images or fonts. The plugin directory refused 4.0.5 because its automated review can't check them. No routing or guidance changes.
