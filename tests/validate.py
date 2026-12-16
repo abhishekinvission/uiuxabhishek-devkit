@@ -35,7 +35,7 @@ PLUGIN = os.path.join(ROOT, "plugin")  # the Claude Code plugin; marketplace.jso
 SKILL_ID = "craftline"
 SKILL = os.path.join(PLUGIN, "skills", SKILL_ID)
 AGENT_DIR = os.path.join(PLUGIN, "agents")
-THIRD_PARTY = ("references/platform-design/", "references/apple-design/")
+THIRD_PARTY = ("references/apple-design/",)  # 4.1.1: platform-design was removed
 BASELINE_COMMIT = "036b394"  # last commit before the router rewrite
 FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 REPO = "abhishekinvission/uiuxabhishek-devkit"
@@ -46,8 +46,7 @@ RENAMED_ID_COMMIT = "3a2eedc"  # v2.1.1, the last release that shipped it
 FORMER_NAMES = (OLD_ID, RENAMED_ID, "UIUX Abhishek Design", "UIUX Abhishek DevKit")
 # Where former names may appear anywhere: history, tests and the updater's migration code. In other
 # docs they may appear only in migration/history sections or on a line that says "formerly".
-FORMER_ALLOWED = ("CHANGELOG.md", "tests/", "tools/updater/", "plugin/skills/craftline/references/platform-design/",
-                  "plugin/skills/craftline/references/apple-design/")
+FORMER_ALLOWED = ("CHANGELOG.md", "tests/", "tools/updater/", "plugin/skills/craftline/references/apple-design/")
 # Exact strings that contain a former ID but aren't one: the repository slug, which keeps its name,
 # and the updater's folder and scheduler names, kept so existing schedules are found.
 NOT_FORMER = (f"abhishekinvission/{RENAMED_ID}", f".{RENAMED_ID}", f"{RENAMED_ID}-update")
@@ -328,7 +327,7 @@ def check_coverage(caps, never):
     routed = {f for segs in caps.values() for s in segs for f in s["files"]}
     expected = set()
     for d in ("references/frontend", "references/workflows", "references/craftforce", "templates",
-              "references/design", "references/extensions", "references/platform-design"):  # 4.0.0: Craftline's own design guides replace the third-party guide
+              "references/design", "references/extensions"):  # 4.0.0: Craftline's own design guides replace the third-party guide; 4.1.1: platform-design removed
         for r, _, fs in os.walk(os.path.join(SKILL, d)):
             expected |= {rel(os.path.join(r, f)) for f in fs if f.endswith(".md")}
     expected.add("references/apple-design/SOURCE_SKILL.md")
@@ -754,8 +753,8 @@ def check_package():
             inner = [n.split("/", 1)[1] for n in names]
             check(not [n for n in inner if pkg.omitted(n, never)], "upload ZIP contains a Never load file")
             check(not [n for n in inner if n.startswith("agents/")], "upload ZIP must stay skill-only (no agents/)")
-            for req in ("SKILL.md", "GUIDE.md", "LICENSE.md", "NOTICE.md", "LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt",
-                        "references/platform-design/ios-guidelines.txt", "references/design/quality-floor.md", "templates/pr-description.md"):
+            for req in ("SKILL.md", "GUIDE.md", "LICENSE.md", "NOTICE.md", "LICENSES/APPLE_DESIGN_MIT.txt",
+                        "references/design/ios.md", "references/design/quality-floor.md", "templates/pr-description.md"):
                 check(f"{SKILL_ID}/{req}" in names, f"ZIP lacks {req}")
             for n in names:
                 data, src = z.read(n), os.path.join(SKILL, n.split("/", 1)[1])
@@ -897,7 +896,6 @@ def check_directory_rules():
     """Plugin directory rules the CLI doesn't run: assets named from front matter or code, and fetch-and-execute."""
     bundled = {n for r, _, fs in os.walk(PLUGIN) for n in fs if re.search(ASSET_EXT + "$", n, re.I)}
     front_ok = {os.path.join(SKILL, "SKILL.md"), os.path.join(SKILL, "references", "apple-design", "SOURCE_SKILL.md")}
-    # 4.0.2: the platform guidelines' front matter was removed for the plugin directory
     texts = 0
     for r, _, fs in os.walk(PLUGIN):
         for n in fs:
@@ -936,7 +934,7 @@ def text_blocks(text):
             block = []
 
 
-PLUGIN_TEXT_MAX_KIB = 480  # plugin directory limit is 500 KiB of text; 4.0.0 targets at most 470
+PLUGIN_TEXT_MAX_KIB = 411  # 4.1.1: 395.4 KiB plus about 15; the directory refused 4.1.0 (470.0 KiB) as too much text to scan, so don't let it grow back
 ASSET_FILE = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".avif",
               ".woff", ".woff2", ".ttf", ".otf", ".eot")
 

@@ -5,7 +5,7 @@
 **With the plugin:** once the transcript path is confirmed, dispatch the read-only `session-diagnostician` with it, the workspace and the symptom, so the transcript stays out of the head's context; otherwise follow the steps below yourself.
 
 ## Gather evidence
-1. **Ask for the session** if it isn't obvious: which project and roughly when. Claude Code usually keeps session transcripts as JSONL files under `~/.claude/projects/` in a folder named after the project path; if they aren't there, ask the user for the path or an export. Never search the user's home directory broadly.
+1. **Ask for the session** if it isn't obvious: which project and roughly when. Claude Code usually keeps session transcripts as JSONL files in the user's Claude Code session folder, in a subfolder named after the project path; if they aren't there, ask the user for the path or an export. Never search the user's home directory broadly.
 2. **Read only what's needed:** the user's request, which reference files were read, agent dispatches and their returns, tool errors, compaction or resume points, and the final claims.
 3. **Cross-check disk state:** the plan ledger, `git log`, `git status` in the workspace.
 

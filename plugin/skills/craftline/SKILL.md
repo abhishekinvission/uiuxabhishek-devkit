@@ -5,7 +5,7 @@ license: MIT for Craftline original work (LICENSE.md); bundled references keep t
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
   repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.1.0"
+  version: "4.1.1"
 ---
 # Craftline
 
@@ -53,8 +53,8 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `design-system` | design tokens, extract components, document design system → `design-system.md` |
 | `design-audit` | accessibility, a11y, wcag, contrast, keyboard navigation, ui audit → `audit.md` · +native app, ios, android, swiftui, react native, expo, flutter → `audit-native.md` |
 | `critique` | ux critique, heuristic review, design feedback → `critique.md` |
-| `ios` | ios, swiftui, uikit → `ios.md`, [iOS rules](references/platform-design/ios-guidelines.txt) |
-| `android` | android, jetpack compose → `android.md`, [Android rules](references/platform-design/android-guidelines.txt) |
+| `ios` | ios, swiftui, uikit → `ios.md` |
+| `android` | android, jetpack compose → `android.md` |
 | `animate` | animation, transition, micro-interaction, hover effect, entrance → `animate.md` |
 | `fluid-motion` | gesture, drag, swipe, spring, bottom sheet, drawer, momentum, velocity, interruptible, press feedback, translucent material, reduced motion → [Apple Design](references/apple-design/SOURCE_SKILL.md) |
 
@@ -123,4 +123,4 @@ The main session is the **head**; agents never start agents. Small or single-cap
 - `sonar-engineer` (edits): sonar
 - Extension agents: the roster in the [extensions index](references/extensions/using-extensions.md).
 
-Credits: [NOTICE.md](NOTICE.md) (platform-design-skills © ehmo, MIT; Apple Design © Emil Kowalski, MIT).
+Credits: [NOTICE.md](NOTICE.md) (Apple Design © Emil Kowalski, MIT).

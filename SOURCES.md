@@ -2,20 +2,18 @@
 
 Provenance record for content bundled in **Craftline** (`craftline`), formerly UIUX Abhishek DevKit and UIUX Abhishek Design. Third-party files remain the work of their authors under the licenses shown; original project content is listed separately at the end. See [NOTICE.md](NOTICE.md).
 
-## Upstream sources
+## Upstream source
 
 | Source | Author | License | Bundled version | Bundled path |
 | --- | --- | --- | --- | --- |
-| [platform-design-skills](https://github.com/ehmo/platform-design-skills) | ehmo | MIT | commit `38dad6e1e3c7f0c430a87903b3237f52922e0f4c` (`main`, retrieved 2026-12-07) | `references/platform-design/` (2 Markdown texts saved as `.txt`, front matter removed) |
 | [Apple Design](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | Exact commit not recorded | `references/apple-design/` (1 Markdown file) |
 
-Apple Design came from a locally installed copy; local home-directory paths are intentionally left out. platform-design-skills was fetched from GitHub at the commit above: only `skills/ios/SKILL.md`, `skills/android/SKILL.md` and `LICENSE`. Apple Design's entry-point `SKILL.md` was renamed to `SOURCE_SKILL.md` (so it isn't discovered as a separate skill) and is unmodified. The two platform files were renamed to plain-text `ios-guidelines.txt` and `android-guidelines.txt` (so their code samples are never read as command syntax) and their YAML front matter was removed on 2026-12-07 (a modification under the MIT License, recorded in NOTICE.md); the guideline text is otherwise unchanged. Not bundled from platform-design-skills: each platform's `AGENTS.md` (a summary of the same rules), `metadata.json` (packaging metadata) and `rules/_sections.md` (section introductions that the guidance already covers), and every other platform in that repository. Executable scripts, binaries and non-Markdown assets are never bundled.
+Apple Design came from a locally installed copy; local home-directory paths are intentionally left out. Its entry-point `SKILL.md` was renamed to `SOURCE_SKILL.md` (so it isn't discovered as a separate skill) and is unmodified. Executable scripts, binaries and non-Markdown assets are never bundled.
 
 ## License and notice files
 
 | File | Source | Retrieved |
 | --- | --- | --- |
-| `LICENSES/PLATFORM_DESIGN_SKILLS_MIT.txt` | platform-design-skills `LICENSE` (identical at commit `38dad6e1e3c7`; its copyright line names no holder, verbatim from upstream) | 2026-11-03; rechecked 2026-12-07 |
 | `LICENSES/APPLE_DESIGN_MIT.txt` | emilkowalski/skills license | Initial import |
 
 The same files are mirrored in `plugin/skills/craftline/LICENSES/` so they travel with installed copies.
@@ -25,10 +23,8 @@ The same files are mirrored in `plugin/skills/craftline/LICENSES/` so they trave
 Paths are relative to `plugin/skills/craftline/references/`. Every file below ships in the repository, Skills CLI installs and both release ZIPs.
 
 - `apple-design/SOURCE_SKILL.md  77bb63b7043bb93aca2ff4ab040c249484eef35682bb6ff7163433c31d30adc7`
-- `platform-design/android-guidelines.txt  5fa3aaec64844e9a5b5919ee608356eda77084974ac5524dab656716f1eb7259`
-- `platform-design/ios-guidelines.txt  5654abd1b817d9911bc418dec5e621bf80dd833d3325da5887d5af242a1b35fb`
 
-Earlier releases (up to 3.3.0) also bundled a third-party design guide under the Apache License 2.0; 4.0.0 replaced it with Craftline's own design guides (`references/design/`). Its record stays in the Git history and in `CHANGELOG.md`.
+Releases 4.0.0 to 4.1.0 also bundled the iOS and Android guidelines of platform-design-skills (ehmo, MIT, commit `38dad6e1e3c7`); 4.1.1 removed them to reduce the plugin's text, and the `ios` and `android` routes load Craftline's own `design/ios.md` and `design/android.md`. Earlier releases (up to 3.3.0) also bundled a third-party design guide under the Apache License 2.0; 4.0.0 replaced it with Craftline's own design guides (`references/design/`). The records of both stay in the Git history and in `CHANGELOG.md`.
 
 ## Original project content
 
@@ -59,7 +55,7 @@ The pack describes itself as framework-independent guides written for this proje
 Checksums (paths relative to `plugin/skills/craftline/`):
 
 - `references/craftforce/brainstorming.md  43de965e43d01b45273d48a5fd293f614d95703c98fc0dfae9dcbb52ef2d141c`
-- `references/craftforce/diagnosing-craftforce.md  798841e33aba2e7a66373bbc249835a92e9eef368017adeaf60a5a263dc3d30a`
+- `references/craftforce/diagnosing-craftforce.md  fa7ba9eaa12346305cc8ead5160587830bbf9461c58d7ec7a6c1e97181918a1b`
 - `references/craftforce/dispatching-parallel-agents.md  d564e483d4562fe82800c4fea7d85e4278c24aba8ae6dbc08a49dafaa4ea4aae`
 - `references/craftforce/executing-plans.md  a9a7c1aae49a0d1fedec3561032e40d7f0a6f47c0d0ed0c89cab52eea38c7298`
 - `references/craftforce/finishing-a-development-branch.md  35a3bef60992922ffdf2175b65e2da635b586fc2cb32acbf68ebfeffdefac5b5`

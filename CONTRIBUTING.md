@@ -18,7 +18,6 @@ plugin/                          # The Claude Code plugin; the only thing market
     ├── templates/               # PR description and ticket delivery report templates
     └── references/              # Guidance, loaded only when relevant
         ├── design/              # Design guides: new work, refinement, audits, platforms (original)
-        ├── platform-design/     # iOS and Android guidelines (third-party)
         ├── apple-design/        # Interaction and motion (third-party)
         ├── frontend/            # Frontend engineering guides (original)
         ├── craftforce/          # Process playbooks: plan, build, review, debug, finish (original)

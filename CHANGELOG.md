@@ -4,6 +4,20 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.1.1] — 2026-12-16
+
+Less plugin text, after the plugin directory could not scan all of 4.1.0 ("too much text to check"). No route is removed and no agent changes.
+
+### Removed
+- The bundled iOS and Android guidelines of platform-design-skills by ehmo (MIT): `references/platform-design/` (72.5 KiB) and its licence copy in both `LICENSES/` folders. The `ios` and `android` routes stay and now load only Craftline's own `design/ios.md` and `design/android.md`. NOTICE.md (both copies), SOURCES.md, README, the plugin README, CONTRIBUTING.md and CLAUDE.md no longer list it; SOURCES.md keeps a note that 4.0.0 to 4.1.0 bundled it, with the commit.
+
+### Changed
+- `craftforce/diagnosing-craftforce.md` names the session folder in words instead of a home-folder path. The rule is the same.
+- Plugin text is about 75 KiB smaller (470.0 to 395.4 KiB). The validator's size cap drops from 480 KiB to 411 KiB, so the text can't grow back unnoticed.
+
+### Tests
+- The validator no longer expects the removed files; the ZIP check now requires the Apple Design licence and `design/ios.md` instead. Six routing scenarios that named the removed files now name Craftline's own iOS and Android guides: every case that must not load them is kept, and the two `must` entries for the removed files are gone with them.
+
 ## [4.1.0] — 2026-12-15
 
 Need-based model routing: the head picks Haiku, Sonnet or Opus per task, and the user's choice always wins. A 23rd agent, CraftConcise, tightens Craftline's own drafts. Routing between the existing agents is unchanged.
