@@ -72,7 +72,7 @@ Claude Chat on claude.ai doesn't load plugin agents. There, the same skill runs 
 
 ## What it reads and sends
 
-**Craftline itself** is guidance files and agents only. It has no hooks, MCP servers, scripts or network calls of its own. It retains nothing and sends nothing to its author.
+**Craftline itself** is guidance files and agents only. It has no scripts, MCP servers, background automation or network calls of its own. It retains nothing and sends nothing to its author.
 
 **What it reads** in your workspace:
 

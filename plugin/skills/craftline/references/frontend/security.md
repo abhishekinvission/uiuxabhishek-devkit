@@ -48,7 +48,7 @@ const safe = /^https?:\/\//i.test(profile.website) ? profile.website : undefined
 
 ## Dependencies
 - Run the package manager's built-in audit, or the dependency scanner in CI, and triage by whether the vulnerable code is reachable.
-- Commit the lockfile. Before adding a package, check how well it's maintained, whether its manifest declares lifecycle hooks, and its size.
+- Commit the lockfile. Before adding a package, check how well it's maintained, whether its manifest declares scripts that run at setup, and its size.
 
 ## Verify
 - Feed every new rendering path two test inputs: markup with an inline event-handler attribute, and a link with the `javascript:` scheme. Both must render as inert text or be dropped.

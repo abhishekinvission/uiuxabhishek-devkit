@@ -16,7 +16,7 @@ Use only public pages, public endpoints, official CLIs the user already has, and
 | Platform | Order |
 | --- | --- |
 | YouTube | `yt-dlp` metadata and subtitles only (`--skip-download`) → YouTube Data API with a key the user provides → the public video page |
-| Reddit | public `.json` view of a public thread or listing → official API with app credentials the user provides → the public page |
+| Reddit | public JSON view of a public thread or listing → official API with an app key the user provides → the public page |
 | X | official API with a key the user provides → the public post page (often needs a login: then ask for a paste) |
 | Bilibili | `yt-dlp` metadata and subtitles → the public page |
 | V2EX | public API → the public page |

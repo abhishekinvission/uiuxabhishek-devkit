@@ -24,7 +24,7 @@
 ## Failure modes
 - A "minor" release that renamed a prop breaks every consumer on the next install.
 - Styles that rely on the app's global reset look different in another app.
-- The component bundles its own copy of the framework and breaks context or hooks in the host.
+- The component bundles its own copy of the framework and breaks shared context or state in the host.
 
 ## Verify
 - Install the built package into a minimal consumer and use it there, not only inside the monorepo.

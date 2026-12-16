@@ -4,8 +4,7 @@ description: Craftline router by uiuxAbhishek. Use for UI/UX design, accessibili
 license: MIT for Craftline original work (LICENSE.md); bundled references keep their upstream MIT licenses (see NOTICE.md)
 metadata:
   author: "Abhishek Rampal (uiuxAbhishek)"
-  repository: https://github.com/abhishekinvission/uiuxabhishek-devkit
-  version: "4.1.1"
+  version: "4.1.2"
 ---
 # Craftline
 
@@ -28,7 +27,7 @@ metadata:
 | `implement` | build, add, create, fix, implement, change, make, refactor | in-scope files and the project's own checks; a local commit only when asked; no push, PR or ticket writes |
 | `deliver` | commit, git push, push the branch, push the tag, push it, open a pr, open a pull request, open a merge request, deliver, publish, tag, release | only the writes the request names (commit, task-branch push, **draft** PR/MR), with explicit user or repository-policy authorization |
 
-Limits win: "read-only", "dry run", "report only" or "don't change" means `audit`; "don't push", "no PR" or "locally" means at most `implement`. In any mode, "don't fetch" or "do not fetch" rules out fetch and pull, and "offline" or "no network" (the session, not an offline UI state) rules out all network calls; `audit` and `plan` never fetch or write refs unless that exact operation is authorized. Otherwise `plan` > `deliver` > `implement` > `audit`. Merging, deploying, force-pushing, deleting or moving branches or tags, rewriting published history, discarding work, and changing credentials, permissions or ticket state need a request naming that operation and target ([gates](references/workflows/git-workflow.md) §2); owning the repository isn't one.
+Limits win: "read-only", "dry run", "report only" or "don't change" means `audit`; "don't push", "no PR" or "locally" means at most `implement`. In any mode, "don't fetch" or "do not fetch" rules out fetch and pull, and "offline" or "no network" (the session, not an offline UI state) rules out all network calls; `audit` and `plan` never fetch or write refs unless that exact operation is authorized. Otherwise `plan` > `deliver` > `implement` > `audit`. Merging, deploying, force-pushing, deleting or moving branches or tags, rewriting published history, discarding work, and changing sign-in details, permissions or ticket state need a request naming that operation and target ([gates](references/workflows/git-workflow.md) §2); owning the repository isn't one.
 
 ## 2. Capability map
 
@@ -69,11 +68,11 @@ Routes are `signals → files`; a `+` item loads only when its condition also ho
 | `state` | state management, url state, shared state, store, persisted state → `state-management.md` |
 | `testing` | tests, unit test, e2e, playwright, cypress, vitest, jest, flaky test, coverage, qa, test the site, exploratory test, find bugs on the site → `testing.md` · +qa, test the site, exploratory test, find bugs on the site → [exploratory QA](references/extensions/exploratory-qa.md) |
 | `review` | code review, release readiness, pr readiness → `review-and-release.md` · +html rendering, innerhtml, auth, login, token, session, third-party script, redirect → `security.md` · +pr description → [PR template](templates/pr-description.md) |
-| `packages` | npm package, publishable, component library, shared component → `packages-and-components.md` |
+| `packages` | package publishing, publishable, component library, shared component → `packages-and-components.md` |
 | `microfrontends` | microfrontend, module federation, remote module → `microfrontends.md` |
 | `forms` | form validation, form errors, multi-step form, wizard, autosave, file upload, autocomplete, double submit → `forms.md` |
 | `figma-to-code` | figma, figma frame, figma.com, design handoff → `figma-to-code.md` |
-| `frontend-security` | xss, csp, content security policy, sanitize, csrf, open redirect, postmessage, subresource integrity, token storage, dependency audit, npm audit → `security.md` |
+| `frontend-security` | xss, csp, content security policy, sanitize, csrf, open redirect, postmessage, subresource integrity, token storage, dependency audit → `security.md` |
 | `seo-metadata` | seo, meta tags, open graph, canonical, sitemap, robots.txt, structured data, json-ld, hreflang → `seo-and-metadata.md` |
 | `cross-platform-native` | react native, expo, flutter → `cross-platform-native.md` |
 

@@ -24,7 +24,7 @@
   <!-- Good -->
   <label for="email">Email</label>
   <input id="email" type="email" autocomplete="email" aria-invalid="true" aria-describedby="email-err">
-  <p id="email-err">Enter an email like name@example.com</p>
+  <p id="email-err">Enter an email in the form name@domain</p>
   ```
 - On a failed submit with several errors, show an error summary at the top with links to each field and move focus to it. With one error, focus that field.
 - Messages say what to do ("Enter a date after today"), not only what went wrong ("Invalid date").

@@ -30,7 +30,7 @@
 <title>App</title>
 <!-- Good: rendered per page on the server -->
 <title>Wireless Headphones X2 · Acme</title>
-<link rel="canonical" href="https://acme.example/products/x2">
+<link rel="canonical" href="{site-origin}/products/x2">
 ```
 
 ## Performance
@@ -41,6 +41,6 @@ Core Web Vitals (LCP, INP, CLS) affect search and users alike. Diagnose and fix 
 - `hreflang` links are reciprocal across every language version and include `x-default`. Each language page's canonical points to itself, not to another language.
 
 ## Verify
-- The raw HTML from `curl` or "view source" contains the title, description, canonical, robots and Open Graph tags for each route type.
+- The raw HTML from a plain request or "view source" contains the title, description, canonical, robots and Open Graph tags for each route type.
 - Social preview debuggers render the right card; structured data validates; the sitemap parses and lists only 200, indexable, canonical URLs.
 - Gated and draft pages carry `noindex` or require auth; hreflang pairs resolve both ways.

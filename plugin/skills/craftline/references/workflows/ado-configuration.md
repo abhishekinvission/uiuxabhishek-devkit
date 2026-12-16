@@ -10,7 +10,7 @@ A **configuration contract**, not defaults. Resolve each value from the reposito
 | Base branch | Repository policy, else the default branch, confirmed before any write |
 | Branch naming | Repository conventions; include the work-item ID when they require it |
 | Gates | The repository's scripts and CI; never an invented command |
-| Credentials | An approved connector, the signed-in `az` CLI or user-managed auth; never tokens in files |
+| Sign-in | An approved connector, the signed-in `az` CLI or user-managed auth; never secrets in files |
 | PR type | Draft unless user or project policy says otherwise; approval and merge are separate requests |
 | Write permission | Explicit authorization within the tool's scope; a report isn't permission to publish |
 

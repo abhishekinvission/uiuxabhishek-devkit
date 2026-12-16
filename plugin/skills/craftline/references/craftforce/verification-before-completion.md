@@ -22,4 +22,4 @@
 "done", "fixed", "works", "passing", "should work", "looks good", "all set", "great, that's it". If you haven't run the check, say what you changed and what still needs verifying.
 
 ## When you can't verify
-No test runner, no network, missing credentials, a check that needs a device: say exactly what wasn't verified and why, and give the command for the user to run. Never report a check you didn't run (Craftline shared baseline).
+No test runner, no network, missing sign-in, a check that needs a device: say exactly what wasn't verified and why, and give the command for the user to run. Never report a check you didn't run (Craftline shared baseline).

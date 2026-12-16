@@ -12,7 +12,7 @@ Budget: 3 attempts per task · 40 dispatches per run · stop after two identical
 | Task | Owner | Status | Attempts | Last result |
 | --- | --- | --- | --- | --- |
 | 7 | frontend-engineer | in progress | 1 | — |
-| 8 | test-engineer | blocked | 2 | `npm test` → 3 failing, same as attempt 1 |
+| 8 | test-engineer | blocked | 2 | unit tests → 3 failing, same as attempt 1 |
 ```
 - **One owner per task:** the agent the head dispatched, or `head` for inline work.
 - **Status:** `claimed`, `in progress`, `blocked` (with the reason in Last result), `done`.

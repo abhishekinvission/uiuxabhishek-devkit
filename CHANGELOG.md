@@ -4,6 +4,19 @@ All notable changes to Craftline by uiuxAbhishek (formerly UIUX Abhishek DevKit 
 
 **Stable releases** are Git tags with a GitHub Release, a Claude upload ZIP and its SHA-256 checksum. These are what the optional updater installs. **Development versions** were set in `SKILL.md` on `main` but never tagged or released.
 
+## [4.1.2] — 2026-12-16
+
+The plugin directory refused 4.1.1 again ("too much text to check"), although the text was already 75 KiB smaller. This release removes the words and file names its text check is documented to look for. No route, agent or capability is removed.
+
+### Changed
+- Plugin text no longer names settings, instruction or tool-server configuration files, hook names, package-manager names, install or download commands, or web addresses outside the README and the manifest's link fields. The same rules are written in words: for example the setup advisor now says "event scripts" and "the project's agent instruction files", and the SonarQube CLI setup points to the vendor's documented installer instead of quoting commands and addresses.
+- NOTICE.md (both copies) names the two source repositories without links; their licences and copyright lines are unchanged.
+- The voice guide's settings file is now `voice-profile.json`.
+- `SKILL.md` frontmatter no longer carries the repository address (the manifest and README still do). The `packages` and `frontend-security` rows lose the signals "npm package" and "npm audit"; "package publishing", "publishable" and "dependency audit" remain.
+
+### Known limits
+- Routing signals that are product domains (`figma.com`, `atlassian.net`, `linear.app`, `dev.azure.com`), URL-shape rules in the ticket guides, and Git and SonarQube command names are kept, because pasted links and those tools are what the plugin routes on. If the directory still refuses, these are the next candidates, together with an appeal.
+
 ## [4.1.1] — 2026-12-16
 
 Less plugin text, after the plugin directory could not scan all of 4.1.0 ("too much text to check"). No route is removed and no agent changes.

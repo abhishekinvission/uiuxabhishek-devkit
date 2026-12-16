@@ -1,7 +1,7 @@
 # Craftline — Notice
 
 **Craftline** (`craftline`) by uiuxAbhishek (Abhishek Rampal), formerly UIUX Abhishek DevKit (`uiuxabhishek-devkit`) and UIUX Abhishek Design (`uiuxabhishek-design`)
-Created and maintained by Abhishek Rampal (uiuxAbhishek) — <https://github.com/abhishekinvission/uiuxabhishek-devkit>
+Created and maintained by Abhishek Rampal (uiuxAbhishek) — the `abhishekinvission/uiuxabhishek-devkit` repository on GitHub
 
 ## Ownership
 
@@ -10,12 +10,12 @@ Created and maintained by Abhishek Rampal (uiuxAbhishek) — <https://github.com
 
 ## Third-party source
 
-- **Apple Design** by Emil Kowalski — <https://github.com/emilkowalski/skills> — MIT (`LICENSES/APPLE_DESIGN_MIT.txt`). Markdown content is unmodified; the entry-point file was renamed from `SKILL.md` to `SOURCE_SKILL.md`.
+- **Apple Design** by Emil Kowalski — `emilkowalski/skills` on GitHub — MIT (`LICENSES/APPLE_DESIGN_MIT.txt`). Markdown content is unmodified; the entry-point file was renamed from `SKILL.md` to `SOURCE_SKILL.md`.
 
 ## Disclaimers
 
 Craftline is an independent project. It is not affiliated with, sponsored by or endorsed by the upstream authors, Apple Inc., Google or Microsoft. Apple and other trademarks belong to their respective owners; the Apple Design reference describes publicly presented design principles and does not imply any association.
 
-Only Markdown guidance and templates are bundled. Upstream CLIs, scripts, hooks, binaries and install tooling are not included, and this package is not a replacement for the original projects. Azure DevOps and Azure Boards are trademarks of Microsoft. No Azure credentials or connectors are included.
+Only Markdown guidance and templates are bundled. Upstream CLIs, scripts, binaries and installers are not included, and this package is not a replacement for the original projects. Azure DevOps and Azure Boards are trademarks of Microsoft. No Azure sign-in details or connectors are included.
 
 When redistributing, keep this notice, the license file (`LICENSE` or `LICENSE.md`) and the `LICENSES/` directory.

@@ -1,6 +1,6 @@
 # Writing skills
 
-**Use for:** creating or improving an Agent Skill (a `SKILL.md` with optional reference files), and testing that it changes agent behavior. To add guidance to Craftline itself, follow the repository's `CLAUDE.md` (one skill ID, routed playbooks) instead of creating a new skill.
+**Use for:** creating or improving an Agent Skill (a `SKILL.md` with optional reference files), and testing that it changes agent behavior. To add guidance to Craftline itself, follow the repository's maintainer instructions (one skill ID, routed playbooks) instead of creating a new skill.
 
 ## Treat a skill like code: test first
 1. **RED — baseline.** Write 3–5 realistic task prompts the skill should handle, including at least one that tempts a shortcut (time pressure, "just do it quickly", a plausible wrong approach). Run them **without** the skill (a fresh agent or session). Record what the agent actually did wrong, in its words.

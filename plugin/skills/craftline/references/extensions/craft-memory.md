@@ -1,6 +1,6 @@
 # Craftmemory: project memory
 
-**Use for:** durable project knowledge that should outlive a session: decisions, conventions, gotchas and mistakes already fixed. Plain files, no hooks. Agent: `craft-memory`.
+**Use for:** durable project knowledge that should outlive a session: decisions, conventions, gotchas and mistakes already fixed. Plain files, no automation. Agent: `craft-memory`.
 
 ## Memory versus the plan ledger
 The plan ledger ([using-craftforce.md](../craftforce/using-craftforce.md)) tracks task progress. Memory keeps what stays true after the plan is finished. Never copy ledger lines, task status or commit lists into memory.

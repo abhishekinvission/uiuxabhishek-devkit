@@ -34,7 +34,7 @@ The head switches it on when the user asks for brevity ("be terse", "short answe
 - Return to full sentences, automatically, for a security warning, an irreversible action, or a user who seems confused; then resume terse.
 
 ## Memory-file compression (on request only; head or an editing agent, never `craft-cave`)
-For instruction files such as `CLAUDE.md` or a project memory file, when the user asks:
+For instruction files such as a project's agent instructions or memory file, when the user asks:
 1. **Back up** the original first, beside it with a dated suffix, and say where.
 2. Shorten wording only. Keep every instruction, number, path, command and name.
 3. **Diff** the result against the backup and list anything that changed meaning; restore it if so. Report the size before and after.

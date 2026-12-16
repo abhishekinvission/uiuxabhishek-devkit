@@ -18,7 +18,7 @@
 - Never submit a form or take an action that creates, changes or deletes anything on someone else's site (orders, messages, accounts, votes).
 
 ## Setup
-Playwright, used from the user's project. Detect it without fetching anything: `npx --no-install playwright --version`. Missing: follow the missing-tool protocol in [shared-rules.md](shared-rules.md), taking the commands from Playwright's own installation documentation: add it to the project as a dev dependency, then add its Chromium browser, both project-local.
+Playwright, used from the user's project. Detect it without fetching anything: ask the project's own Playwright install for its version. Missing: follow the missing-tool protocol in [shared-rules.md](shared-rules.md), taking the commands from Playwright's own installation documentation: add it to the project as a dev dependency, then add its Chromium browser, both project-local.
 
 ## Capture
 Open the target in a fresh context at a fixed desktop viewport, and a phone viewport when the feature is responsive. For the named feature only:

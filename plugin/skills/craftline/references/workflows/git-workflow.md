@@ -13,7 +13,7 @@ Commands are portable examples: substitute real names, prefer the repository's o
 | Branch and upstream | `git branch -vv`, `git rev-parse --abbrev-ref @{u}` |
 | Remotes and provider | `git remote -v`; infer the provider from the host, and confirm for self-hosted hosts |
 | Base branch | Repository policy (CONTRIBUTING, PR templates, CI, user instructions), else `git symbolic-ref refs/remotes/origin/HEAD`. Never hard-code `main`/`master`/`develop` |
-| Conventions | Branch and commit style from `git log --oneline -20` and docs; sign-off, signing, issue keys, hooks (`core.hooksPath`), LFS, submodules |
+| Conventions | Branch and commit style from `git log --oneline -20` and docs; sign-off, signing, issue keys, commit-time automation scripts, LFS, submodules |
 | Divergence | `git rev-list --left-right --count @{u}...HEAD` (behind, ahead). Fetch first only where §2 allows; otherwise report counts as of the last fetch and compare `git ls-remote <remote> <branch>` with `git rev-parse @{u}`, which writes no ref |
 | Tools and auth | `gh auth status`, `glab auth status`, `az account show` with `az devops`, or an approved connector. Missing or offline: local Git only, plus manual steps |
 | Protection | Provider API or CLI when available; unknown means treat the target as protected |
@@ -39,7 +39,7 @@ Authorization covers exactly the named operation and target: a commit doesn't au
 - deleting branches or tags, locally or remotely;
 - rewriting published history (amend, rebase, squash, filter);
 - creating, moving or pushing tags, publishing releases, deploying;
-- changing remotes, credentials, Git config outside the repository, hooks, protection or visibility.
+- changing remotes, sign-in details, Git config outside the repository, automation scripts, protection or visibility.
 
 Never use `--no-verify`, skip signing, bypass protection or disable CI unless asked for that exact bypass.
 
@@ -74,7 +74,7 @@ Report each result; stop on failure:
 
 Run it before every commit and every push, in every mode that commits or pushes. It reads local files only and sends nothing anywhere.
 - **What:** before a commit, the staged diff and any new files; before a push, the commits being pushed (everything since the upstream branch, or the whole branch when it has none).
-- **How:** a secret scanner if one is installed, run in its offline or no-verification mode so it never contacts any service; otherwise check for private key blocks, common token and key formats, high-entropy strings assigned to names like key, secret, token or password, and secret-bearing files such as environment files, credentials files and keystores.
+- **How:** a secret scanner if one is installed, run in its offline or no-verification mode so it never contacts any service; otherwise check for private key blocks, common token and key formats, high-entropy strings assigned to names like key, secret, token or password, and secret-bearing files such as environment files, saved-login files and keystores.
 - **Output:** mask values in the scan's own output, so only `path:line`, the kind and a masked value ever reach the session; never open or print a matched line in full.
 - **On a hit:** stop. Show `path:line` with the value masked (for example `key_••••••••3f9a`; never print a full secret) and ask the user. Never commit or push past a hit.
 - **History:** never rewrite history automatically to remove a secret; offer the steps (rotate the secret first, then a history rewrite under §2's gates).

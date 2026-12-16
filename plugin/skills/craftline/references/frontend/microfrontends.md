@@ -10,7 +10,7 @@
 - **Lifecycle.** Mount, update and unmount functions with typed props; unmount must remove listeners, timers and DOM it added.
 - **Routing.** The host owns the URL; a remote receives its base path and navigates through a host-provided function, never by touching `history` directly.
 - **Communication.** Typed props and events, or a small agreed event contract. No reaching into the host's store or framework internals.
-- **Shared dependencies.** Declare the framework and design-system packages as shared singletons with compatible version ranges. Two copies of a framework in one page break context, hooks and theming.
+- **Shared dependencies.** Declare the framework and design-system packages as shared singletons with compatible version ranges. Two copies of a framework in one page break shared context, state and theming.
 - **Styles.** Scope remote CSS (prefixes, CSS modules or shadow DOM); a remote must never ship a global reset.
 - **Auth.** The host passes a short-lived token or a token getter. No tokens in query strings, logs or persistent storage; handle expiry mid-session.
 - **Failure.** Wrap each remote in an error boundary with a usable fallback when it fails to load or throws.

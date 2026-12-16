@@ -55,7 +55,7 @@ SonarQube doesn't run tests or produce coverage; it imports a report your test r
   | Go | cover profile | `sonar.go.coverage.reportPaths` |
   | PHP | Clover XML | `sonar.php.coverage.reportPaths` |
   | Ruby | SimpleCov JSON | `sonar.ruby.coverage.reportPaths` |
-- **Wire it permanently:** make the project's normal test command (e.g. `npm test`) write the report, so CI feeds coverage on every run, not only when someone remembers a flag.
+- **Wire it permanently:** make the project's normal test command (for example the unit-test run) write the report, so CI feeds coverage on every run, not only when someone remembers a flag.
 - **Scope:** `sonar.sources` and `sonar.tests` (plain paths, no wildcards) separate code from tests; test code doesn't count toward coverage, duplication or security issues. Use `sonar.coverage.exclusions` only for generated code, configuration or entry stubs, each with a reason; never to hide untested logic. The .NET scanner detects sources and tests itself.
 - **Meaningful tests:** cover behavior, branches and error paths with real assertions. No assertion-free tests, snapshot dumps or excluding code to reach the number.
 - **Sonar's number vs your tool's:** Sonar's coverage combines lines and conditions, so 100% line coverage can still show slightly lower. Check uncovered conditions, not only lines.

@@ -46,8 +46,8 @@ None works: say so and diagnose with §4. Show per file: rule key, line, severit
 
 **Setup:** one step at a time; show each install or update command and run it only after the user's explicit yes. Logging in is always the user's.
 1. **Check:** `which sonar` or `Get-Command sonar`.
-2. **Install** (pick one): `brew install sonarqube-cli` or `mise use -g sonarqube-cli@latest`. Install scripts and direct downloads (macOS, Linux, Windows): point the user to the [SonarQube CLI quickstart](https://docs.sonarsource.com/sonarqube-cli/quickstart-guide); don't pipe a download into a shell yourself. **Update** the way it was installed: `brew upgrade --cask sonarqube-cli`, through mise, or `sonar update` for a script install. A failed update: show the error and continue with the installed version.
-3. **Log in**, in the user's own terminal (interactive; the token never passes through the chat): `sonar auth login`, or `sonar auth login --server <server-url>`; SonarQube Cloud `--server https://sonarcloud.io` (US: `https://sonarqube.us`). It needs a user token. Confirm with `sonar auth status`.
+2. **Install:** use the installer the vendor documents for the user's OS (a package manager or version manager, or the vendor's own install script) and point the user to the SonarQube CLI quickstart in the vendor's documentation; don't pipe a download into a shell yourself. **Update** the way it was installed (the same package or version manager, or `sonar update` for a script install). A failed update: show the error and continue with the installed version.
+3. **Log in**, in the user's own terminal (interactive; the token never passes through the chat): `sonar auth login`, or `sonar auth login --server <server-url>`; SonarQube Cloud: pass its server address from the vendor's documentation (the US instance has its own). It needs a user token. Confirm with `sonar auth status`.
 4. **Confirm:** `sonar auth status` passes and the project key is known.
 
 ## Report

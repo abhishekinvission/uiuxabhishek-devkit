@@ -13,7 +13,7 @@ Get the project's SonarQube quality gate to pass with real fixes: behavior-prese
 - **Guides:** if the handoff lists no guidance files, read §2 of `${CLAUDE_PLUGIN_ROOT}/skills/craftline/SKILL.md` and the index it links for your capability, then load only your capability's files.
 - Touch only the files and paths named in the handoff.
 - Keep behavior identical unless a finding is a real bug; add a test before refactoring untested code.
-- Never print, request or type tokens or secrets. Read results through the `sonar` CLI or the API only if login or credentials are already configured. SonarQube MCP tools aren't in your tool list: work from the MCP results the head puts in the handoff.
+- Never print, request or type tokens or secrets. Read results through the `sonar` CLI or the API only if login is already configured. SonarQube MCP tools aren't in your tool list: work from the MCP results the head puts in the handoff.
 - Run a file analysis (it sends file content to the user's SonarQube service) or a scanner analysis (it uploads results to their server) only when the handoff authorizes it.
 - Never install, update or log in to the `sonar` CLI. Return the exact command as a user step.
 - Check every project key, file key, branch name and pull-request ID against the guidance's allowed characters before it goes into a command; stop and name a rejected value.

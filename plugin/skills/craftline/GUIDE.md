@@ -58,5 +58,5 @@ With the Claude Code plugin, the main session can hand work to `ui-designer`, `u
 - Before every commit and push it runs a local secret scan; App Store and Google Play releases are prepared for you to submit.
 - Design work follows ten built-in rules (spacing, contrast, touch targets, states), checked at 375 and 1280 px when possible.
 - Missing tools: it says why each is needed, gives the exact command for your OS, and changes nothing until you say yes.
-- Updates for every install type: INSTALL.md (github.com/abhishekinvission/uiuxabhishek-devkit).
+- Updates for every install type: INSTALL.md in the repository.
 - Credits and licenses: [NOTICE.md](NOTICE.md).
